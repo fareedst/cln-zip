@@ -4,7 +4,7 @@ handoff_kind: session
 request_token: PLAN-CLN_ZIP_WORKFLOW_VIZ  
 date: 2026-12-03  
 prompt_type: build-plan  
-plan_phase: post-build
+plan_phase: close-out-ready
 
 ## Plan spine
 
@@ -41,7 +41,12 @@ plan_phase: post-build
 
 ## Do next
 
-Optional **`@non-tied-close`** or commit when ready.
+Close complete. **`45f0c20`** on `main` (not pushed).
+
+## Commit
+
+- SHA: `45f0c20` — scoped README, `docs/`, `tied-project/non-tied-plans/`
+- Evidence: `evidence/traceable-commit-evidence.md`, `evidence/proposed-commit-message.txt`
 
 ## Constraints
 

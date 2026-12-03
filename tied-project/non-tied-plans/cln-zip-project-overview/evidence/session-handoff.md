@@ -4,7 +4,7 @@ handoff_kind: session
 request_token: PLAN-CLN_ZIP_PROJECT_OVERVIEW  
 date: 2026-12-03  
 prompt_type: build-plan  
-plan_phase: post-build
+plan_phase: close-out-ready
 
 ## Plan spine
 
@@ -62,7 +62,11 @@ plan_phase: post-build
 
 ## Do next
 
-Optional **`@non-tied-close`** if committing docs. Optional **`@close-out`** for scoped handoff. No further **`@build-plan`** unless scope reopens.
+Docs committed in **`45f0c20`** (shared with workflow-viz close). Not pushed.
+
+## Commit
+
+Included in `45f0c20`: `README.md`, `docs/`, this `non-tied-plans/` tree.
 
 ## Constraints
 
