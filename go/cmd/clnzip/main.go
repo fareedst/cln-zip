@@ -1,12 +1,12 @@
-// Package main is the cln-zip Go CLI entry (scaffold).
+// Package main is the cln-zip Go CLI entry.
 package main
 
 import (
-	"fmt"
 	"os"
+
+	"github.com/fareedst/cln-zip/go/internal/clnzip/cli"
 )
 
 func main() {
-	fmt.Fprintln(os.Stderr, "cln-zip Go CLI: not implemented")
-	os.Exit(2)
+	os.Exit(cli.Run(os.Args[1:]))
 }

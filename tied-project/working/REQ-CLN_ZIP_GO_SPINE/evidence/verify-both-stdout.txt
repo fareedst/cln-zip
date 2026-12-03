@@ -1,0 +1,95 @@
+Run options: --seed 29856
+
+# Running:
+
+......./var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/d20261203-48511-ie8jgk/sample.zip: removed 1, kept 1
+.../var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/d20261203-48511-inpzyh/sample.zip: removed 1, kept 1
+..............
+
+Finished in 0.181378s, 132.3203 runs/s, 297.7208 assertions/s.
+
+24 runs, 54 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 22988
+
+# Running:
+
+.......
+
+Finished in 0.022799s, 307.0310 runs/s, 1929.9092 assertions/s.
+
+7 runs, 44 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 41686
+
+# Running:
+
+.......
+
+Finished in 0.030193s, 231.8418 runs/s, 629.2849 assertions/s.
+
+7 runs, 19 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 17714
+
+# Running:
+
+........
+
+Finished in 0.016062s, 498.0700 runs/s, 871.6225 assertions/s.
+
+8 runs, 14 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 30124
+
+# Running:
+
+..
+
+Finished in 0.000386s, 5181.3483 runs/s, 15544.0450 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 62336
+
+# Running:
+
+...
+
+Finished in 0.006036s, 497.0179 runs/s, 994.0358 assertions/s.
+
+3 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 15161
+
+# Running:
+
+..
+
+Finished in 0.003159s, 633.1117 runs/s, 1899.3352 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 7575
+
+# Running:
+
+..
+
+Finished in 0.016127s, 124.0156 runs/s, 372.0469 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 53476
+
+# Running:
+
+.
+
+Finished in 0.016782s, 59.5877 runs/s, 119.1753 assertions/s.
+
+1 runs, 2 assertions, 0 failures, 0 errors, 0 skips
+ok  	github.com/fareedst/cln-zip/go/clnzip	(cached)
+?   	github.com/fareedst/cln-zip/go/cmd/clnzip	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/classify	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/cli	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/errors	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/fixtures	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/gitignore	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/plan	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/platform	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/prune	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/report	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/zipio	(cached)

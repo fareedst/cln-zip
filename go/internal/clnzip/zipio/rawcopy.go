@@ -11,7 +11,7 @@ import (
 	clnziperrors "github.com/fareedst/cln-zip/go/internal/clnzip/errors"
 )
 
-// RawCopyKept writes kept entries from sourcePath into dest using archive/zip Copy.
+// RawCopyKept writes kept entries from sourcePath into dest using CreateRaw/OpenRaw.
 func RawCopyKept(sourcePath string, dest io.Writer, keep func(name string) bool) error {
 	src, err := zip.OpenReader(sourcePath)
 	if err != nil {
@@ -27,8 +27,17 @@ func RawCopyKept(sourcePath string, dest io.Writer, keep func(name string) bool)
 		if !keep(f.Name) {
 			continue
 		}
-		if err := zw.Copy(f); err != nil {
+		header := f.FileHeader
+		w, err := zw.CreateRaw(&header)
+		if err != nil {
 			return fmt.Errorf("copy entry %q: %w", f.Name, err)
+		}
+		rc, err := f.OpenRaw()
+		if err != nil {
+			return fmt.Errorf("open raw %q: %w", f.Name, err)
+		}
+		if _, err := io.Copy(w, rc); err != nil {
+			return fmt.Errorf("copy raw %q: %w", f.Name, err)
 		}
 	}
 	zw.SetComment(src.Comment)

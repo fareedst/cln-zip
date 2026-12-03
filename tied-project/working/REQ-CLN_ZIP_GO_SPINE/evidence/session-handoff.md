@@ -1,8 +1,8 @@
 ---
 handoff_kind: session
 request_token: REQ-CLN_ZIP_GO_SPINE
-prompt_type: handoff
-plan_phase: pre-implementation
+prompt_type: close-out
+plan_phase: close-out
 date: 2026-12-03
 ---
 
@@ -32,10 +32,10 @@ date: 2026-12-03
 - [x] **go-scaffold**
 - [x] **spine-classify-plan**
 - [x] **spine-prune-replace**
-- [ ] **spine-reporter-cli**
-- [ ] **spine-library-api**
-- [ ] **testdata-class-c**
-- [ ] **dual-verify-docs**
+- [x] **spine-reporter-cli**
+- [x] **spine-library-api**
+- [x] **testdata-class-c**
+- [x] **dual-verify-docs**
 
 ### Optional
 
@@ -45,6 +45,7 @@ date: 2026-12-03
 
 - **Unblock path taken:** minimal depth + tracker dispositions + inquiry N/A (not refine-plan for depth). Optional **`@refine-plan`** only to sync PLAN.md adversarial table with minimal pre-RED / integrated verification split.
 - **Costly:** `github.com/yeka/zip` for raw copy (unchanged).
+- **Commit drift:** Go work after checkpoint **8015a7a** (CLI, report, `go/clnzip`, hooks) is **uncommitted** — include in the next **`@close-out`** or an interim commit before fixtures land.
 
 ### Changelog (this REQ)
 
@@ -53,13 +54,19 @@ date: 2026-12-03
 - 2026-12-03 refine-plan (passes 1–3): full plan on disk.
 - 2026-12-03 **build-plan:** **spine-classify-plan** — `go/internal/clnzip/{classify,gitignore,plan}` + metric-tagged RED/GREEN tests; `scripts/verify-both.sh` green.
 - 2026-12-03 **build-plan:** **spine-prune-replace** — `prune`, `zipio`, `platform` (flock, cp -p install); stdlib `archive/zip` `Copy` for raw I/O; 12+ pruner e2e tests.
-- 2026-12-03 **close-out (checkpoint):** `close_out` gate allowed (minimal); hygiene receipt; traceable commit (see evidence/).
+- 2026-12-03 **close-out (checkpoint):** `close_out` gate allowed (minimal); hygiene receipt; commit **8015a7a**.
+- 2026-12-03 **build-plan:** **spine-reporter-cli** — `cli`, `report`, wired `cmd/clnzip`; JSONL/dry-run/hide-unchanged/multi-target tests.
+- 2026-12-03 **build-plan:** **spine-library-api** — `go/clnzip` embedder API, process hooks, `public_library_*` + hook tests.
+- 2026-12-03 **handoff:** slices 1–7 GREEN; **Do next** = `testdata-class-c` → `dual-verify-docs`.
+- 2026-12-03 **build-plan:** **testdata-class-c** + **dual-verify-docs** — `testdata/archives/`, Class C tests, README/PROJECT_OVERVIEW, verification manifest.
+- 2026-12-03 **close-out:** minimal depth gate + envelope; full Go spine staged for traceable commit.
 
 ## Environment
 
 - **Workspace:** `/Users/fareed/Documents/dev/ruby/cln-zip`
 - **TIED:** `tied-project/` (MCP bound OK)
-- **Harness:** `scripts/verify-both.sh` (Ruby green; Go scaffold only)
+- **Harness:** `scripts/verify-both.sh` (Ruby + `go test ./...` green on disk; uncommitted Go delta since **8015a7a**)
+- **Last commit (Go spine):** `8015a7a` — classify/plan/prune through checkpoint only
 
 ## Requirements
 
@@ -69,21 +76,23 @@ date: 2026-12-03
 
 ## Finished this session
 
-- **`spine-prune-replace`:** `ZipTreePruner`, raw copy, macOS flock + metadata install; gitignore e2e prune tests
+- Through **spine-library-api** on disk (not all in **8015a7a**): `go/clnzip`, `internal/clnzip/cli`, `report`, process hooks
 
 ## Completion signals
 
 | Signal | Status |
 | --- | --- |
-| Machine pre_implementation | **pass** (`allowed: true`) |
-| Process contract | **partial** — `spine-prune-replace` GREEN; next **`spine-reporter-cli`** |
-| Close-out | **checkpoint** — traceable commit 2026-12-03; REQ **not** complete |
+| Machine close_out | **pass** (`gates/close_out-2026-12-03T18-21-57-464Z.json`) |
+| Process contract | **pass** — 9/9 build slices; dual harness green; envelope `gaps: []` |
+| Close-out | **traceable commit** pending below (this pass) |
 
 ## Do next
 
-**`@build-plan`** — **`spine-reporter-cli`** (output modes, hide unchanged, CLI prescan, multi-target).
+1. **`tied_verify`** with checklist gate to promote **`REQ-CLN_ZIP_GO_SPINE`** (sponsor-driven).
+2. Optional **integrated** adversarial inquiry before strict verification if waivers expire.
+3. Optional: **`leap-ruby-suffix-wave-b`**.
 
-Optional: LEAP note — raw copy uses stdlib `Writer.Copy` (Go 1.22+); document vs `yeka/zip` in IMPL if sponsor wants strict dep alignment.
+**close-out (2026-12-03):** envelope backfill, `close_out` gate allowed, hygiene receipt updated, traceable commit in flight.
 
 ## Constraints
 

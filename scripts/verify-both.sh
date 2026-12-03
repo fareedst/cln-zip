@@ -10,4 +10,5 @@ ruby test/library_load_test.rb
 ruby test/entry_classifier_test.rb
 ruby test/rewrite_plan_test.rb
 ruby test/process_hooks_test.rb
+ruby test/class_c_fixtures_test.rb
 (cd go && go test ./...)

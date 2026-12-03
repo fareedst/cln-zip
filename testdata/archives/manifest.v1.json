@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "request_token": "REQ-CLN_ZIP_GO_SPINE",
+  "generated_by": "scripts/build-testdata-archives.rb",
+  "fixtures": [
+    {
+      "id": "mixed-entries-exclude-node-modules",
+      "input": "mixed-entries.zip",
+      "golden": "mixed-entries-after-exclude-node_modules.zip",
+      "prune": {
+        "exclude_dirs": [
+          "node_modules"
+        ]
+      },
+      "sha256": {
+        "input": "27a186b8e0eb01959cf0a1e9b7ee07b55a53a8eaef55d79a78c994dbee3810af",
+        "golden": "617caa27c5f128d82d6dbe59942729a00008621ede5446398b0a9c8baa957ffe"
+      }
+    },
+    {
+      "id": "nested-dir-prune-raw-bytes",
+      "input": "nested-dir-mixed.zip",
+      "golden": "nested-dir-after-exclude-drop.zip",
+      "prune": {
+        "exclude_dirs": [
+          "drop"
+        ]
+      },
+      "sha256": {
+        "input": "819612c20156a2694a6b1c280163ea13178e02aa612a22262122c1e5d0cdf154",
+        "golden": "8a047654ee78516bbe1fb48a6f28ebf50afb25e588922460e4fd37528f2aab3c"
+      }
+    }
+  ]
+}

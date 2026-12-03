@@ -1,11 +1,23 @@
-feat(go): add Go spine classify, plan, and prune
+Staging map (REQ-CLN_ZIP_GO_SPINE only):
+- CHANGELOG.md
+- README.md
+- docs/PROJECT_OVERVIEW.md
+- go/ (exclude go/bin/)
+- scripts/verify-both.sh
+- scripts/build-testdata-archives.rb
+- test/class_c_fixtures_test.rb
+- testdata/
+- tied-project/working/REQ-CLN_ZIP_GO_SPINE/
 
-Checkpoint close-out for REQ-CLN_ZIP_GO_SPINE: go/ module with classifier,
-gitignore ruleset, read-only rewrite plan, ZipTreePruner (macOS flock + raw
-archive/zip Copy), scripts/verify-both.sh, and TIED enrollment for
-REQ-CLN_ZIP_GO_SPINE and ARCH/IMPL-CLN_ZIP_ZIP_IO_GO.
+Excluded: .claude/, notes/, working/, REQ-CLN_ZIP_MULTI_TARGET_OPTIONS drift
 
-Ruby suite + go test ./... green. Remaining PLAN slices: spine-reporter-cli,
-library-api, testdata-class-c, dual-verify-docs; verification/integrated inquiry deferred.
+---
+feat(go): complete Go spine parity and Class C fixtures
+
+Deliver reporter, CLI, embedder library, testdata archives, and dual-harness
+docs for REQ-CLN_ZIP_GO_SPINE. scripts/verify-both.sh exits 0.
 
 REQ-CLN_ZIP_GO_SPINE ARCH-CLN_ZIP_ZIP_IO_GO IMPL-CLN_ZIP_ZIP_IO_GO
+
+Completion signals: close_out gate allowed (minimal); envelope ok;
+process contract 9/9 build slices; dual harness green.

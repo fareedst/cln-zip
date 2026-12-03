@@ -7,6 +7,7 @@ Remove matching directory trees and files from ZIP archives **in place** on **ma
 - macOS
 - Ruby **3.3+** (`.ruby-version` is **3.3.3**; use [rbenv](https://github.com/rbenv/rbenv) or equivalent)
 - Gems: **`rubyzip`** (must support `count_entries`, `write_buffer`, `copy_raw_entry`) and **`minitest`** (for the test suite)
+- Go **1.22+** (optional **Go implementation spine** under [`go/`](go/); module `github.com/fareedst/cln-zip/go`)
 
 ```bash
 gem install rubyzip minitest
@@ -31,6 +32,17 @@ ClnZip::ZipTreePruner.new(
 ```
 
 Top-level aliases (`ZipTreePruner`, `parse_cli`, …) remain available via `require_relative "cln-zip"` or `cln-zip.rb`.
+
+### Go spine (parity implementation)
+
+The Go CLI and embedder API mirror the Ruby behavior for operators who prefer a compiled binary:
+
+```bash
+cd go && go build -o cln-zip-go ./cmd/clnzip
+./cln-zip-go --exclude-dir node_modules sample.zip
+```
+
+Embed from package [`go/clnzip`](go/clnzip) (`import "github.com/fareedst/cln-zip/go/clnzip"`). Shared **Class C** ZIP fixtures live under [`testdata/archives/`](testdata/archives/).
 
 ## Usage
 
@@ -80,6 +92,13 @@ ruby test/library_load_test.rb
 ruby test/entry_classifier_test.rb
 ruby test/rewrite_plan_test.rb
 ruby test/process_hooks_test.rb
+ruby test/class_c_fixtures_test.rb
+```
+
+**Dual harness** (Ruby + Go, recommended before merge on macOS):
+
+```bash
+scripts/verify-both.sh
 ```
 
 ## TIED and agents

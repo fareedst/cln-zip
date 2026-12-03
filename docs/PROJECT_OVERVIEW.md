@@ -10,7 +10,7 @@ For install and commands, use the [README](../README.md).
 
 **Audience:** Maintainers and sponsors who need a whole-repo mental model before changing pruning behavior, CLI output, or TIED records.
 
-**What this is:** A macOS-only Ruby CLI that removes matching directory trees and files from ZIP archives **in place**, using manual globs and optional gitignore rules, with safety checks and atomic replacement.
+**What this is:** A macOS-only CLI (primary **Ruby** implementation, optional **Go** spine in [`go/`](../go/)) that removes matching directory trees and files from ZIP archives **in place**, using manual globs and optional gitignore rules, with safety checks and atomic replacement.
 
 **What this is not:** Not a replacement README; not a substitute for [AGENTS.md](../AGENTS.md) for agent and contributor obligations.
 
@@ -37,6 +37,11 @@ Trust boundaries: **macOS only**; requires **rubyzip** with `count_entries`, `wr
 | `GitignoreRuleSet` / `GitignoreWildmatch` | Gitignore-format rules merged with manual excludes |
 | `Reporter` / `Palette` | Text, JSONL, color, dry-run, `run_summary` |
 | `cln-zip.rb` | CLI shim (`require lib/cln_zip`) |
+| `go/cmd/clnzip` | Go CLI binary (`cln-zip-go` when built locally) |
+| `go/clnzip` | Go embedder API (classifier, pruner, hooks) |
+| `go/internal/clnzip/*` | Go modules behind the public API |
+| `testdata/archives/` | Class C byte fixtures for Ruby/Go parity |
+| `scripts/verify-both.sh` | Dual harness: Ruby tests then `go test ./...` |
 | `test/*_test.rb` | Minitest evidence mapped to `REQ-CLN_ZIP_*` |
 
 **Fig 1 — modules and data flow**

@@ -3,7 +3,6 @@
 package prune
 
 import (
-	"bytes"
 	"fmt"
 	"io"
 	"os"
@@ -15,6 +14,7 @@ import (
 	"github.com/fareedst/cln-zip/go/internal/clnzip/gitignore"
 	"github.com/fareedst/cln-zip/go/internal/clnzip/plan"
 	"github.com/fareedst/cln-zip/go/internal/clnzip/platform"
+	"github.com/fareedst/cln-zip/go/internal/clnzip/report"
 	"github.com/fareedst/cln-zip/go/internal/clnzip/zipio"
 )
 
@@ -27,6 +27,8 @@ type Options struct {
 	Stderr         io.Writer
 	ShowUnchanged  bool
 	DryRun         bool
+	Reporter       *report.Reporter
+	OnEvent        func(ProcessEvent)
 }
 
 // ZipTreePruner prunes ZIP archives in place.
@@ -37,6 +39,8 @@ type ZipTreePruner struct {
 	showUnchanged    bool
 	dryRun           bool
 	skippedUnchanged int
+	reporter         *report.Reporter
+	onEvent          func(ProcessEvent)
 }
 
 // Classifier exposes the entry classifier for tests.
@@ -65,12 +69,18 @@ func New(opts Options) (*ZipTreePruner, error) {
 	if stderr == nil {
 		stderr = os.Stderr
 	}
+	rep := opts.Reporter
+	if rep == nil {
+		rep = report.NewReporter(stdout, stderr, false, false, opts.DryRun)
+	}
 	return &ZipTreePruner{
 		classifier:    classifier,
 		stdout:        stdout,
 		stderr:        stderr,
 		showUnchanged: opts.ShowUnchanged,
 		dryRun:        opts.DryRun,
+		reporter:      rep,
+		onEvent:       opts.OnEvent,
 	}, nil
 }
 
@@ -99,6 +109,14 @@ func (p *ZipTreePruner) PruneFiles(zipPaths []string) error {
 			p.reportError(argument, err)
 		}
 	}
+	p.reporter.Summary(len(zipPaths), failures, p.skippedUnchanged)
+	p.emit(ProcessEvent{
+		Type:             "run_summary",
+		Processed:        len(zipPaths),
+		Failed:           failures,
+		SkippedUnchanged: p.skippedUnchanged,
+		DryRun:           p.dryRun,
+	})
 	if failures > 0 {
 		return clnziperrors.NewPruneError("%d file(s) failed", failures)
 	}
@@ -115,13 +133,13 @@ func (p *ZipTreePruner) pruneFile(sourcePath, displayPath string) error {
 			p.skippedUnchanged++
 			return nil
 		}
-		p.reportResult(displayPath, rewrite)
+		p.reportRewrite(displayPath, rewrite)
 		return nil
 	}
 
 	return platform.WithExclusiveLock(sourcePath, func(_ *os.File, original os.FileInfo) error {
 		if p.dryRun {
-			p.reportResult(displayPath, rewrite)
+			p.reportRewrite(displayPath, rewrite)
 			return nil
 		}
 		stage, err := os.CreateTemp(filepath.Dir(sourcePath), ".archive.*")
@@ -142,9 +160,38 @@ func (p *ZipTreePruner) pruneFile(sourcePath, displayPath string) error {
 		if err := platform.InstallArchive(sourcePath, stagePath, original); err != nil {
 			return err
 		}
-		p.reportResult(displayPath, rewrite)
+		p.reportRewrite(displayPath, rewrite)
 		return nil
 	})
+}
+
+func (p *ZipTreePruner) reportRewrite(displayPath string, rewrite *plan.Result) {
+	if rewrite.Changed {
+		for _, name := range rewrite.RemovedNames {
+			p.reporter.Removed(displayPath, name)
+			p.emit(ProcessEvent{
+				Type:    "entry_removed",
+				Zip:     displayPath,
+				Entry:   name,
+				DryRun:  p.dryRun,
+			})
+		}
+	}
+	p.reporter.Result(displayPath, rewrite.Removed, rewrite.Kept, rewrite.Changed)
+	p.emit(ProcessEvent{
+		Type:    "zip_result",
+		Zip:     displayPath,
+		Removed: rewrite.Removed,
+		Kept:    rewrite.Kept,
+		Changed: rewrite.Changed,
+		DryRun:  p.dryRun,
+	})
+}
+
+func (p *ZipTreePruner) emit(ev ProcessEvent) {
+	if p.onEvent != nil {
+		p.onEvent(ev)
+	}
 }
 
 func (p *ZipTreePruner) buildPrunedArchive(sourcePath string, dest *os.File) ([]zipio.EntrySignature, string, error) {
@@ -166,22 +213,10 @@ func (p *ZipTreePruner) buildPrunedArchive(sourcePath string, dest *os.File) ([]
 	return signatures, comment, nil
 }
 
-func (p *ZipTreePruner) reportResult(displayPath string, rewrite *plan.Result) {
-	verb := "removed"
-	if p.dryRun {
-		verb = "would remove"
-	}
-	var buf bytes.Buffer
-	if rewrite.Changed {
-		fmt.Fprintf(&buf, "%s: %s %d, kept %d\n", displayPath, verb, rewrite.Removed, rewrite.Kept)
-	} else {
-		fmt.Fprintf(&buf, "%s: %s 0, kept %d (unchanged)\n", displayPath, verb, rewrite.Kept)
-	}
-	_, _ = io.WriteString(p.stdout, buf.String())
-}
-
 func (p *ZipTreePruner) reportError(displayPath string, err error) {
-	_, _ = fmt.Fprintf(p.stderr, "ERROR: %s: %T: %s\n", displayPath, err, err.Error())
+	msg := fmt.Sprintf("%T: %s", err, err.Error())
+	p.reporter.Error(displayPath, msg)
+	p.emit(ProcessEvent{Type: "error", Zip: displayPath, Message: msg, DryRun: p.dryRun})
 }
 
 func normalizeSourcePath(argument string) (string, error) {
