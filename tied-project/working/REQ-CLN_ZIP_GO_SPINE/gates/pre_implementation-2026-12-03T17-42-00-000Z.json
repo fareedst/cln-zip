@@ -1,0 +1,23 @@
+{
+  "allowed": false,
+  "blocking": true,
+  "depth": "integrated",
+  "diagnostics": [
+    "activation_pairing_incomplete",
+    "integrated_depth_requires_pairing",
+    "pending_required_step:gate-pseudocode-validation",
+    "pending_required_step:risk-assessment",
+    "pending_required_step:sub-adversarial-inquiry-pass",
+    "sub_stub_pending"
+  ],
+  "gate_result": {
+    "allowed": false,
+    "blocking": true,
+    "depth": "integrated",
+    "ok": false,
+    "phase": "pre_implementation"
+  },
+  "phase": "pre_implementation",
+  "schema_version": "checklist-gate-receipt.v1",
+  "timestamp": "2026-12-03T17:42:00.000Z"
+}

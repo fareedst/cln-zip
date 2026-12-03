@@ -19,6 +19,13 @@ REQ-CLN_ZIP_GITIGNORE_RULES:
   name: "Gitignore-style exclude rules"
   priority: "P1"
   status: "Implemented"
+REQ-CLN_ZIP_GO_SPINE:
+  category: "Functional"
+  description: "Active Go implementation spine under go/ with Class A parity to Ruby product tests."
+  detail_file: "requirements/REQ-CLN_ZIP_GO_SPINE.yaml"
+  name: "Go implementation spine"
+  priority: "P1"
+  status: "Planned"
 REQ-CLN_ZIP_HIDE_UNCHANGED:
   category: "Functional"
   description: "By default, input ZIP archives with no prunable entries produce no success output and skip the exclusive-lock rewrite path after a read-only probe. --show-unchanged restores the (unchanged) summary line and JSONL zip_result."

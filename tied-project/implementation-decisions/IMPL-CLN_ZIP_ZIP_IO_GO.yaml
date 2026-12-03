@@ -1,0 +1,20 @@
+IMPL-CLN_ZIP_ZIP_IO_GO:
+  IMPL-CLN_ZIP_ZIP_IO_GO:
+    cross_references:
+      - "ARCH-CLN_ZIP_ZIP_IO_GO"
+      - "REQ-CLN_ZIP_GO_SPINE"
+    implementation_approach:
+      summary: "Raw entry copy via yeka/zip in internal/clnzip/prune."
+    name: "Go raw ZIP copy"
+    related_decisions:
+      composed_with:
+        - "IMPL-CLN_ZIP_PRUNER_PIPELINE"
+    status: "Planned"
+    traceability:
+      architecture:
+        - "ARCH-CLN_ZIP_ZIP_IO_GO"
+      requirements:
+        - "REQ-CLN_ZIP_GO_SPINE"
+        - "REQ-CLN_ZIP_SAFE_REPLACE"
+      tests:
+        - "go/internal/clnzip/prune/zipio_test.go"

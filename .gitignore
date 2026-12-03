@@ -12,3 +12,4 @@ AGENTS.md
 .claude/hooks/
 .claude/settings.json
 # END TIED INSTALL MANAGED
+/go/bin/

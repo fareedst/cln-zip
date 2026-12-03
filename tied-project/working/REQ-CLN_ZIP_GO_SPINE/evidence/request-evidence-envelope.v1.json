@@ -1,0 +1,89 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:0502fb7abacf3150669b8b50d74c24562d90ff7623a4a9e02ea062b206d813e2",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_GO_SPINE/gates/pre_implementation-2026-12-03T17-47-32-455Z.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:3af23bfa8a1cf6c460708b03b86c103bb793aff288764b4ea0f1f88bb15129f0",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_GO_SPINE/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:42c6cbd437b2c8ecd7624720febfd13ed160f175ddc879f247bb404087946364",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_GO_SPINE/evidence/not-applicable-adversarial-pre-implementation.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:78832a644cf7fab1275b4f92c014a229d964e2f90d8b095136b836e376e171c8",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_GO_SPINE/evidence/gate-pseudocode-validation.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:dbcfcf1f19fc3448264ed76c1f477f571ea0a5951dce0b014c9cddb7cd5fc985",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_GO_SPINE/evidence/risk-assessment.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": null,
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-12-03T17:47:32.461Z",
+    "generator": "request_evidence_envelope_patch",
+    "revision": 1
+  },
+  "gaps": [
+    {
+      "artifact_kind": "evidence_chain_profile",
+      "code": "expected_artifact_missing",
+      "detail": "Integrated depth expects evidence-chain-profile artifact",
+      "phase": null,
+      "severity": "error",
+      "source": "profile-cross-link"
+    }
+  ],
+  "identity": {
+    "depth_tier": "integrated",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "b0755ab15bb01d0e",
+    "request_token": "REQ-CLN_ZIP_GO_SPINE"
+  },
+  "runs": [],
+  "schema_version": "request-evidence-envelope.v1"
+}

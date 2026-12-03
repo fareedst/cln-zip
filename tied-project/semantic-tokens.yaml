@@ -1,3 +1,6 @@
+REQ-CLN_ZIP_GO_SPINE:
+  category: "requirement"
+  description: "Go implementation spine with Ruby parity"
 REQ-CLN_ZIP_LIBRARY_API:
   category: "requirement"
   description: "In-repo library API for embedders"

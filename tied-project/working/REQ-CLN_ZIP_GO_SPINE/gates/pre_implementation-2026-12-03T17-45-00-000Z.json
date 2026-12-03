@@ -1,0 +1,16 @@
+{
+  "allowed": true,
+  "blocking": false,
+  "depth": "minimal",
+  "diagnostics": [],
+  "gate_result": {
+    "allowed": true,
+    "blocking": false,
+    "depth": "minimal",
+    "ok": true,
+    "phase": "pre_implementation"
+  },
+  "phase": "pre_implementation",
+  "schema_version": "checklist-gate-receipt.v1",
+  "timestamp": "2026-12-03T17:45:00.000Z"
+}

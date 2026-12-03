@@ -1,0 +1,124 @@
+CITDP-REQ-CLN_ZIP_GO_SPINE:
+  change_definition:
+    current_behavior: "Product implementation exists only in Ruby (lib/cln_zip, cln-zip.rb, minitest). TIED ARCH/IMPL tokens reference Ruby paths only."
+    desired_behavior: "Repository hosts parallel Ruby and Go implementation spines with one shared REQ stack, Class A parity on all REQ-CLN_ZIP_* behaviors, Go module under go/, operator docs for both harnesses."
+    non_goals:
+      - "Duplicate REQ tokens per language"
+      - "Non-macOS Go support"
+      - "Deprecating Ruby CLI in this change"
+      - "RubyGems or Go module proxy publish"
+    success_criteria:
+      - "scripts/verify-both.sh exits 0"
+      - "cd go && go test ./... passes with metric coverage per test-strategy.md"
+      - "Full Ruby test battery remains green"
+      - "tied_validate_consistency passes after TIED enrollment"
+      - "README documents Go build/test"
+      - "go.sum committed; testdata/ tracked for Class C"
+    unchanged_behavior: "Observable prune, exclude, gitignore, CLI contract, output modes, and library semantics as witnessed by existing Ruby tests."
+    runtime_notes: "Ruby 3.3+ unchanged. Go >= 1.22 in go.mod. macOS only."
+  completion_criteria:
+    activation:
+      artifact_hashes: {}
+      phase: "verification"
+      project_id: "~"
+      request_token: "REQ-CLN_ZIP_GO_SPINE"
+      run_id: "~"
+      scope: []
+      scope_hash: "~"
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "Not yet run"
+  evidence:
+    command_seq:
+      - "ruby test/cln_zip_test.rb"
+      - "ruby test/output_modes_test.rb"
+      - "ruby test/hide_unchanged_test.rb"
+      - "ruby test/multi_target_options_test.rb"
+      - "ruby test/library_load_test.rb"
+      - "ruby test/entry_classifier_test.rb"
+      - "ruby test/rewrite_plan_test.rb"
+      - "ruby test/process_hooks_test.rb"
+      - "cd go && go test ./..."
+    manifest_reference: "~"
+    profile_reference: "~"
+    proof_boundaries:
+      - "No single cross-language test executable"
+      - "ZIP raw-byte parity validated via Class C fixtures where stdlib behavior is ambiguous"
+  impact_analysis:
+    active_spines:
+      - language: "Ruby"
+        status: "active"
+      - language: "Go"
+        status: "planned"
+    impl_inventory_notes: "Add ~10 IMPL-*_GO + ARCH-*_GO + ARCH-CLN_ZIP_ZIP_IO_GO; REQ-CLN_ZIP_GO_SPINE; optional Wave B *_RUBY renames"
+    modules_or_boundaries: "go/**, testdata/**, tied-project/**, README.md, docs/PROJECT_OVERVIEW.md, tied-project/vocab/*"
+    tied_tokens_affected: "All REQ-CLN_ZIP_* traceability fields; all ARCH/IMPL indexes for dual-spine metadata"
+    tied_tokens_new:
+      - "REQ-CLN_ZIP_GO_SPINE"
+      - "ARCH-CLN_ZIP_ZIP_IO_GO"
+  leap_feedback:
+    divergences_from_analysis: "none yet"
+    record_status: "draft"
+    tied_stack_updates_required:
+      - "Author Go pseudo-code before Go RED"
+      - "LEAP to REQ/behavioral ARCH if observable behavior changes during port"
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_GO_SPINE"
+    recorded_at: "2026-12-03"
+    title: "Add Go implementation spine with full REQ parity"
+  risk_analysis:
+    abuse_cases:
+      - "Dual implementations drift if metrics not joined"
+      - "Go port could weaken safety checks if ZIP I/O ARCH skipped"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "Go recompresses entries Ruby copies raw"
+        - "CLI prescan diverges on boundary argv tokens"
+        - "Library hook events missing zip_result"
+      depth_tier: "minimal"
+      depth_change_waiver:
+        approval: "sponsor unblock handoff 2026-12-03"
+        expiry: "2026-12-31"
+        owner: "sponsor"
+        rationale: "Pre-RED scaffold only; restore integrated at verification when Go tests exist"
+      disconfirming_observations:
+        - "If Go output ZIP MD5 differs from Ruby on testdata fixture after prune, raw I/O ARCH is wrong"
+        - "If Go hide-unchanged path takes flock, probe-first contract is wrong"
+      eligibility_triggers_matched:
+        - "cross-language parity"
+        - "filesystem mutation"
+      evidence_references:
+        - "tied-project/working/REQ-CLN_ZIP_GO_SPINE/PLAN.md"
+        - "tied-bundle/docs/multi-language-client-implementation.md"
+      falsification_questions:
+        - "Does Go JSONL match Ruby line-for-line on fixed fixtures?"
+        - "Does hide-unchanged skip lock on both spines?"
+      gate_policy: "advisory"
+      integrated_waiver:
+        approval: "sponsor unblock handoff 2026-12-03"
+        expiry: "2026-12-31"
+        owner: "sponsor"
+        rationale: "Integrated inquiry deferred to verification; persistence trigger acknowledged"
+      not_applicable_policy:
+        sub-adversarial-inquiry-pass: "No executable Go tests at pre_implementation; see evidence/not-applicable-adversarial-pre-implementation.md"
+      prior_depth_tier: "integrated"
+      rationale: "Full product parity across languages; integrated Mode B per spine"
+      research_profile: "integrated-agent"
+    technical_risks:
+      - id: "zip-raw-io"
+        severity: "high"
+        mitigation: "ARCH-CLN_ZIP_ZIP_IO_GO before pruner RED"
+      - id: "token-churn"
+        severity: "medium"
+        mitigation: "Wave A _GO only; Wave B optional"

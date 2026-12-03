@@ -72,3 +72,7 @@ ARCH-CLN_ZIP_REPORTER:
     tests:
       - "test/hide_unchanged_test.rb"
       - "test/output_modes_test.rb"
+ARCH-CLN_ZIP_ZIP_IO_GO:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_ZIP_IO_GO.yaml"
+  name: "Go raw ZIP I/O"
+  status: "Active"

@@ -1,0 +1,11 @@
+feat(go): add Go spine classify, plan, and prune
+
+Checkpoint close-out for REQ-CLN_ZIP_GO_SPINE: go/ module with classifier,
+gitignore ruleset, read-only rewrite plan, ZipTreePruner (macOS flock + raw
+archive/zip Copy), scripts/verify-both.sh, and TIED enrollment for
+REQ-CLN_ZIP_GO_SPINE and ARCH/IMPL-CLN_ZIP_ZIP_IO_GO.
+
+Ruby suite + go test ./... green. Remaining PLAN slices: spine-reporter-cli,
+library-api, testdata-class-c, dual-verify-docs; verification/integrated inquiry deferred.
+
+REQ-CLN_ZIP_GO_SPINE ARCH-CLN_ZIP_ZIP_IO_GO IMPL-CLN_ZIP_ZIP_IO_GO

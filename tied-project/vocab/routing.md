@@ -21,6 +21,7 @@ Use [`../../tied-bundle/vocab/routing.md`](../../tied-bundle/vocab/routing.md) f
 | — | Add client-owned glossary files here | Product-specific concepts, UI, storage, or runtime behavior |
 | 1 | [output-modes.md](output-modes.md) | dry run, --dry-run, reporter, JSONL, --jsonl, color, NO_COLOR, palette |
 | 1 | [library-api.md](library-api.md) | library, embedder, EntryClassifier, RewritePlan, process hook, ClnZip, lib/cln_zip |
+| 1 | [multi-language-implementation.md](multi-language-implementation.md) | polyglot, Go spine, implementation spine, parity class, _GO, _RUBY, multi-language |
 
 ## Ownership
 
