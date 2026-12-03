@@ -1,0 +1,20 @@
+REQ-CLN_ZIP_SAFE_REPLACE:
+  category: "Non-Functional"
+  description: "The rewritten archive is synced, reopened, and verified before an atomic rename replaces the original. Mode, owner, group, and mtime are preserved. The source is left untouched on failure."
+  name: "Verified atomic archive replacement"
+  priority: "P1"
+  satisfaction_criteria:
+    - criterion: "Replacement keeps original mode, owner, group, and mtime"
+      metric: "verify_replacement!"
+    - criterion: "Rewritten archive entries and comment match the retained source entries"
+      metric: "validate_rewritten_archive!"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
+    implementation:
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE"
+    tests: []
+  validation_criteria:
+    - coverage: "No automated test yet; see handoff test gap list"
+      method: "Unit tests"

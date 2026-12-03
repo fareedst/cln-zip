@@ -1,0 +1,15 @@
+IMPL-CLN_ZIP_GITIGNORE_ENGINE:
+  description: "GitignoreRuleSet#ignored? with parent-exclusion early return, GitignoreWildmatch, and load_gitignore_rules in cln-zip.rb"
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_GITIGNORE_ENGINE.yaml"
+  name: "Gitignore engine implementation"
+  status: "Active"
+IMPL-CLN_ZIP_MACOS_BOUNDARY:
+  description: "validate_runtime! and copy_metadata_template! in cln-zip.rb"
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_MACOS_BOUNDARY.yaml"
+  name: "Platform boundary implementation"
+  status: "Active"
+IMPL-CLN_ZIP_PRUNER_PIPELINE:
+  description: "ZipTreePruner lock, build, validate, and install methods in cln-zip.rb"
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_PRUNER_PIPELINE.yaml"
+  name: "Pruner pipeline implementation"
+  status: "Active"

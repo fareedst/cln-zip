@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:0bd86778c7d9ed977153523a660a3cad0a40f4e1fa9561af18837ade1ecaf0a3",
+      "kind": "adversarial_inquiry_obligation",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_GITIGNORE_RULES/adversarial-inquiry/phase-pre_implementation/run-gitignore-rules-pre-impl-2026-12-03/obligation-report.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-report.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:2f0a8b24367fc196370b5bd9b8758584087473ec6ef051852d39768f37fdb556",
+      "kind": "adversarial_inquiry_provenance",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_GITIGNORE_RULES/adversarial-inquiry/phase-pre_implementation/run-gitignore-rules-pre-impl-2026-12-03/evidence-provenance.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "provenance_identity"
+      ],
+      "schema_version": "adversarial-inquiry-provenance.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:3a9894d8b7bf026b5d057a0fe3c4c85430cfa83ce6fd7679e52f7a32250f1a3c",
+      "kind": "adversarial_inquiry_ledger",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_GITIGNORE_RULES/adversarial-inquiry/phase-pre_implementation/run-gitignore-rules-pre-impl-2026-12-03/finding-ledger.jsonl",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-finding.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:5b39a95cffada1262870df02aed63e62fcb49cbc4343d67b02f098e81952375a",
+      "kind": "citdp_record",
+      "path": "tied-project/citdp/CITDP-REQ-CLN_ZIP_GITIGNORE_RULES.yaml",
+      "phase": null,
+      "proof_boundaries": [
+        "citdp_snapshot_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:64380ef9802cb8b065cfce351867df20913b26d284ea812f47eb693c4f438b75",
+      "kind": "adversarial_inquiry_gate",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_GITIGNORE_RULES/adversarial-inquiry/phase-pre_implementation/run-gitignore-rules-pre-impl-2026-12-03/gate-result.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-gate.v1",
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": null,
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-12-03T03:32:30.150Z",
+    "generator": "request_evidence_envelope_patch",
+    "revision": 5
+  },
+  "gaps": [
+    {
+      "artifact_kind": "evidence_chain_profile",
+      "code": "expected_artifact_missing",
+      "detail": "Integrated depth expects evidence-chain-profile artifact",
+      "phase": null,
+      "severity": "error",
+      "source": "profile-cross-link"
+    }
+  ],
+  "identity": {
+    "depth_tier": "integrated",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "b0755ab15bb01d0e",
+    "request_token": "REQ-CLN_ZIP_GITIGNORE_RULES"
+  },
+  "runs": [
+    {
+      "generator": "tied_adversarial_inquiry_run",
+      "phase": "pre_implementation",
+      "run_id": "gitignore-rules-pre-impl-2026-12-03",
+      "started_at": null
+    }
+  ],
+  "schema_version": "request-evidence-envelope.v1"
+}

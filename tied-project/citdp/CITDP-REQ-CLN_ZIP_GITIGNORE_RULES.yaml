@@ -1,0 +1,99 @@
+CITDP-REQ-CLN_ZIP_GITIGNORE_RULES:
+  change_definition:
+    current_behavior: "GitignoreRuleSet#ignored? checks each path prefix and lets the last matching rule win across prefixes, so '!build/keep.txt' re-includes build/keep.txt even when 'build/' is excluded."
+    desired_behavior: "Once a parent directory is excluded, no descendant may be re-included, matching git check-ignore."
+    non_goals:
+      - "Adding other gitignore features"
+      - "Changing last-match-wins within a single path"
+      - "Changing manual --exclude-dir or --exclude-file semantics"
+    success_criteria:
+      - "All 23 pre-existing tests still pass"
+      - "git check-ignore agrees with the engine on the build/ and !build/keep.txt case"
+      - "test_gitignore_negation_cannot_reinclude_under_excluded_directory passes"
+    unchanged_behavior: "Negation of a file whose parent directory is not excluded (test_gitignore_negation) and all manual exclude semantics."
+  completion_criteria:
+    activation:
+      artifact_hashes: {}
+      phase: "verification"
+      project_id: "~"
+      request_token: "REQ-CLN_ZIP_GITIGNORE_RULES"
+      run_id: "~"
+      scope: []
+      scope_hash: "~"
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "Not yet run"
+  evidence:
+    command_seq:
+      - "ruby test/cln_zip_test.rb"
+      - "git check-ignore -v --no-index build/keep.txt (in a temp repo)"
+    manifest_reference: "~"
+    profile_reference: "~"
+    proof_boundaries:
+      - "Git comparison covers only the build/ case, not nested directories"
+  impact_analysis:
+    impl_inventory_notes: "IMPL-CLN_ZIP_GITIGNORE_ENGINE"
+    modules_or_boundaries: "cln-zip.rb GitignoreRuleSet#ignored? only"
+    tied_tokens_affected:
+      - "ARCH-CLN_ZIP_GITIGNORE_ENGINE"
+      - "IMPL-CLN_ZIP_GITIGNORE_ENGINE"
+      - "REQ-CLN_ZIP_GITIGNORE_RULES"
+    tied_tokens_new: []
+  leap_feedback:
+    divergences_from_analysis: "Process deviation: the RED test and product fix were written before the pre_implementation gate was run and before IMPL pseudocode was authored. Recorded here; not repaired retroactively."
+    record_status: "draft"
+    tied_stack_updates_required:
+      - "IMPL-CLN_ZIP_GITIGNORE_ENGINE essence pseudocode not yet authored"
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_GITIGNORE_RULES"
+    recorded_at: "2026-12-03"
+    title: "Gitignore negation must not re-include under an excluded parent directory"
+  risk_analysis:
+    abuse_cases: []
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "*.log excluded with !important.log and no excluded parent: must still be re-included"
+        - "build/ excluded with !build/keep.txt: pre-fix engine re-includes build/keep.txt (must now be removed)"
+      depth_change_waiver: null
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "RED test output before the fix: Actual [build/keep.txt, keep.txt]; engine returned keep=false for build/keep.txt"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "cln-zip.rb: GitignoreRuleSet#ignored? (early return for non-final excluded prefixes)"
+        - "test/cln_zip_test.rb: test_gitignore_negation_cannot_reinclude_under_excluded_directory"
+      falsification_questions:
+        - "Does any existing test depend on negation under an excluded parent?"
+        - "Does git check-ignore disagree with the engine for nested excluded directories?"
+      gate_policy: "advisory"
+      integrated_waiver: null
+      prior_depth_tier: null
+      rationale: "Single-function change in a local CLI; no external input, auth, or network involved"
+      research_profile: "integrated-agent"
+      strict_eligibility_prerequisites: []
+    quality_profiles: []
+    residual_risk:
+      expiry: "2027-12-31"
+      owner: "Fareed Stevenson"
+      summary: "Automated tests cover the single-level negation case only; no test for multi-level parents or directory negation"
+    risks:
+      - "Early return could skip a later rule that is meant to apply to the final path itself; mitigated by returning only for non-final prefixes"
+    scenarios:
+      - "!important.log with *.log and no excluded parent: must still be re-included"
+      - "build/ excluded and !build/keep.txt present: keep.txt must remain in the zip's removal set"
+  tdd_sequence:
+    summary: "RED: test_gitignore_negation_cannot_reinclude_under_excluded_directory failed with [build/keep.txt, keep.txt]. GREEN: early return in ignored? for non-final excluded prefixes. Full suite 24 runs, 0 failures."
+  test_strategy:
+    matrix_notes: "Unit tests in test/cln_zip_test.rb; git check-ignore cross-check run manually"
+    summary: "RED test first, then minimal change; full suite as regression"

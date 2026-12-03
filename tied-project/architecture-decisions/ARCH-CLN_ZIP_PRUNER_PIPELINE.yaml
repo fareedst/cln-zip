@@ -1,0 +1,24 @@
+ARCH-CLN_ZIP_PRUNER_PIPELINE:
+  cross_references:
+    - "REQ-CLN_ZIP_CLI_CONTRACT"
+    - "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"
+    - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+    - "REQ-CLN_ZIP_REJECT_UNSAFE_INPUT"
+    - "REQ-CLN_ZIP_SAFE_REPLACE"
+  decision: "Process each archive as lock source, build pruned archive into a staging file, validate it, then install it with an atomic rename. Failures are isolated per file."
+  implementation_approach:
+    details:
+      - "install_archive! copies metadata with /bin/cp -p and verifies before File.rename"
+      - "Retained entries are copied with copy_raw_entry"
+      - "Source is opened with flock and inode checks"
+    summary: "ZipTreePruner#prune_file runs with_locked_source, build_pruned_archive, validate_rewritten_archive!, and install_archive!."
+  name: "Pruner pipeline"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE"
+    requirements:
+      - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+      - "REQ-CLN_ZIP_SAFE_REPLACE"
+    tests:
+      - "test/cln_zip_test.rb"

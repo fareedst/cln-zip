@@ -1,0 +1,15 @@
+ARCH-CLN_ZIP_GITIGNORE_ENGINE:
+  description: "GitignoreRuleSet and GitignoreWildmatch parse and evaluate gitignore rules separately from the pruner, with last-match-wins and git-style parent exclusion."
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_GITIGNORE_ENGINE.yaml"
+  name: "Gitignore rule engine"
+  status: "Active"
+ARCH-CLN_ZIP_MACOS_BOUNDARY:
+  description: "Hard macOS runtime check, /bin/cp -p for metadata template, and a required rubyzip raw-copy API (count_entries, write_buffer, copy_raw_entry)."
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_MACOS_BOUNDARY.yaml"
+  name: "macOS and rubyzip platform boundary"
+  status: "Active"
+ARCH-CLN_ZIP_PRUNER_PIPELINE:
+  description: "Per-archive pipeline: lock source, build pruned archive into a staging file, validate it, then install it atomically."
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_PRUNER_PIPELINE.yaml"
+  name: "Pruner pipeline"
+  status: "Active"

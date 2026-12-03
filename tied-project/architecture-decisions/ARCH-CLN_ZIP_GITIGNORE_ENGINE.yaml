@@ -1,0 +1,18 @@
+ARCH-CLN_ZIP_GITIGNORE_ENGINE:
+  cross_references:
+    - "REQ-CLN_ZIP_GITIGNORE_RULES"
+  decision: "Gitignore parsing and matching live in GitignoreRuleSet and GitignoreWildmatch, apart from the pruner. Rules are last-match-wins. A matched parent directory excludes all descendants, as in git."
+  implementation_approach:
+    details:
+      - "GitignoreWildmatch handles ** and anchoring"
+      - "Negation is evaluated per prefix with last-match-wins"
+    summary: "GitignoreRuleSet#ignored? checks each path prefix in order and returns early when a parent directory is excluded."
+  name: "Gitignore rule engine"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_GITIGNORE_ENGINE"
+    requirements:
+      - "REQ-CLN_ZIP_GITIGNORE_RULES"
+    tests:
+      - "test/cln_zip_test.rb"

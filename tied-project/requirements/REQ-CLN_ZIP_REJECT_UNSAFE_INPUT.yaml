@@ -1,0 +1,20 @@
+REQ-CLN_ZIP_REJECT_UNSAFE_INPUT:
+  category: "Non-Functional"
+  description: "Symbolic links, multiply linked files, encrypted entries, leading preambles, inconsistent central directories, and unsafe parent directories are rejected without modifying the source."
+  name: "Reject unsafe ZIP inputs"
+  priority: "P1"
+  satisfaction_criteria:
+    - criterion: "Encrypted entries and leading preambles are rejected"
+      metric: "build_pruned_archive"
+    - criterion: "Symbolic links and hard-linked files are rejected"
+      metric: "with_locked_source"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
+    implementation:
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE"
+    tests: []
+  validation_criteria:
+    - coverage: "No automated test yet; see handoff test gap list"
+      method: "Unit tests"

@@ -1,0 +1,21 @@
+REQ-CLN_ZIP_PRUNE_ENTRIES:
+  category: "Functional"
+  description: "Remove ZIP entries matching directory, file, or gitignore exclude rules from each given archive, rewriting the archive in place. Unchanged archives are not rewritten."
+  name: "Prune matching entries from ZIP archives in place"
+  priority: "P1"
+  satisfaction_criteria:
+    - criterion: "Archives with no matching entries are left unchanged"
+      metric: "test_unchanged_archive_reports_without_rewrite"
+    - criterion: "Matching entries are removed and the count of removed and kept entries is reported"
+      metric: "test_exclude_dir_nested_path_matches_anywhere"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
+    implementation:
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE"
+    tests:
+      - "test/cln_zip_test.rb"
+  validation_criteria:
+    - coverage: "test/cln_zip_test.rb exclude and prune tests"
+      method: "Unit tests"

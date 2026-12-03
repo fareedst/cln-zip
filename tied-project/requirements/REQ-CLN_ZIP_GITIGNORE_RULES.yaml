@@ -1,0 +1,28 @@
+REQ-CLN_ZIP_GITIGNORE_RULES:
+  category: "Functional"
+  description: "--git-mode, --gitignore, and --gitignore-stdin add gitignore-format rules that merge with manual excludes. Negation follows git: a path under an excluded directory cannot be re-included."
+  name: "Gitignore-style exclude rules"
+  priority: "P1"
+  satisfaction_criteria:
+    - id: "SC-GITIGNORE-01"
+      metric: "test_gitignore_negation"
+      text: "Negation re-includes a file only when no parent directory is excluded"
+    - id: "SC-GITIGNORE-02"
+      metric: "test_gitignore_negation_cannot_reinclude_under_excluded_directory"
+      text: "A negated file under an excluded directory stays excluded, as in git"
+    - id: "SC-GITIGNORE-03"
+      metric: "test_git_mode_loads_cwd_gitignore"
+      text: "--git-mode reads .gitignore from the current directory"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_GITIGNORE_ENGINE"
+    implementation:
+      - "IMPL-CLN_ZIP_GITIGNORE_ENGINE"
+    tests:
+      - "test/cln_zip_test.rb"
+  validation_criteria:
+    - coverage: "negation case"
+      method: "Manual comparison with git check-ignore"
+    - coverage: "gitignore tests in test/cln_zip_test.rb"
+      method: "Unit tests"

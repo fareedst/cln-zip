@@ -1,0 +1,23 @@
+REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS:
+  category: "Functional"
+  description: "--exclude-dir matches consecutive path components anywhere in the entry path. --exclude-file matches non-directory entries only. A leading slash anchors the pattern to the ZIP root. Globs apply per component."
+  name: "Manual exclude pattern semantics"
+  priority: "P1"
+  satisfaction_criteria:
+    - criterion: "Anchored patterns match only at the ZIP root"
+      metric: "test_exclude_dir_nested_path_root_anchor"
+    - criterion: "Directory patterns match consecutive components anywhere unless anchored"
+      metric: "test_exclude_dir_nested_path_matches_anywhere"
+    - criterion: "File patterns never remove directory entries"
+      metric: "test_exclude_file_removes_leaf_files_only"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
+    implementation:
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE"
+    tests:
+      - "test/cln_zip_test.rb"
+  validation_criteria:
+    - coverage: "exclude tests in test/cln_zip_test.rb"
+      method: "Unit tests"

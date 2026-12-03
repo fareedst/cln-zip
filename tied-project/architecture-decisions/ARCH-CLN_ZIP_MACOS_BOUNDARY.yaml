@@ -1,0 +1,17 @@
+ARCH-CLN_ZIP_MACOS_BOUNDARY:
+  cross_references:
+    - "REQ-CLN_ZIP_SAFE_REPLACE"
+  decision: "The tool is macOS-only and fails at startup elsewhere. It requires /bin/cp and rubyzip raw-copy APIs."
+  implementation_approach:
+    details:
+      - "copy_metadata_template! calls /bin/cp -p"
+      - "Zip::OutputStream.copy_raw_entry and write_buffer are required"
+    summary: "validate_runtime! checks platform, /bin/cp, and rubyzip API presence before any archive is touched."
+  name: "macOS and rubyzip platform boundary"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_MACOS_BOUNDARY"
+    requirements:
+      - "REQ-CLN_ZIP_SAFE_REPLACE"
+    tests: []
