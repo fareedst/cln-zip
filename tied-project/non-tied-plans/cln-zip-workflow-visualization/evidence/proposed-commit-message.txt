@@ -1,0 +1,17 @@
+docs: add README, project overview, and workflow hub
+
+Introduce maintainer docs (PROJECT_OVERVIEW, hub_only workflow
+inventory) and a minimal operator README. Record non-TIED plan and
+handoff artifacts for the documentation passes.
+
+Staging map:
+  README.md
+  docs/PROJECT_OVERVIEW.md
+  docs/cln-zip-workflows.md
+  docs/README.md
+  tied-project/non-tied-plans/
+
+Excluded (unrelated drift):
+  tied-project/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/*
+  notes/
+  .claude/

@@ -1,0 +1,20 @@
+# CITDP (non-TIED) — docs-only project overview
+# tied_tokens_new: [] — no client REQ/ARCH/IMPL minting per @project-overview skill.
+
+schema: citdp-record.v1
+request: PLAN-CLN_ZIP_PROJECT_OVERVIEW
+change_summary: "Author docs/PROJECT_OVERVIEW.md and minimal README with Project overview link for cln-zip TIED client."
+tied_tokens_new: []
+profile_depth: minimal
+gate_policy: advisory
+diff_scoped_crap: false
+impact:
+  product:
+    - docs/PROJECT_OVERVIEW.md
+    - README.md
+  tied_project: []
+  tied_bundle: []
+risks:
+  - id: doc-drift
+    text: "Fig 5 test count or pipeline description diverges from code"
+    mitigation: "Re-run test suite and grep test methods before handoff"

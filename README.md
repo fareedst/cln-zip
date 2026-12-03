@@ -1,0 +1,67 @@
+# cln-zip
+
+Remove matching directory trees and files from ZIP archives **in place** on **macOS**. Uses manual glob excludes and optional gitignore rules; keeps surviving entries as raw compressed data and replaces each archive only after verification.
+
+## Requirements
+
+- macOS
+- Ruby
+- Gems: **`rubyzip`** (must support `count_entries`, `write_buffer`, `copy_raw_entry`) and **`minitest`** (for the test suite)
+
+```bash
+gem install rubyzip minitest
+```
+
+## Usage
+
+```bash
+ruby cln-zip.rb --exclude-dir PATTERN --exclude-file PATTERN FILE.zip [FILE.zip ...]
+ruby cln-zip.rb --git-mode FILE.zip [FILE.zip ...]
+ruby cln-zip.rb --dry-run --jsonl --exclude-dir node_modules FILE.zip
+```
+
+Plural options accept one or more values until the next option or a bare `--`:
+
+```bash
+ruby cln-zip.rb --exclude-dirs node_modules 'playwright/.cache' \
+  --exclude-files '*.map' -- dist/*.zip
+ruby cln-zip.rb --zips backups/*.zip --exclude-dirs target
+```
+
+Useful flags:
+
+- `--git-mode` — load `.gitignore` from the current working directory
+- `--gitignore FILE` / `--gitignore-stdin` — additional gitignore rules
+- `--dry-run` — list entries that would be removed; do not write
+- `--jsonl` — one JSON object per line on stdout (no color)
+- `--no-color` — plain output (`NO_COLOR` also disables color)
+- `--show-unchanged` — include archives with nothing to remove (default: omit them from success output)
+
+Quote patterns in the shell so wildcards are not expanded before Ruby sees them.
+
+A leading `/` on a pattern anchors to the ZIP root. By default, archives with nothing to remove produce no success line in text mode.
+
+Optional symlink for PATH:
+
+```bash
+ln -s "$PWD/cln-zip.rb" ~/.local/bin/cln-zip
+```
+
+## Tests
+
+From the repository root:
+
+```bash
+ruby test/cln_zip_test.rb
+ruby test/output_modes_test.rb
+ruby test/hide_unchanged_test.rb
+ruby test/multi_target_options_test.rb
+```
+
+## TIED and agents
+
+This repository is a TIED client. Contributors and coding agents follow [AGENTS.md](AGENTS.md).
+
+## Project overview
+
+For module layout, runtime path, requirement traceability, and how `tied-project/` relates to the script, see the [Project overview](docs/PROJECT_OVERVIEW.md).

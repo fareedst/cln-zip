@@ -1,0 +1,21 @@
+# CITDP (non-TIED) — workflow visualization hub
+# tied_tokens_new: [] per @workflow-visualization skill.
+
+schema: citdp-record.v1
+request: PLAN-CLN_ZIP_WORKFLOW_VIZ
+change_summary: "Author docs/cln-zip-workflows.md hub (hub_only), docs/README.md, PROJECT_OVERVIEW cross-link."
+tied_tokens_new: []
+profile_depth: minimal
+gate_policy: advisory
+diff_scoped_crap: false
+impact:
+  product:
+    - docs/cln-zip-workflows.md
+    - docs/README.md
+    - docs/PROJECT_OVERVIEW.md
+  tied_project: []
+  tied_bundle: []
+risks:
+  - id: path-leak
+    text: "Operator notes paths copied into sponsor-facing docs"
+    mitigation: "rg audit; generic backup-glob prose only"
