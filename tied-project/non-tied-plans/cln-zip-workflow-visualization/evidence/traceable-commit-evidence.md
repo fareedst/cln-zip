@@ -37,4 +37,4 @@ N/A — no MCP feedback ingest this pass.
 
 ## Commit SHA
 
-(To be recorded after `git commit`.)
+`45f0c20` — docs: add README, project overview, and workflow hub
