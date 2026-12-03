@@ -1,0 +1,96 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:3f9a544a71a948de0598e1db55bb38fcc27878ac02ae9b9034ae462acb850fb3",
+      "kind": "adversarial_inquiry_obligation",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-pre_implementation/run-multi-target-pre-impl-2026-12-03/obligation-report.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-report.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:6b1ce62ae528967956a7bb0f4d39c7d403aa334417901e3397e4cddd7872971b",
+      "kind": "adversarial_inquiry_ledger",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-pre_implementation/run-multi-target-pre-impl-2026-12-03/finding-ledger.jsonl",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-finding.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:7a0a0e5740b956a24705e98b977949967b7f7604e9f431c7e00c864251d75953",
+      "kind": "citdp_record",
+      "path": "tied-project/citdp/CITDP-REQ-CLN_ZIP_MULTI_TARGET_OPTIONS.yaml",
+      "phase": null,
+      "proof_boundaries": [
+        "citdp_snapshot_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:b750adbba7e6a15aa30f5813331583a8ef1c532ebe25183359ddd2f51c56f3ff",
+      "kind": "adversarial_inquiry_gate",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-pre_implementation/run-multi-target-pre-impl-2026-12-03/gate-result.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-gate.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:e378ff39838cbf7fc008852c4a8578278d24407286c1aa07f47e37311458480b",
+      "kind": "adversarial_inquiry_provenance",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-pre_implementation/run-multi-target-pre-impl-2026-12-03/evidence-provenance.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "provenance_identity"
+      ],
+      "schema_version": "adversarial-inquiry-provenance.v1",
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": null,
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-12-03T04:10:49.107Z",
+    "generator": "request_evidence_envelope_patch",
+    "revision": 5
+  },
+  "gaps": [
+    {
+      "artifact_kind": "evidence_chain_profile",
+      "code": "expected_artifact_missing",
+      "detail": "Integrated depth expects evidence-chain-profile artifact",
+      "phase": null,
+      "severity": "error",
+      "source": "profile-cross-link"
+    }
+  ],
+  "identity": {
+    "depth_tier": "integrated",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "b0755ab15bb01d0e",
+    "request_token": "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+  },
+  "runs": [
+    {
+      "generator": "tied_adversarial_inquiry_run",
+      "phase": "pre_implementation",
+      "run_id": "multi-target-pre-impl-2026-12-03",
+      "started_at": null
+    }
+  ],
+  "schema_version": "request-evidence-envelope.v1"
+}

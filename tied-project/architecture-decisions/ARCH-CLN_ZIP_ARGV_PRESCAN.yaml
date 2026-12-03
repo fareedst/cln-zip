@@ -1,0 +1,19 @@
+ARCH-CLN_ZIP_ARGV_PRESCAN:
+  cross_references:
+    - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+  decision: "Plural option groups are extracted from argv before OptionParser runs, because OptionParser has no variadic options. Groups end at the next token that starts with - or at a bare --. Plural options are documented with separator lines, not registered with opts.on, so the = form falls through to OptionParser and fails."
+  implementation_approach:
+    details:
+      - "Existing presence checks in parse_cli run on merged values"
+      - "Positional ZIP paths are merged after --zips targets, in command-line order"
+      - "Zero targets raises OptionParser::MissingArgument"
+    summary: "extract_multi_target_options returns the remaining argv and collected lists; parse_cli merges them into the existing option collections."
+  name: "Argv pre-scan"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_ARGV_PRESCAN"
+    requirements:
+      - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+    tests:
+      - "test/cln_zip_test.rb"

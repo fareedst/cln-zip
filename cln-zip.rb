@@ -16,6 +16,12 @@ require "zip"
 #   ruby cln-zip.rb --git-mode --gitignore deploy.ignore dist/app.zip
 #   ruby cln-zip.rb --exclude-dir node_modules --exclude-dir 'playwright/.cache' \
 #                  --exclude-file '*.map' dist/*.zip
+#   ruby cln-zip.rb --exclude-dirs node_modules 'playwright/.cache' \
+#                  --exclude-files '*.map' -- dist/*.zip
+#
+# Plural options (--exclude-dirs, --exclude-files, --gitignore-files, --zips) take one
+# or more targets up to the next option or a bare "--". Use --zips to pass ZIP paths
+# after a plural option; ZIP paths before any plural option need no marker.
 
 ##
 # Removes selected directory trees and files from ZIP archives.
@@ -886,6 +892,45 @@ def load_gitignore_rules(git_mode:, files:, read_stdin:, stdin: $stdin, stderr: 
   rules
 end
 
+# [IMPL-CLN_ZIP_ARGV_PRESCAN] [ARCH-CLN_ZIP_ARGV_PRESCAN] [REQ-CLN_ZIP_MULTI_TARGET_OPTIONS]
+MULTI_TARGET_OPTIONS = %w[--exclude-dirs --exclude-files --gitignore-files --zips].freeze
+
+##
+# Removes plural option groups from argv before OptionParser runs. A group opens at
+# a plural option and takes every following token that does not start with "-".
+# A bare "--" ends the scan; everything after it is left for OptionParser.
+# Returns [remaining_argv, groups] where groups maps option name to its targets.
+#
+def extract_multi_target_options(argv)
+  remaining = []
+  groups = Hash.new { |hash, key| hash[key] = [] }
+  index = 0
+
+  while index < argv.length
+    token = argv[index]
+
+    if MULTI_TARGET_OPTIONS.include?(token)
+      index += 1
+      targets = []
+      while index < argv.length && !argv[index].start_with?("-")
+        targets << argv[index]
+        index += 1
+      end
+      raise OptionParser::MissingArgument, token if targets.empty?
+
+      groups[token].concat(targets)
+    elsif token == "--"
+      remaining.concat(argv[index..])
+      break
+    else
+      remaining << token
+      index += 1
+    end
+  end
+
+  [remaining, groups]
+end
+
 def build_option_parser(options)
   OptionParser.new do |opts|
     opts.banner =
@@ -897,6 +942,12 @@ def build_option_parser(options)
     opts.separator "Patterns may be nested (b/c). A leading / anchors to the ZIP root."
     opts.separator "--git-mode reads .gitignore from the current working directory."
     opts.separator "When processing multiple ZIPs, failures are reported per file and remaining files continue."
+    opts.separator ""
+    opts.separator "Plural options take one or more targets up to the next option or a bare --:"
+    opts.separator "  --exclude-dirs PATTERN...     same as repeated --exclude-dir"
+    opts.separator "  --exclude-files PATTERN...    same as repeated --exclude-file"
+    opts.separator "  --gitignore-files FILE...     same as repeated --gitignore"
+    opts.separator "  --zips FILE.zip...            ZIP paths, kept alongside positional ZIP paths"
     opts.separator ""
     opts.separator "Options:"
 
@@ -942,9 +993,16 @@ def parse_cli(argv, stdin: $stdin, stderr: $stderr)
     gitignore_stdin: false
   }
 
+  remaining_argv, groups = extract_multi_target_options(argv)
+
   parser = build_option_parser(options)
 
-  zip_paths = parser.parse(argv)
+  zip_paths = parser.parse(remaining_argv)
+
+  options[:exclude_dirs].concat(groups["--exclude-dirs"])
+  options[:exclude_files].concat(groups["--exclude-files"])
+  options[:gitignore_files].concat(groups["--gitignore-files"])
+  zip_paths += groups["--zips"]
 
   gitignore =
     if options[:git_mode] || options[:gitignore_files].any? || options[:gitignore_stdin]

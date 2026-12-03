@@ -1,3 +1,8 @@
+IMPL-CLN_ZIP_ARGV_PRESCAN:
+  description: "extract_multi_target_options in cln-zip.rb, called from parse_cli before OptionParser runs."
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_ARGV_PRESCAN.yaml"
+  name: "Argv pre-scan implementation"
+  status: "Active"
 IMPL-CLN_ZIP_GITIGNORE_ENGINE:
   description: "GitignoreRuleSet#ignored? with parent-exclusion early return, GitignoreWildmatch, and load_gitignore_rules in cln-zip.rb"
   detail_file: "implementation-decisions/IMPL-CLN_ZIP_GITIGNORE_ENGINE.yaml"

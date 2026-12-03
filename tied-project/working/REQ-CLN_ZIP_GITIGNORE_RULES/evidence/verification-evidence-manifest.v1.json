@@ -1,0 +1,47 @@
+{
+  "command_results": [
+    {
+      "command": "ruby test/cln_zip_test.rb",
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "diagnostics": [
+        "24 runs, 54 assertions, 0 failures, 0 errors, 0 skips"
+      ],
+      "exit_code": 0,
+      "id": "unit-tests-full-suite",
+      "result": "passed"
+    }
+  ],
+  "commit": "70dc4a7",
+  "covered_tokens": [
+    "ARCH-CLN_ZIP_GITIGNORE_ENGINE",
+    "IMPL-CLN_ZIP_GITIGNORE_ENGINE",
+    "REQ-CLN_ZIP_GITIGNORE_RULES"
+  ],
+  "environment": {
+    "platform": "darwin arm64",
+    "ruby": "3.0.3",
+    "rubyzip": "installed"
+  },
+  "human_decisions": {
+    "references": [],
+    "stored_separately": true
+  },
+  "proof_boundaries": [
+    "Git comparison covers only the build/ case, not nested directories",
+    "Single-level excluded parent only"
+  ],
+  "quality_rows": [
+    {
+      "applicability": "applicable",
+      "attribute": "baseline-functional",
+      "command_or_test": "test_gitignore_negation_cannot_reinclude_under_excluded_directory",
+      "evidence_method": "unit test",
+      "id": "QR-GITIGNORE-NEGATION",
+      "limitation": "single-level parent only",
+      "rationale": "Negation under excluded parent must match git",
+      "result": "passed"
+    }
+  ],
+  "run_id": "gitignore-rules-verify-2026-12-03",
+  "schema_version": "verification-evidence-manifest.v1"
+}

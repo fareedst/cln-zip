@@ -1,0 +1,35 @@
+REQ-CLN_ZIP_MULTI_TARGET_OPTIONS:
+  category: "Functional"
+  description: "Plural options --exclude-dirs, --exclude-files, --gitignore-files, and --zips each accept one or more targets, ending at the next option or a bare --. Singular forms are unchanged. Exact option names only; the = form is not supported."
+  name: "Multi-target command-line options"
+  priority: "P2"
+  related_requirements:
+    depends_on:
+      - "REQ-CLN_ZIP_CLI_CONTRACT"
+    related_to:
+      - "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"
+    supersedes: []
+  satisfaction_criteria:
+    - id: "SC-MULTI-01"
+      metric: "test_plural_exclude_dirs_expands_to_singular"
+      text: "--exclude-dirs a b c is equivalent to three --exclude-dir options, ending at the next option"
+    - id: "SC-MULTI-02"
+      metric: "test_zips_option_collects_archives"
+      text: "--zips collects ZIP paths that are kept alongside positional ZIP paths"
+    - id: "SC-MULTI-03"
+      metric: "test_plural_option_without_targets_raises"
+      text: "A plural option with no targets raises MissingArgument"
+    - id: "SC-MULTI-04"
+      metric: "test_equals_form_is_rejected"
+      text: "--exclude-dirs=a is rejected as an invalid option, not silently ignored"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_ARGV_PRESCAN"
+    implementation:
+      - "IMPL-CLN_ZIP_ARGV_PRESCAN"
+    tests:
+      - "test/cln_zip_test.rb"
+  validation_criteria:
+    - coverage: "test/cln_zip_test.rb multi-target tests"
+      method: "Unit tests"

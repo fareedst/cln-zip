@@ -1,0 +1,107 @@
+CITDP-REQ-CLN_ZIP_MULTI_TARGET_OPTIONS:
+  change_definition:
+    current_behavior: "Each --exclude-dir, --exclude-file, and --gitignore takes one value per occurrence. ZIP paths are positional."
+    desired_behavior: "--exclude-dirs, --exclude-files, --gitignore-files, and --zips accept one or more targets, ending at the next option or a bare --. Singular forms are unchanged."
+    non_goals:
+      - "Abbreviations or --option=value forms for plural options"
+      - "Changing singular option behavior"
+      - "Changing ZIP processing"
+    success_criteria:
+      - "All 24 pre-existing tests pass unchanged"
+      - "The 8 new multi-target tests pass"
+      - "The example from the request runs and removes the expected entries"
+    unchanged_behavior: "Singular options, positional ZIP paths, and all exclude matching semantics."
+  completion_criteria:
+    activation:
+      artifact_hashes: {}
+      phase: "verification"
+      project_id: "~"
+      request_token: "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+      run_id: "~"
+      scope: []
+      scope_hash: "~"
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "Not yet run"
+  evidence:
+    command_seq:
+      - "ruby test/cln_zip_test.rb"
+      - "ruby cln-zip.rb app.zip --exclude-dirs node_modules dir1 --exclude-files '*.log'"
+      - "ruby cln-zip.rb --exclude-dirs=a app.zip"
+    manifest_reference: "~"
+    profile_reference: "~"
+    proof_boundaries:
+      - "Manual CLI run covers one ZIP; multi-ZIP with --zips is covered only by unit tests"
+  impact_analysis:
+    impl_inventory_notes: "IMPL-CLN_ZIP_ARGV_PRESCAN"
+    modules_or_boundaries: "cln-zip.rb extract_multi_target_options and parse_cli; build_option_parser help text"
+    tied_tokens_affected:
+      - "ARCH-CLN_ZIP_ARGV_PRESCAN"
+      - "IMPL-CLN_ZIP_ARGV_PRESCAN"
+      - "REQ-CLN_ZIP_CLI_CONTRACT"
+      - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+    tied_tokens_new:
+      - "ARCH-CLN_ZIP_ARGV_PRESCAN"
+      - "IMPL-CLN_ZIP_ARGV_PRESCAN"
+      - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+  leap_feedback:
+    divergences_from_analysis: "Process deviation: RED tests and product code were written before the pre_implementation gate was run. The IMPL pseudocode was written before the RED tests. Recorded here; not repaired retroactively."
+    record_status: "draft"
+    tied_stack_updates_required: []
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+    recorded_at: "2026-12-03"
+    title: "Plural options that accept multiple targets up to the next option"
+  risk_analysis:
+    abuse_cases: []
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "--exclude-dirs (nothing after it): must raise MissingArgument, not return an empty list"
+        - "--exclude-dirs -x: the -x token is not a target and must be treated as an option"
+        - "--exclude-files a.zip b.zip: both become exclude targets, not ZIPs; a ZIP must go before the group or behind --zips"
+      depth_change_waiver: null
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "The pre-implementation check was not run before the RED tests were written. Recorded as a process deviation."
+      eligibility_triggers_matched:
+        - "external_input"
+      evidence_references:
+        - "cln-zip.rb: extract_multi_target_options"
+        - "test/cln_zip_test.rb: test_bare_double_dash_ends_plural_group"
+        - "test/cln_zip_test.rb: test_plural_option_without_targets_raises"
+      falsification_questions:
+        - "Can a plural target legitimately start with -? If so, the current rule blocks it."
+        - "Does a bare -- inside a plural group end the group in every position?"
+      gate_policy: "advisory"
+      integrated_waiver: null
+      prior_depth_tier: null
+      rationale: "Command-line arguments are external input, which the integrated eligibility rule treats as a trigger"
+      research_profile: "integrated-agent"
+      strict_eligibility_prerequisites: []
+    residual_risk:
+      expiry: "2027-12-31"
+      owner: "Fareed Stevenson"
+      summary: "A target that starts with - cannot be given through a plural option; same limit as the singular options"
+    risks:
+      - "A ZIP path placed after a plural option is taken as a target; mitigated by --zips, positional-first ordering, and the -- terminator"
+      - "Singular and plural targets of the same option are concatenated, so their relative order is not preserved"
+    scenarios:
+      - "--exclude-dirs with nothing after it: must raise MissingArgument"
+      - "--exclude-dirs=a: must be rejected, not silently dropped"
+      - "--zips combined with positional ZIPs: both kept, positional first"
+  tdd_sequence:
+    summary: "RED: 7 of 8 new tests failed; the equals-form test passed before the change because OptionParser already rejects it. Two RED inputs were wrong (ZIP path swallowed by a plural group) and were corrected before implementation. GREEN: extract_multi_target_options and parse_cli merge; 32 runs, 0 failures."
+  test_strategy:
+    matrix_notes: "Unit tests in test/cln_zip_test.rb; CLI run against a temp ZIP for the request example"
+    summary: "RED tests for each SC-MULTI criterion, then the minimal pre-scan; full suite as regression"

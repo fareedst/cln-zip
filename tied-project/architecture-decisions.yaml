@@ -1,3 +1,8 @@
+ARCH-CLN_ZIP_ARGV_PRESCAN:
+  description: "A pre-scan removes plural option groups from argv before OptionParser runs. OptionParser keeps only single-value options."
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_ARGV_PRESCAN.yaml"
+  name: "Argv pre-scan for variadic options"
+  status: "Active"
 ARCH-CLN_ZIP_GITIGNORE_ENGINE:
   description: "GitignoreRuleSet and GitignoreWildmatch parse and evaluate gitignore rules separately from the pruner, with last-match-wins and git-style parent exclusion."
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_GITIGNORE_ENGINE.yaml"

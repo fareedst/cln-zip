@@ -18,6 +18,13 @@ REQ-CLN_ZIP_GITIGNORE_RULES:
   detail_file: "requirements/REQ-CLN_ZIP_GITIGNORE_RULES.yaml"
   name: "Gitignore-style exclude rules"
   priority: "P1"
+  status: "Implemented"
+REQ-CLN_ZIP_MULTI_TARGET_OPTIONS:
+  category: "Functional"
+  description: "Plural options --exclude-dirs, --exclude-files, --gitignore-files, and --zips each accept one or more targets up to the next option or a bare --. Singular forms are unchanged."
+  detail_file: "requirements/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS.yaml"
+  name: "Multi-target command-line options"
+  priority: "P2"
   status: "Planned"
 REQ-CLN_ZIP_PRUNE_ENTRIES:
   category: "Functional"

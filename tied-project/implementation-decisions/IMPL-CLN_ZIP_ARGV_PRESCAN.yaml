@@ -1,0 +1,23 @@
+IMPL-CLN_ZIP_ARGV_PRESCAN:
+  code_locations:
+    files:
+      - description: "extract_multi_target_options and parse_cli"
+        path: "cln-zip.rb"
+  cross_references:
+    - "ARCH-CLN_ZIP_ARGV_PRESCAN"
+    - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+  decision: "Implement extract_multi_target_options in cln-zip.rb and call it from parse_cli."
+  implementation_approach:
+    details:
+      - "Document the plural options with separator help lines only"
+      - "Remove the group from argv and append its targets to the matching list"
+    summary: "Walk argv; on an exact plural option name, consume following tokens until one starting with - or a bare --."
+  name: "Argv pre-scan implementation"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_ARGV_PRESCAN"
+    requirements:
+      - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+    tests:
+      - "test/cln_zip_test.rb"
