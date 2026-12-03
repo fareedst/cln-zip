@@ -1,0 +1,40 @@
+REQ-CLN_ZIP_OUTPUT_MODES:
+  category: "Functional"
+  description: "Adds --dry-run, --jsonl, and --no-color. Color is informational and only applies on a TTY. NO_COLOR also disables color."
+  name: "Dry-run, JSONL output, and color control"
+  priority: "P2"
+  satisfaction_criteria:
+    - id: "SC-OUT-01"
+      metric: "test_dry_run_does_not_modify_archive"
+      text: "--dry-run leaves archive bytes, mtime, and inode unchanged and exits 0"
+    - id: "SC-OUT-02"
+      metric: "test_dry_run_matches_real_run"
+      text: "--dry-run lists the entries a real run removes, and the counts match"
+    - id: "SC-OUT-03"
+      metric: "test_dry_run_reports_safety_failures"
+      text: "--dry-run rejects the same unsafe input as a real run, with the same error"
+    - id: "SC-OUT-04"
+      metric: "test_jsonl_events_parse"
+      text: "--jsonl emits one parseable JSON object per line with the specified event types and fields, including dry_run"
+    - id: "SC-OUT-05"
+      metric: "test_jsonl_has_no_color_and_json_errors"
+      text: "--jsonl output has no ANSI sequences, and errors appear as error events on stdout"
+    - id: "SC-OUT-06"
+      metric: "test_color_tty_gating"
+      text: "Color is enabled only when the stream is a TTY and neither --no-color nor a non-empty NO_COLOR is set"
+    - id: "SC-OUT-07"
+      metric: "test_help_color"
+      text: "Help has ANSI codes on a TTY, and plain text otherwise or with --no-color"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER"
+    implementation:
+      - "IMPL-CLN_ZIP_COLOR"
+      - "IMPL-CLN_ZIP_DRY_RUN"
+      - "IMPL-CLN_ZIP_REPORTER"
+    tests:
+      - "test/output_modes_test.rb"
+  validation_criteria:
+    - coverage: "test/output_modes_test.rb"
+      method: "Unit tests"

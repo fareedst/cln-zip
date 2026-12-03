@@ -26,6 +26,13 @@ REQ-CLN_ZIP_MULTI_TARGET_OPTIONS:
   name: "Multi-target command-line options"
   priority: "P2"
   status: "Planned"
+REQ-CLN_ZIP_OUTPUT_MODES:
+  category: "Functional"
+  description: "Adds --dry-run (report entries that would be removed, write nothing), --jsonl (one JSON object per line on stdout), and --no-color (force plain output; NO_COLOR also disables color). Color is informational and only applies on a TTY."
+  detail_file: "requirements/REQ-CLN_ZIP_OUTPUT_MODES.yaml"
+  name: "Dry-run, JSONL output, and color control"
+  priority: "P2"
+  status: "Planned"
 REQ-CLN_ZIP_PRUNE_ENTRIES:
   category: "Functional"
   description: "Remove ZIP entries that match directory, file, or gitignore exclude rules from each given archive, rewriting the archive in place."

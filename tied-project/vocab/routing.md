@@ -19,6 +19,7 @@ Use [`../../tied-bundle/vocab/routing.md`](../../tied-bundle/vocab/routing.md) f
 | Pri | File | Keywords / When to read |
 |-----|------|------------------------|
 | — | Add client-owned glossary files here | Product-specific concepts, UI, storage, or runtime behavior |
+| 1 | [output-modes.md](output-modes.md) | dry run, --dry-run, reporter, JSONL, --jsonl, color, NO_COLOR, palette |
 
 ## Ownership
 

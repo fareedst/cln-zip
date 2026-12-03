@@ -1,0 +1,15 @@
+IMPL-CLN_ZIP_COLOR:
+  code_locations:
+    files:
+      - description: "parse_cli flags, help_text coloring in build_option_parser"
+        path: "cln-zip.rb"
+  description: "color_enabled?(io, no_color:) predicate, help-text coloring in build_option_parser, and the --dry-run, --jsonl, and --no-color flags in parse_cli."
+  name: "Color and flag parsing implementation"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER"
+    requirements:
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "test/output_modes_test.rb"

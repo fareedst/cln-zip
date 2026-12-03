@@ -1,0 +1,296 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:19ff4aa559fd1346b5f3119928435cc9259373f41e47edc3a90634af06e20c98",
+      "kind": "adversarial_inquiry_gate",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-2026-12-02/gate-result.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-gate.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:19ff4aa559fd1346b5f3119928435cc9259373f41e47edc3a90634af06e20c98",
+      "kind": "adversarial_inquiry_gate",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-numeric-2026-12-02/gate-result.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-gate.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:19ff4aa559fd1346b5f3119928435cc9259373f41e47edc3a90634af06e20c98",
+      "kind": "adversarial_inquiry_gate",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-split-2026-12-02/gate-result.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-gate.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:19ff4aa559fd1346b5f3119928435cc9259373f41e47edc3a90634af06e20c98",
+      "kind": "adversarial_inquiry_gate",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-tagged-2026-12-02/gate-result.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-gate.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:2493f50d492009b5efc7db886ba9f98dd375982ce8bc940a9d14de6656434974",
+      "kind": "adversarial_inquiry_provenance",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-pre_implementation/run-output-modes-pre-impl-2026-12-02/evidence-provenance.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "provenance_identity"
+      ],
+      "schema_version": "adversarial-inquiry-provenance.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:2bfd284318d19c07fac5e91aea9034b4eb3f150a4ba9b0f2ad5c4c1cd81e690b",
+      "kind": "adversarial_inquiry_provenance",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-numeric-2026-12-02/evidence-provenance.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "provenance_identity"
+      ],
+      "schema_version": "adversarial-inquiry-provenance.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:2d3d758535687dc1721bc49ec961300dc17aafa017cf4070cfe19cd1a47d2499",
+      "kind": "adversarial_inquiry_obligation",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-split-2026-12-02/obligation-report.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-report.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:2deb883bf1deb1f6ec9e89dabb57287740f18c2ca210518b69554e9f73c66ea1",
+      "kind": "adversarial_inquiry_ledger",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-2026-12-02/finding-ledger.jsonl",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-finding.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:3229bb5820692e8fd2cc40d775494d345a0d3e5b5b674eea0d950d3c4755428a",
+      "kind": "adversarial_inquiry_ledger",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-split-2026-12-02/finding-ledger.jsonl",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-finding.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:337b6fd9707462c56c642a5e6015f88340c8b9287aeeb229f2d291cf45b73c12",
+      "kind": "adversarial_inquiry_obligation",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-tagged-2026-12-02/obligation-report.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-report.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:34b992c4068c5a235f4b93f067bc18407ebbb89482a8cb0b93496afd5519e090",
+      "kind": "adversarial_inquiry_ledger",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-numeric-2026-12-02/finding-ledger.jsonl",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-finding.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:64dd1ccb1b4911cc8a74ed8ff0c298d2d5e9cd60f1f661e99b4201a1f9251557",
+      "kind": "adversarial_inquiry_obligation",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-numeric-2026-12-02/obligation-report.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-report.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:8b326099042ebbe1c1098bf3f6e03c8c43e2d5072086059706abb9154067a82b",
+      "kind": "adversarial_inquiry_provenance",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-2026-12-02/evidence-provenance.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "provenance_identity"
+      ],
+      "schema_version": "adversarial-inquiry-provenance.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:8c5538094cf83b7f66fa1a0ca5f7782e1cb1090d394374dc8838001032f30fec",
+      "kind": "adversarial_inquiry_gate",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-pre_implementation/run-output-modes-pre-impl-2026-12-02/gate-result.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-gate.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:8ed0366554f03b5b72a607b8138058e56500e1898b66809785e7d95a90f69de9",
+      "kind": "adversarial_inquiry_ledger",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-pre_implementation/run-output-modes-pre-impl-2026-12-02/finding-ledger.jsonl",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-finding.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:9403a7b930d11e5a0cf84723879fba61e4f6cfcccd191beac861d2d232ddf996",
+      "kind": "adversarial_inquiry_ledger",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-tagged-2026-12-02/finding-ledger.jsonl",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-finding.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:95092fa5adf4f6162f4a867c9fb898b2e42b76ca5a34a925e0ebb9476f63ea59",
+      "kind": "adversarial_inquiry_provenance",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-split-2026-12-02/evidence-provenance.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "provenance_identity"
+      ],
+      "schema_version": "adversarial-inquiry-provenance.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:a45dd24a3fcb857ef85d4e23cfb221c2a990f84415f0919b403fc3c590729aee",
+      "kind": "adversarial_inquiry_obligation",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-pre_implementation/run-output-modes-pre-impl-2026-12-02/obligation-report.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-report.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:a918e2e8622ddb21025a2518ead93cde4b2cb552fdb8fdf577011df95df51b93",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_OUTPUT_MODES/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:cfaf7e2b0efd4ee8d5761384ff55ea7bc677a5dd32e70696c2b9b45d1d5b5736",
+      "kind": "adversarial_inquiry_obligation",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-2026-12-02/obligation-report.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-report.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:f18ef60b7776ac33316f5008ac371ac7ae771c52f52d6fbfb0012741b3907d12",
+      "kind": "adversarial_inquiry_provenance",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-verification/run-output-modes-verify-tagged-2026-12-02/evidence-provenance.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "provenance_identity"
+      ],
+      "schema_version": "adversarial-inquiry-provenance.v1",
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": null,
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-12-03T05:43:53.789Z",
+    "generator": "request_evidence_envelope_patch",
+    "revision": 20
+  },
+  "gaps": [
+    {
+      "artifact_kind": "evidence_chain_profile",
+      "code": "expected_artifact_missing",
+      "detail": "Integrated depth expects evidence-chain-profile artifact",
+      "phase": null,
+      "severity": "error",
+      "source": "profile-cross-link"
+    }
+  ],
+  "identity": {
+    "depth_tier": "integrated",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "b0755ab15bb01d0e",
+    "request_token": "REQ-CLN_ZIP_OUTPUT_MODES"
+  },
+  "runs": [
+    {
+      "generator": "tied_adversarial_inquiry_run",
+      "phase": "pre_implementation",
+      "run_id": "output-modes-pre-impl-2026-12-02",
+      "started_at": null
+    },
+    {
+      "generator": "tied_adversarial_inquiry_run",
+      "phase": "verification",
+      "run_id": "output-modes-verify-2026-12-02",
+      "started_at": null
+    },
+    {
+      "generator": "tied_adversarial_inquiry_run",
+      "phase": "verification",
+      "run_id": "output-modes-verify-numeric-2026-12-02",
+      "started_at": null
+    },
+    {
+      "generator": "tied_adversarial_inquiry_run",
+      "phase": "verification",
+      "run_id": "output-modes-verify-split-2026-12-02",
+      "started_at": null
+    },
+    {
+      "generator": "tied_adversarial_inquiry_run",
+      "phase": "verification",
+      "run_id": "output-modes-verify-tagged-2026-12-02",
+      "started_at": null
+    }
+  ],
+  "schema_version": "request-evidence-envelope.v1"
+}

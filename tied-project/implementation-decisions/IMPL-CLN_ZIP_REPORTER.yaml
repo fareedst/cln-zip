@@ -1,0 +1,15 @@
+IMPL-CLN_ZIP_REPORTER:
+  code_locations:
+    files:
+      - description: "Reporter class, Palette module, and color_enabled? predicate"
+        path: "cln-zip.rb"
+  description: "Reporter class, Palette constants, and color_enabled? in cln-zip.rb; ZipTreePruner routes output through Reporter; JSON events built with JSON.generate."
+  name: "Output reporter implementation"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER"
+    requirements:
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "test/output_modes_test.rb"

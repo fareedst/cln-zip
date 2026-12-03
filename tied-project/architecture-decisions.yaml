@@ -18,3 +18,8 @@ ARCH-CLN_ZIP_PRUNER_PIPELINE:
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_PRUNER_PIPELINE.yaml"
   name: "Pruner pipeline"
   status: "Active"
+ARCH-CLN_ZIP_REPORTER:
+  description: "A Reporter object owns all user-visible output. It routes results to stdout and errors to stderr, emits JSONL events when enabled, and applies ANSI color only through one color predicate. ZipTreePruner calls the Reporter instead of writing to streams directly."
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_REPORTER.yaml"
+  name: "Output reporter"
+  status: "Planned"

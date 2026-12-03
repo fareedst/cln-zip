@@ -1,0 +1,15 @@
+IMPL-CLN_ZIP_DRY_RUN:
+  code_locations:
+    files:
+      - description: "ZipTreePruner#prune_file and build_pruned_archive dry-run branch"
+        path: "cln-zip.rb"
+  description: "dry_run branch in ZipTreePruner#prune_file and build_pruned_archive: read-only open of the archive, the same safety pre-checks, and no stage file, sync, validation, or rename."
+  name: "Dry-run implementation"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER"
+    requirements:
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "test/output_modes_test.rb"

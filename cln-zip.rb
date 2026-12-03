@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
+require "json"
 require "open3"
 require "optparse"
 require "pathname"
@@ -11,6 +12,7 @@ require "zip"
 # Usage:
 #   ruby cln-zip.rb --exclude-dir PATTERN --exclude-file PATTERN FILE.zip [FILE.zip ...]
 #   ruby cln-zip.rb --git-mode FILE.zip [FILE.zip ...]
+#   ruby cln-zip.rb --dry-run --jsonl --exclude-dir node_modules FILE.zip
 #
 # Example:
 #   ruby cln-zip.rb --git-mode --gitignore deploy.ignore dist/app.zip
@@ -22,6 +24,89 @@ require "zip"
 # Plural options (--exclude-dirs, --exclude-files, --gitignore-files, --zips) take one
 # or more targets up to the next option or a bare "--". Use --zips to pass ZIP paths
 # after a plural option; ZIP paths before any plural option need no marker.
+
+##
+# ANSI codes. paint returns text unchanged unless enabled is true.
+#
+module Palette
+  RED = "\e[31m"
+  GREEN = "\e[32m"
+  CYAN = "\e[36m"
+  BOLD = "\e[1m"
+  RESET = "\e[0m"
+
+  def self.paint(text, code, enabled)
+    enabled ? "#{code}#{text}#{RESET}" : text
+  end
+end
+
+##
+# Owns all user-visible output. Results and events go to stdout; errors and
+# warnings go to stderr in text mode. In JSONL mode every line on stdout is one
+# JSON object and nothing is colored.
+#
+class Reporter
+  def initialize(stdout:, stderr:, jsonl: false, color: false, dry_run: false)
+    @stdout = stdout
+    @stderr = stderr
+    @jsonl = jsonl
+    @color = color
+    @dry_run = dry_run
+  end
+
+  def result(zip, removed:, kept:, changed:)
+    if @jsonl
+      emit(event: "zip_result", zip: zip, removed: removed, kept: kept,
+           changed: changed, dry_run: @dry_run)
+      return
+    end
+
+    verb = @dry_run ? "would remove" : "removed"
+    text =
+      if changed
+        "#{zip}: #{verb} #{removed}, kept #{kept}"
+      else
+        "#{zip}: #{verb} 0, kept #{kept} (unchanged)"
+      end
+    @stdout.puts(Palette.paint(text, Palette::GREEN, @color))
+  end
+
+  def removed(zip, entry)
+    if @jsonl
+      emit(event: "entry_removed", zip: zip, entry: entry, dry_run: @dry_run)
+    elsif @dry_run
+      @stdout.puts("  #{entry}")
+    end
+  end
+
+  def warning(zip, message)
+    if @jsonl
+      emit(event: "warning", zip: zip, message: message)
+    else
+      @stderr.puts("WARNING: #{message}")
+    end
+  end
+
+  def error(zip, message)
+    if @jsonl
+      emit(event: "error", zip: zip, message: message)
+    else
+      @stderr.puts(Palette.paint("ERROR: #{zip}: #{message}", Palette::RED, @color))
+    end
+  end
+
+  def summary(processed:, failed:)
+    return unless @jsonl
+
+    emit(event: "run_summary", processed: processed, failed: failed, dry_run: @dry_run)
+  end
+
+  private
+
+  def emit(hash)
+    @stdout.puts(JSON.generate(hash))
+  end
+end
 
 ##
 # Removes selected directory trees and files from ZIP archives.
@@ -76,13 +161,20 @@ class ZipTreePruner
     exclude_files: [],
     gitignore: nil,
     stdout: $stdout,
-    stderr: $stderr
+    stderr: $stderr,
+    dry_run: false,
+    jsonl: false,
+    color: false
   )
     @exclude_dirs = normalize_exclude_patterns(exclude_dirs, label: "directory")
     @exclude_files = normalize_exclude_patterns(exclude_files, label: "file")
     @gitignore = gitignore
     @stdout = stdout
     @stderr = stderr
+    @dry_run = dry_run
+    @reporter = Reporter.new(
+      stdout: stdout, stderr: stderr, jsonl: jsonl, color: color, dry_run: dry_run
+    )
 
     if exclude_dirs.empty? && exclude_files.empty? && (@gitignore.nil? || gitignore.empty?)
       raise ArgumentError, "at least one exclude rule is required"
@@ -105,10 +197,11 @@ class ZipTreePruner
         prune_file(source_path, display_path: argument)
       rescue StandardError => e
         failures << [argument, e]
-        stderr.puts "ERROR: #{argument}: #{e.class}: #{e.message}"
+        reporter.error(argument, "#{e.class}: #{e.message}")
       end
     end
 
+    reporter.summary(processed: zip_paths.length, failed: failures.length)
     return if failures.empty?
 
     raise PruneError, "#{failures.length} file(s) failed"
@@ -116,7 +209,7 @@ class ZipTreePruner
 
   private
 
-  attr_reader :exclude_dirs, :exclude_files, :gitignore, :stdout, :stderr
+  attr_reader :exclude_dirs, :exclude_files, :gitignore, :stdout, :stderr, :reporter
 
   def validate_runtime!
     raise PruneError, "this implementation requires macOS" unless RUBY_PLATFORM.include?("darwin")
@@ -177,6 +270,12 @@ class ZipTreePruner
 
   def prune_file(source_path, display_path:)
     with_locked_source(source_path) do |source_io, original_stat|
+      if @dry_run
+        rewrite = build_pruned_archive(source_path, nil)
+        report_rewrite(display_path, rewrite)
+        next
+      end
+
       Tempfile.create(
         [".#{source_path.basename}.", ".archive"],
         source_path.dirname.to_s
@@ -185,9 +284,7 @@ class ZipTreePruner
         rewrite = build_pruned_archive(source_path, stage_file)
 
         unless rewrite[:changed]
-          stdout.puts(
-            "#{display_path}: removed 0, kept #{rewrite[:kept]} (unchanged)"
-          )
+          report_rewrite(display_path, rewrite)
           next
         end
 
@@ -207,11 +304,21 @@ class ZipTreePruner
           original_stat
         )
 
-        stdout.puts(
-          "#{display_path}: removed #{rewrite[:removed]}, kept #{rewrite[:kept]}"
-        )
+        report_rewrite(display_path, rewrite)
       end
     end
+  end
+
+  def report_rewrite(display_path, rewrite)
+    if rewrite[:changed]
+      rewrite[:removed_names].each { |name| reporter.removed(display_path, name) }
+    end
+    reporter.result(
+      display_path,
+      removed: rewrite[:removed],
+      kept: rewrite[:kept],
+      changed: rewrite[:changed]
+    )
   end
 
   def with_locked_source(source_path)
@@ -226,7 +333,7 @@ class ZipTreePruner
 
     validate_parent_directory!(source_path.dirname)
 
-    flags = File::RDWR
+    flags = @dry_run ? File::RDONLY : File::RDWR
     flags |= File::NOFOLLOW if defined?(File::NOFOLLOW)
 
     File.open(source_path.to_s, flags) do |source_io|
@@ -301,6 +408,18 @@ class ZipTreePruner
           changed: false,
           removed: 0,
           kept: kept_entries.length,
+          removed_names: [],
+          signatures: [],
+          comment: input_zip.comment.to_s.b
+        }
+      end
+
+      if stage_file.nil?
+        return {
+          changed: true,
+          removed: removed_entries.length,
+          kept: kept_entries.length,
+          removed_names: removed_entries.map(&:name),
           signatures: [],
           comment: input_zip.comment.to_s.b
         }
@@ -323,6 +442,7 @@ class ZipTreePruner
         changed: true,
         removed: removed_entries.length,
         kept: kept_entries.length,
+        removed_names: removed_entries.map(&:name),
         signatures: kept_entries.map { |entry| entry_signature(entry) },
         comment: input_zip.comment.to_s.b
       }
@@ -514,9 +634,7 @@ class ZipTreePruner
   rescue Errno::EINVAL, Errno::ENOTSUP
     nil
   rescue StandardError => e
-    stderr.puts(
-      "WARNING: could not fsync directory #{directory}: #{e.message}"
-    )
+    reporter.warning(nil, "could not fsync directory #{directory}: #{e.message}")
   end
 
   def ensure_available_space!(directory, required_bytes)
@@ -874,7 +992,7 @@ class GitignoreRuleSet
   end
 end
 
-def load_gitignore_rules(git_mode:, files:, read_stdin:, stdin: $stdin, stderr: $stderr)
+def load_gitignore_rules(git_mode:, files:, read_stdin:, stdin: $stdin, stderr: $stderr, reporter: nil)
   rules = GitignoreRuleSet.new
 
   if git_mode
@@ -882,7 +1000,12 @@ def load_gitignore_rules(git_mode:, files:, read_stdin:, stdin: $stdin, stderr: 
     if File.file?(path)
       rules.append_file(path)
     else
-      stderr.puts "WARNING: .gitignore not found in #{Dir.pwd}"
+      message = ".gitignore not found in #{Dir.pwd}"
+      if reporter
+        reporter.warning(nil, message)
+      else
+        stderr.puts "WARNING: #{message}"
+      end
     end
   end
 
@@ -931,6 +1054,37 @@ def extract_multi_target_options(argv)
   [remaining, groups]
 end
 
+##
+# Color applies only when the stream is a TTY, --no-color is absent, and NO_COLOR
+# is unset or empty.
+#
+def color_enabled?(io, no_color:)
+  io.respond_to?(:tty?) && io.tty? && !no_color && ENV["NO_COLOR"].to_s.empty?
+end
+
+##
+# Writes help to io. Under color, the usage line and headings are bold and
+# option names are cyan. JSONL output never includes color.
+#
+def help_text(io, options)
+  color = color_enabled?(io, no_color: options[:no_color]) && !options[:jsonl]
+  text = build_option_parser(options).help
+
+  if color
+    text = text.lines.map do |line|
+      if line.start_with?("usage:") || line.match?(/\A[A-Z][^\n]*:\n\z/)
+        Palette.paint(line.chomp, Palette::BOLD, true) + "\n"
+      else
+        line.gsub(/(?<=\s)(--?[A-Za-z][\w-]*)/) do
+          Palette.paint(Regexp.last_match(1), Palette::CYAN, true)
+        end
+      end
+    end.join
+  end
+
+  io.write(text)
+end
+
 def build_option_parser(options)
   OptionParser.new do |opts|
     opts.banner =
@@ -977,8 +1131,20 @@ def build_option_parser(options)
       options[:exclude_files] << name
     end
 
+    opts.on("--dry-run", "Report entries that would be removed; write nothing") do
+      options[:dry_run] = true
+    end
+
+    opts.on("--jsonl", "Emit one JSON object per line on stdout; no color") do
+      options[:jsonl] = true
+    end
+
+    opts.on("--no-color", "Disable color (NO_COLOR also disables color)") do
+      options[:no_color] = true
+    end
+
     opts.on("-h", "--help", "Show this help") do
-      puts opts
+      help_text($stdout, options)
       exit 0
     end
   end
@@ -990,7 +1156,10 @@ def parse_cli(argv, stdin: $stdin, stderr: $stderr)
     exclude_files: [],
     git_mode: false,
     gitignore_files: [],
-    gitignore_stdin: false
+    gitignore_stdin: false,
+    dry_run: false,
+    jsonl: false,
+    no_color: false
   }
 
   remaining_argv, groups = extract_multi_target_options(argv)
@@ -1011,7 +1180,10 @@ def parse_cli(argv, stdin: $stdin, stderr: $stderr)
         files: options[:gitignore_files],
         read_stdin: options[:gitignore_stdin],
         stdin: stdin,
-        stderr: stderr
+        stderr: stderr,
+        reporter: Reporter.new(
+          stdout: $stdout, stderr: stderr, jsonl: options[:jsonl], dry_run: options[:dry_run]
+        )
       )
     end
 
@@ -1051,11 +1223,15 @@ end
 if $PROGRAM_NAME == __FILE__
   begin
     cli = parse_cli(ARGV)
+    color = color_enabled?($stdout, no_color: cli[:no_color]) && !cli[:jsonl]
     with_signal_exit_traps do
       ZipTreePruner.new(
         exclude_dirs: cli[:exclude_dirs],
         exclude_files: cli[:exclude_files],
-        gitignore: cli[:gitignore]
+        gitignore: cli[:gitignore],
+        dry_run: cli[:dry_run],
+        jsonl: cli[:jsonl],
+        color: color
       ).prune_files(cli[:zip_paths])
     end
   rescue OptionParser::ParseError => e
@@ -1064,7 +1240,8 @@ if $PROGRAM_NAME == __FILE__
     warn build_option_parser(exclude_dirs: [], exclude_files: [])
     exit 2
   rescue ZipTreePruner::PruneError => e
-    warn "FAILED: #{e.message}"
+    # JSONL mode reports each failure as an error event and a run_summary on stdout.
+    warn "FAILED: #{e.message}" unless defined?(cli) && cli && cli[:jsonl]
     exit 1
   rescue ArgumentError => e
     warn e.message

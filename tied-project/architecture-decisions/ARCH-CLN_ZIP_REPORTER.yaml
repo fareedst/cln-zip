@@ -1,0 +1,21 @@
+ARCH-CLN_ZIP_REPORTER:
+  cross_references:
+    - "REQ-CLN_ZIP_OUTPUT_MODES"
+  decision: "All user-visible output goes through one Reporter. It writes results to stdout and errors to stderr. In JSONL mode it writes JSON events to stdout only. Color is decided by one predicate, color_enabled?, which checks the TTY, --no-color, and NO_COLOR. The reporter is injected into ZipTreePruner so tests can use StringIO."
+  implementation_approach:
+    details:
+      - "Default text output is unchanged when no new flag is set"
+      - "Dry-run is a mode flag on the Reporter and the pruner, not a second reporter"
+      - "Each existing puts or warn call site routes through a Reporter method"
+    summary: "Reporter(stdout:, stderr:, jsonl:, color:, dry_run:) exposes info, result, removed, warning, error, and summary methods."
+  name: "Output reporter"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_COLOR"
+      - "IMPL-CLN_ZIP_DRY_RUN"
+      - "IMPL-CLN_ZIP_REPORTER"
+    requirements:
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "test/output_modes_test.rb"
