@@ -1,6 +1,6 @@
 # Traceable commit evidence: REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B
 
-- **commit:** `a0cd2a0`
+- **commit:** `d440a2d`
 - **Date:** 2026-12-03
 - **REQ:** `REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B`
 - **Scope bundled:** Wave B `_RUBY` LEAP + pending `REQ-CLN_ZIP_TS_SPINE` tree (tri-spine harness green)
