@@ -1,0 +1,28 @@
+{
+  "allowed": false,
+  "depth": "minimal",
+  "diagnostics": [
+    "missing_disconfirming_observations",
+    "pending_required_step:sub-adversarial-inquiry-pass",
+    "sub_stub_pending"
+  ],
+  "gate_result": {
+    "allowed": false,
+    "blocking": true,
+    "depth": "minimal",
+    "diagnostics": [
+      "missing_disconfirming_observations",
+      "pending_required_step:sub-adversarial-inquiry-pass",
+      "sub_stub_pending"
+    ],
+    "ok": false,
+    "phase": "verification"
+  },
+  "input_hashes": {
+    "citdp_hash": "sha256:489c178e5c60c5d08eea880b946a5109d0a9bf5d9ab2293bc03cbacf4d82a973",
+    "tracker_hash": "sha256:a706a51f45c30277a5bdfb80cbf17cbe4ac9388a43b441a6629e672d7784c6bc"
+  },
+  "phase": "verification",
+  "schema_version": "checklist-gate-receipt.v1",
+  "timestamp": "2026-12-03T09:09:16.144Z"
+}

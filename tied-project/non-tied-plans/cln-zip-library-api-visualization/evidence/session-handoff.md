@@ -2,48 +2,48 @@
 handoff_kind: session
 request_token: PLAN-CLN_ZIP_LIBRARY_API_VIZ
 date: 2026-12-03
-prompt_type: handoff
+prompt_type: close-out
 plan_phase: post-build
 parent_request: REQ-CLN_ZIP_LIBRARY_API
 ---
 
 # Session handoff: library API visualization (docs-only)
 
-## Plan spine
+## Three completion signals (non-TIED track)
 
-- **Track:** `tied-project/non-tied-plans/cln-zip-library-api-visualization/` — **complete** (docs-only)
-- **Parent REQ:** `REQ-CLN_ZIP_LIBRARY_API` — product implemented; close-out / commit separate
+| Signal | Status | Notes |
+| --- | --- | --- |
+| **Machine close-out** | **pass (scoped)** | Non-TIED sequence; no REQ checklist gate |
+| **Process contract** | **pass** | PLAN steps 1–5 complete; test-strategy satisfied |
+| **Adherence ledger** | **pass** | CITDP + evidence on disk; commit `3a4cc6d` |
 
 ## Delivered artifacts
 
 | Path | Notes |
 | --- | --- |
-| `docs/cln-zip-library-api.md` | Embedder hub; **4** Mermaid diagrams |
-| `docs/README.md` | Index row |
-| `docs/PROJECT_OVERVIEW.md` | §3 embedder pointer; §11 file map |
-| `docs/cln-zip-workflows.md` | Related link + Library embedders section |
-| `tied-project/vocab/library-api.md` | Visual guide link |
+| `docs/cln-zip-library-api.md` | 4 Mermaid diagrams |
+| Cross-links | README, PROJECT_OVERVIEW, workflows, vocab |
+| `evidence/traceable-commit-evidence.md` | Staging map + SHA |
+| `evidence/git-hygiene-receipt-2026-12-03.md` | apply: false |
 
 ## Verification
 
-- `ruby test/library_load_test.rb` — 2 runs, 6 assertions, GREEN
-- No `bkpdir` / `/Users/` in new hub doc
+- `ruby test/library_load_test.rb` — GREEN
+- Full suite 55 runs GREEN (parent REQ hygiene)
 
-## Do next
+## Optional adjuncts
 
-None required for this non-TIED plan. Parent `REQ-CLN_ZIP_LIBRARY_API` may use `@close-out` separately.
+- **Jev plan-skills:** skipped
+- **Plan process tools:** skipped
+
+## Parent REQ
+
+`REQ-CLN_ZIP_LIBRARY_API` unified `close_out` **still blocked** — library/TIED paths remain uncommitted; see parent handoff.
 
 ## Plan execution steps
 
-### Required
+- [x] viz-plan, static-inventory, write-library-doc, cross-link, verify-static, handoff-sync, traceable-commit
 
-- [x] **viz-plan** — PLAN refined
-- [x] **static-inventory**
-- [x] **write-library-doc**
-- [x] **cross-link**
-- [x] **verify-static**
-- [x] **handoff-sync**
+## Changelog
 
-### Changelog
-
-- 2026-12-03 build-plan: Docs hub and cross-links shipped.
+- 2026-12-03 close-out: commit `3a4cc6d`; non-TIED track complete.

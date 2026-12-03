@@ -1,0 +1,14 @@
+{
+  "schema_version": "checklist-gate-receipt.v1",
+  "timestamp": "2026-12-03T09:23:00.000Z",
+  "phase": "close_out",
+  "request_token": "REQ-CLN_ZIP_LIBRARY_API",
+  "depth": "minimal",
+  "allowed": false,
+  "blocking": true,
+  "diagnostics": [
+    "pending_required_step:sub-adversarial-inquiry-pass",
+    "sub_stub_pending"
+  ],
+  "notes": "Re-run after close-out invocation; viz track committed separately (non-TIED)."
+}

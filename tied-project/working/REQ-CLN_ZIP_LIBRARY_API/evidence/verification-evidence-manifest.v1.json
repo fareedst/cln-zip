@@ -1,0 +1,32 @@
+{
+  "schema_version": "verification-evidence-manifest.v1",
+  "run_id": "library-api-verify-2026-12-03",
+  "commit": "uncommitted",
+  "environment": {
+    "ruby": "3.3.3",
+    "rubyzip": "3.7.1",
+    "platform": "darwin"
+  },
+  "command_results": [
+    { "id": "library-load", "command": ["ruby", "test/library_load_test.rb"], "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip", "exit_code": 0, "result": "passed" },
+    { "id": "entry-classifier", "command": ["ruby", "test/entry_classifier_test.rb"], "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip", "exit_code": 0, "result": "passed" },
+    { "id": "rewrite-plan", "command": ["ruby", "test/rewrite_plan_test.rb"], "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip", "exit_code": 0, "result": "passed" },
+    { "id": "process-hooks", "command": ["ruby", "test/process_hooks_test.rb"], "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip", "exit_code": 0, "result": "passed" },
+    { "id": "cln-zip-regression", "command": ["ruby", "test/cln_zip_test.rb"], "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip", "exit_code": 0, "result": "passed" },
+    { "id": "output-modes-regression", "command": ["ruby", "test/output_modes_test.rb"], "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip", "exit_code": 0, "result": "passed" },
+    { "id": "hide-unchanged-regression", "command": ["ruby", "test/hide_unchanged_test.rb"], "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip", "exit_code": 0, "result": "passed" },
+    { "id": "multi-target-regression", "command": ["ruby", "test/multi_target_options_test.rb"], "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip", "exit_code": 0, "result": "passed" }
+  ],
+  "quality_rows": [],
+  "covered_tokens": [
+    "REQ-CLN_ZIP_LIBRARY_API",
+    "ARCH-CLN_ZIP_LIBRARY_LAYOUT",
+    "ARCH-CLN_ZIP_PROCESS_HOOKS",
+    "IMPL-CLN_ZIP_LIBRARY_LOAD",
+    "IMPL-CLN_ZIP_ENTRY_CLASSIFIER",
+    "IMPL-CLN_ZIP_PROCESS_HOOKS"
+  ],
+  "proof_boundaries": [
+    "55 unit tests; macOS + rubyzip 3.7.1; no RubyGems publish path"
+  ]
+}

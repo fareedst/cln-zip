@@ -64,6 +64,26 @@ REQ-CLN_ZIP_HIDE_UNCHANGED:
   validation_criteria:
     - coverage: "test/hide_unchanged_test.rb"
       method: "Unit tests"
+REQ-CLN_ZIP_LIBRARY_API:
+  category: "Functional"
+  description: "Package core cln-zip logic under lib/cln_zip with ClnZip namespace, EntryClassifier, RewritePlan.build, and prune_files process hooks. CLI unchanged; Ruby 3.3+."
+  detail_file: "requirements/REQ-CLN_ZIP_LIBRARY_API.yaml"
+  name: "In-repo library API"
+  priority: "P2"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_LIBRARY_LAYOUT"
+      - "ARCH-CLN_ZIP_PROCESS_HOOKS"
+    implementation:
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER"
+      - "IMPL-CLN_ZIP_LIBRARY_LOAD"
+      - "IMPL-CLN_ZIP_PROCESS_HOOKS"
+    tests:
+      - "test/entry_classifier_test.rb"
+      - "test/library_load_test.rb"
+      - "test/process_hooks_test.rb"
+      - "test/rewrite_plan_test.rb"
 REQ-CLN_ZIP_MULTI_TARGET_OPTIONS:
   category: "Functional"
   description: "Plural options --exclude-dirs, --exclude-files, --gitignore-files, and --zips each accept one or more targets up to the next option or a bare --. Singular forms are unchanged."

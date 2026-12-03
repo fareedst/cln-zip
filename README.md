@@ -5,12 +5,32 @@ Remove matching directory trees and files from ZIP archives **in place** on **ma
 ## Requirements
 
 - macOS
-- Ruby
+- Ruby **3.3+** (`.ruby-version` is **3.3.3**; use [rbenv](https://github.com/rbenv/rbenv) or equivalent)
 - Gems: **`rubyzip`** (must support `count_entries`, `write_buffer`, `copy_raw_entry`) and **`minitest`** (for the test suite)
 
 ```bash
 gem install rubyzip minitest
 ```
+
+## Library (`lib/cln_zip`)
+
+Embed classification and in-place pruning without the CLI:
+
+```ruby
+require_relative "lib/cln_zip"
+
+classifier = ClnZip::EntryClassifier.new(exclude_dirs: ["node_modules"], exclude_files: ["*.map"])
+plan = ClnZip::RewritePlan.build("dist/app.zip", classifier: classifier)
+
+events = []
+ClnZip::ZipTreePruner.new(
+  exclude_dirs: ["node_modules"],
+  exclude_files: ["*.map"],
+  reporter: nil
+).prune_files(["dist/app.zip"]) { |e| events << e }
+```
+
+Top-level aliases (`ZipTreePruner`, `parse_cli`, …) remain available via `require_relative "cln-zip"` or `cln-zip.rb`.
 
 ## Usage
 
@@ -56,6 +76,10 @@ ruby test/cln_zip_test.rb
 ruby test/output_modes_test.rb
 ruby test/hide_unchanged_test.rb
 ruby test/multi_target_options_test.rb
+ruby test/library_load_test.rb
+ruby test/entry_classifier_test.rb
+ruby test/rewrite_plan_test.rb
+ruby test/process_hooks_test.rb
 ```
 
 ## TIED and agents

@@ -1,0 +1,5 @@
+Package cln-zip core as lib/cln_zip library API.
+
+Split monolithic script into lib/cln_zip modules with ClnZip::EntryClassifier,
+RewritePlan.build, and prune_files process hooks; thin CLI shim and .ruby-version 3.3.3.
+Tests: 55 green. TIED: REQ-CLN_ZIP_LIBRARY_API and ARCH/IMPL companions.

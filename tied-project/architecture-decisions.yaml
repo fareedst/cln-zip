@@ -27,10 +27,26 @@ ARCH-CLN_ZIP_GITIGNORE_ENGINE:
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_GITIGNORE_ENGINE.yaml"
   name: "Gitignore rule engine"
   status: "Active"
+ARCH-CLN_ZIP_LIBRARY_LAYOUT:
+  cross_references:
+    - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
+    - "REQ-CLN_ZIP_LIBRARY_API"
+  decision: "Product code lives under lib/cln_zip/*.rb with ClnZip namespace; cln-zip.rb is a CLI shim; top-level aliases preserve scripts and tests."
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_LIBRARY_LAYOUT.yaml"
+  name: "Library module layout"
+  status: "Active"
 ARCH-CLN_ZIP_MACOS_BOUNDARY:
   description: "Hard macOS runtime check, /bin/cp -p for metadata template, and a required rubyzip raw-copy API (count_entries, write_buffer, copy_raw_entry)."
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_MACOS_BOUNDARY.yaml"
   name: "macOS and rubyzip platform boundary"
+  status: "Active"
+ARCH-CLN_ZIP_PROCESS_HOOKS:
+  cross_references:
+    - "ARCH-CLN_ZIP_REPORTER"
+    - "REQ-CLN_ZIP_LIBRARY_API"
+  decision: "ZipTreePruner#prune_files accepts optional block yielding symbol-key event hashes; reporter remains default output path."
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_PROCESS_HOOKS.yaml"
+  name: "Process hooks"
   status: "Active"
 ARCH-CLN_ZIP_PRUNER_PIPELINE:
   description: "Per-archive pipeline: lock source, build pruned archive into a staging file, validate it, then install it atomically."

@@ -1,0 +1,106 @@
+CITDP-REQ-CLN_ZIP_LIBRARY_API:
+  change_definition:
+    current_behavior: "All product code lives in cln-zip.rb. Embedders can only require the script and use top-level classes. Classification and probe logic are private methods on ZipTreePruner."
+    desired_behavior: "Core logic lives under lib/cln_zip/*.rb with ClnZip namespace, public EntryClassifier, RewritePlan.build, and optional process hooks on prune_files. cln-zip.rb remains the CLI entry. Top-level constant aliases preserve tests and scripts."
+    non_goals:
+      - "RubyGems gem or gemspec"
+      - "CLI flag or exit code changes"
+      - "Non-macOS support"
+      - "Removing top-level ZipTreePruner alias"
+    success_criteria:
+      - "S-LIB-01..10 tests pass"
+      - "All 46 existing tests pass"
+      - "README documents library usage"
+    unchanged_behavior: "Pruning semantics, exclude/gitignore matching, safety checks, reporter JSONL/text, hide unchanged, plural argv prescan."
+    runtime_notes: "Maintainer Ruby 3.3.3 (rbenv). REQ records minimum Ruby 3.3 for library API; add .ruby-version at build."
+  completion_criteria:
+    activation:
+      artifact_hashes: {}
+      phase: "verification"
+      project_id: "~"
+      request_token: "REQ-CLN_ZIP_LIBRARY_API"
+      run_id: "~"
+      scope: []
+      scope_hash: "~"
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "Not yet run"
+  evidence:
+    command_seq:
+      - "ruby test/library_load_test.rb"
+      - "ruby test/entry_classifier_test.rb"
+      - "ruby test/rewrite_plan_test.rb"
+      - "ruby test/process_hooks_test.rb"
+      - "ruby test/cln_zip_test.rb"
+      - "ruby test/output_modes_test.rb"
+      - "ruby test/hide_unchanged_test.rb"
+      - "ruby test/multi_target_options_test.rb"
+    manifest_reference: "~"
+    profile_reference: "~"
+    proof_boundaries:
+      - "Mechanical extract must not change behavior in the same commit as test additions when avoidable"
+      - "Hooks tests do not cover full install_archive! failure matrix (inherited from REQ-CLN_ZIP_SAFE_REPLACE)"
+  impact_analysis:
+    impl_inventory_notes: "New IMPL-CLN_ZIP_LIBRARY_LOAD, IMPL-CLN_ZIP_ENTRY_CLASSIFIER, IMPL-CLN_ZIP_PROCESS_HOOKS; extend ARCH-CLN_ZIP_PRUNER_PIPELINE references"
+    modules_or_boundaries: "lib/cln_zip/*, cln-zip.rb shim, test/*.rb, docs/PROJECT_OVERVIEW.md, README.md"
+    tied_tokens_affected:
+      - "ARCH-CLN_ZIP_ARCHIVE_PROBE"
+      - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE"
+      - "REQ-CLN_ZIP_CLI_CONTRACT"
+    tied_tokens_new:
+      - "REQ-CLN_ZIP_LIBRARY_API"
+      - "ARCH-CLN_ZIP_LIBRARY_LAYOUT"
+      - "ARCH-CLN_ZIP_PROCESS_HOOKS"
+      - "IMPL-CLN_ZIP_LIBRARY_LOAD"
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER"
+      - "IMPL-CLN_ZIP_PROCESS_HOOKS"
+  leap_feedback:
+    divergences_from_analysis: "none yet"
+    record_status: "draft"
+    tied_stack_updates_required:
+      - "Author REQ/ARCH/IMPL before RED on new tests"
+      - "RECORD vocab in library-api.md"
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_LIBRARY_API"
+    recorded_at: "2026-12-03"
+    title: "Package cln-zip core as in-repo library API"
+  risk_analysis:
+    abuse_cases:
+      - "Malicious hook block is caller-controlled; same trust as any Ruby embedder"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "Require order causes silent wrong constant"
+        - "RewritePlan without safety checks allows unsafe rewrite path"
+        - "Double reporter + hook output breaks JSONL consumers"
+      depth_change_waiver: null
+      depth_tier: "minimal"
+      disconfirming_observations: []
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "cln-zip.rb"
+        - "tied-project/working/REQ-CLN_ZIP_LIBRARY_API/PLAN.md"
+      falsification_questions:
+        - "Does lib-extract change JSONL line shapes?"
+        - "Can EntryClassifier each_decision skip encrypted entry detection?"
+      gate_policy: "advisory"
+      integrated_waiver: null
+      prior_depth_tier: null
+      rationale: "Structural refactor; minimal depth unless sponsor raises tier at build"
+      research_profile: "integrated-agent"
+      strict_eligibility_prerequisites: []
+    residual_risk:
+      expiry: "2027-12-31"
+      owner: "Fareed Stevenson"
+      summary: "Large file move may hide subtle require-order bugs; mitigated by phase 1 no-logic rule"

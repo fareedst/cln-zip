@@ -1,2 +1,3 @@
-# Project semantic-tokens.yaml - add project-specific tokens here. Do not edit tied-bundle/.
-{}
+REQ-CLN_ZIP_LIBRARY_API:
+  category: "requirement"
+  description: "In-repo library API for embedders"

@@ -41,4 +41,4 @@ N/A
 
 ## Commit SHA
 
-(recorded after commit)
+`3a4cc6d` — docs: add library API embedder hub and cross-links

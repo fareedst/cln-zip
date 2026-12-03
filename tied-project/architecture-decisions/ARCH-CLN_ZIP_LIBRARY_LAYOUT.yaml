@@ -1,0 +1,19 @@
+ARCH-CLN_ZIP_LIBRARY_LAYOUT:
+  ARCH-CLN_ZIP_LIBRARY_LAYOUT:
+    cross_references:
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    decision: "lib/cln_zip load order: errors, palette, reporter, exclude, gitignore, entry_signature, rewrite_plan, pruner, cli."
+    implementation_approach:
+      details:
+        - "No gemspec in this REQ"
+        - "Ruby 3.3+"
+      summary: "Barrel lib/cln_zip.rb sets aliases."
+    name: "Library module layout"
+    status: "Active"
+    traceability:
+      implementation:
+        - "IMPL-CLN_ZIP_LIBRARY_LOAD"
+      requirements:
+        - "REQ-CLN_ZIP_LIBRARY_API"
+      tests:
+        - "test/library_load_test.rb"
