@@ -34,6 +34,13 @@ This hub lists **operator and batch workflows** inferred from static product sou
 - [README](../README.md) — install and daily commands
 - Machine evidence: `tied-project/working/REQ-CLN_ZIP_*/` (plans, envelopes)
 - Plan for this hub: `tied-project/non-tied-plans/cln-zip-workflow-visualization/PLAN.md`
+- [Library API hub](cln-zip-library-api.md) — `ClnZip::`, process hooks, barrel load order (embedders)
+
+---
+
+## Library embedders
+
+This hub documents **operator** shell and batch flows through `cln-zip.rb`. For programmatic use (`EntryClassifier`, `RewritePlan.build`, `ZipTreePruner` hooks, top-level aliases), see [Library API hub](cln-zip-library-api.md). The CLI shim and `ClnZip::CLI.run!` share the same pruner stack; embedders typically pass `reporter: nil` and a `prune_files` block instead of duplicating A4 here.
 
 ---
 

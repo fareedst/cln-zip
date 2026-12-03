@@ -1,0 +1,7 @@
+docs: add library API embedder hub and cross-links
+
+Author docs/cln-zip-library-api.md (four Mermaid diagrams) for
+ClnZip:: load order, inner vs outer API, embedder hooks, and CLI shim.
+Cross-link docs index, PROJECT_OVERVIEW, workflow hub, and library-api vocab.
+
+Non-TIED: PLAN-CLN_ZIP_LIBRARY_API_VIZ. Parent REQ close-out remains separate.

@@ -28,12 +28,15 @@ Trust boundaries: **macOS only**; requires **rubyzip** with `count_entries`, `wr
 
 | Unit | Role |
 | --- | --- |
-| `extract_multi_target_options` | Pre-scans argv for plural options (`--exclude-dirs`, `--zips`, etc.) before `OptionParser` |
-| `parse_cli` / `build_option_parser` | CLI contract, help, exit codes |
-| `ZipTreePruner` | Per-archive orchestration: probe, lock, stage, validate, install |
-| `archive_rewrite_plan` | Read-only partition of kept vs removed entries |
+| `lib/cln_zip/*` | Library modules under `ClnZip::` (`EntryClassifier`, `RewritePlan`, `ZipTreePruner`, …); embedder diagrams in [`docs/cln-zip-library-api.md`](cln-zip-library-api.md) |
+| `lib/cln_zip.rb` | Barrel load + top-level aliases for scripts/tests |
+| `ClnZip::CLI` | `extract_multi_target_options`, `parse_cli`, main entry |
+| `ClnZip::ZipTreePruner` | Per-archive orchestration: probe, lock, stage, validate, install; optional process hooks |
+| `ClnZip::RewritePlan` | Read-only partition of kept vs removed entries |
+| `ClnZip::EntryClassifier` | Entry matching (manual + gitignore) |
 | `GitignoreRuleSet` / `GitignoreWildmatch` | Gitignore-format rules merged with manual excludes |
 | `Reporter` / `Palette` | Text, JSONL, color, dry-run, `run_summary` |
+| `cln-zip.rb` | CLI shim (`require lib/cln_zip`) |
 | `test/*_test.rb` | Minitest evidence mapped to `REQ-CLN_ZIP_*` |
 
 **Fig 1 — modules and data flow**
@@ -236,9 +239,12 @@ Optional: confirm TIED MCP base path points at this repo’s `tied-project/` (re
 | `tied-project/working/REQ-CLN_ZIP_*` | Per-feature plans and evidence |
 | `tied-project/non-tied-plans/cln-zip-project-overview/` | This overview authoring plan |
 | `docs/cln-zip-workflows.md` | Operator and batch workflow hub |
+| `docs/cln-zip-library-api.md` | Embedder library API: load order, hooks, inner vs outer (`source_static`) |
 
 **Glossary:** See [`tied-project/vocab/output-modes.md`](../tied-project/vocab/output-modes.md).
 
 **Workflows:** See [`docs/cln-zip-workflows.md`](cln-zip-workflows.md).
+
+**Library embedders:** See [`docs/cln-zip-library-api.md`](cln-zip-library-api.md).
 
 **Plans (no secrets):** Feature work is tracked under `tied-project/working/` (for example `REQ-CLN_ZIP_HIDE_UNCHANGED/PLAN.md`). Operator shell notes in `notes/` are personal and are not copied into this document.

@@ -1,0 +1,26 @@
+# CITDP (non-TIED) — library API visualization hub
+# tied_tokens_new: [] per @workflow-visualization skill.
+
+schema: citdp-record.v1
+request: PLAN-CLN_ZIP_LIBRARY_API_VIZ
+change_summary: "Author docs/cln-zip-library-api.md (embedder hub), cross-links in docs/README, PROJECT_OVERVIEW, cln-zip-workflows, vocab library-api."
+tied_tokens_new: []
+profile_depth: minimal
+gate_policy: advisory
+diff_scoped_crap: false
+impact:
+  product:
+    - docs/cln-zip-library-api.md
+    - docs/README.md
+    - docs/PROJECT_OVERVIEW.md
+    - docs/cln-zip-workflows.md
+    - tied-project/vocab/library-api.md
+  tied_project: []
+  tied_bundle: []
+risks:
+  - id: path-leak
+    text: "Operator notes or machine paths copied into sponsor-facing docs"
+    mitigation: "rg audit; static lib/ citations only"
+  - id: api-drift
+    text: "Doc describes hooks or hash keys not present in pruner/rewrite_plan"
+    mitigation: "static-inventory step; test-strategy hook-type checklist"
