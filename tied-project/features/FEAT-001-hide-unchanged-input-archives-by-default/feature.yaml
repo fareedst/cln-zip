@@ -1,0 +1,18 @@
+artifacts: []
+canonical_tokens:
+  architecture: []
+  implementations: []
+  requirements: []
+created_at: "2026-12-03T06:17:17.288Z"
+dependencies: []
+feature_id: "FEAT-001"
+history: []
+mode: "brownfield"
+open_questions: []
+revision: 1
+schema_version: "feature-manifest.v1"
+slug: "hide-unchanged-input-archives-by-default"
+status: "draft"
+tasks: []
+title: "Hide unchanged input archives by default"
+updated_at: "2026-12-03T06:17:17.288Z"

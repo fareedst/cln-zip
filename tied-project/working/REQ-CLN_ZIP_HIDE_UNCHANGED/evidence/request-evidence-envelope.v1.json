@@ -1,0 +1,56 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:2d97741609581ca0ab712ae7afb78c13967644ec5abd402d96ba6d8acc7ca94b",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_HIDE_UNCHANGED/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:69ca472a3188c40555d6b9ddf1945389a1a0e41755c7bbe138b5665b3dd870c4",
+      "kind": "request_evidence_envelope",
+      "path": "tied-project/working/REQ-CLN_ZIP_HIDE_UNCHANGED/evidence/request-evidence-envelope.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "request-evidence-envelope.v1",
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": null,
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-12-03T06:25:40.132Z",
+    "generator": "request_evidence_envelope_build",
+    "revision": 1
+  },
+  "gaps": [
+    {
+      "artifact_kind": "evidence_chain_profile",
+      "code": "expected_artifact_missing",
+      "detail": "Integrated depth expects evidence-chain-profile artifact",
+      "phase": null,
+      "severity": "error",
+      "source": "profile-cross-link"
+    }
+  ],
+  "identity": {
+    "depth_tier": "integrated",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "b0755ab15bb01d0e",
+    "request_token": "REQ-CLN_ZIP_HIDE_UNCHANGED"
+  },
+  "runs": [],
+  "schema_version": "request-evidence-envelope.v1"
+}

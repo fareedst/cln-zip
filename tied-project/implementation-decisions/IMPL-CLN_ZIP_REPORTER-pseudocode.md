@@ -45,9 +45,9 @@ class Reporter
     IF jsonl THEN emit {event: "error", zip, message} on stdout
     ELSE write "ERROR: zip: message" to stderr
 
-  // [IMPL-CLN_ZIP_REPORTER] [ARCH-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_OUTPUT_MODES] How: the final event carries processed and failed counts; text mode prints nothing extra.
-  procedure summary(processed, failed):
-    IF jsonl THEN emit {event: "run_summary", processed, failed, dry_run}
+  // [IMPL-CLN_ZIP_REPORTER] [ARCH-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_OUTPUT_MODES] [REQ-CLN_ZIP_HIDE_UNCHANGED] How: the final event carries processed, failed, and skipped_unchanged; text mode prints nothing extra.
+  procedure summary(processed, failed, skipped_unchanged):
+    IF jsonl THEN emit {event: "run_summary", processed, failed, skipped_unchanged, dry_run}
 
 // [IMPL-CLN_ZIP_REPORTER] [ARCH-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_OUTPUT_MODES] How: emit serializes one hash per line with JSON.generate and a trailing newline.
 procedure emit(hash):
@@ -69,3 +69,5 @@ module Palette
 - S-06 [IMPL-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_OUTPUT_MODES] In a dry run, every JSONL event carries dry_run true.
 - S-07 [IMPL-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_OUTPUT_MODES] In JSONL mode, an error event carries zip and a string message.
 - S-08 [IMPL-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_OUTPUT_MODES] JSONL output on stdout and stderr contains no ANSI sequences.
+- S-25 [IMPL-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_HIDE_UNCHANGED] When hiding unchanged archives, the caller does not invoke result for unchanged zip_result in text or JSONL.
+- S-26 [IMPL-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_HIDE_UNCHANGED] JSONL run_summary includes skipped_unchanged equal to the number of silently skipped unchanged archives.

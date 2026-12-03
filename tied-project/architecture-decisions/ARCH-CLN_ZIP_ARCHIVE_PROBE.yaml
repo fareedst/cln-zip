@@ -1,0 +1,6 @@
+ARCH-CLN_ZIP_ARCHIVE_PROBE:
+  cross_references:
+    - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+  decision: "Read-only plan before lock; silent skip when unchanged and not show_unchanged"
+  name: "Archive probe before lock"
+  status: "Planned"

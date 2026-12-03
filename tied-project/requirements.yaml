@@ -19,6 +19,51 @@ REQ-CLN_ZIP_GITIGNORE_RULES:
   name: "Gitignore-style exclude rules"
   priority: "P1"
   status: "Implemented"
+REQ-CLN_ZIP_HIDE_UNCHANGED:
+  category: "Functional"
+  description: "By default, input ZIP archives with no prunable entries produce no success output and skip the exclusive-lock rewrite path after a read-only probe. --show-unchanged restores the (unchanged) summary line and JSONL zip_result."
+  detail_file: "requirements/REQ-CLN_ZIP_HIDE_UNCHANGED.yaml"
+  name: "Hide unchanged input archives"
+  priority: "P2"
+  related_requirements:
+    depends_on:
+      - "REQ-CLN_ZIP_CLI_CONTRACT"
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    related_to:
+      - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+    supersedes: []
+  satisfaction_criteria:
+    - id: "SC-HIDE-01"
+      metric: "test_default_hides_unchanged_stdout"
+      text: "Default run on an unchanged archive leaves stdout empty in text mode"
+    - id: "SC-HIDE-02"
+      metric: "test_show_unchanged_reports_unchanged_line"
+      text: "--show-unchanged prints the (unchanged) summary line"
+    - id: "SC-HIDE-03"
+      metric: "test_batch_hides_unchanged_lists_changed"
+      text: "In a mixed batch, default output lists only archives that change"
+    - id: "SC-HIDE-04"
+      metric: "test_hidden_unchanged_does_not_flock"
+      text: "A hidden unchanged archive does not acquire an exclusive flock"
+    - id: "SC-HIDE-05"
+      metric: "test_jsonl_omits_hidden_zip_result"
+      text: "JSONL omits zip_result for hidden unchanged archives and sets run_summary.skipped_unchanged"
+    - id: "SC-HIDE-06"
+      metric: "test_hidden_unchanged_still_reports_probe_error"
+      text: "Probe errors on unchanged archives are still reported when hiding is enabled"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_ARCHIVE_PROBE"
+      - "ARCH-CLN_ZIP_REPORTER"
+    implementation:
+      - "IMPL-CLN_ZIP_ARCHIVE_PROBE"
+      - "IMPL-CLN_ZIP_REPORTER"
+    tests:
+      - "test/hide_unchanged_test.rb"
+  validation_criteria:
+    - coverage: "test/hide_unchanged_test.rb"
+      method: "Unit tests"
 REQ-CLN_ZIP_MULTI_TARGET_OPTIONS:
   category: "Functional"
   description: "Plural options --exclude-dirs, --exclude-files, --gitignore-files, and --zips each accept one or more targets up to the next option or a bare --. Singular forms are unchanged."

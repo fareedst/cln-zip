@@ -207,7 +207,11 @@ class ZipTreePrunerTest < Minitest::Test
 
       original_mtime = zip_path.mtime
       stdout = StringIO.new
-      pruner = ZipTreePruner.new(exclude_dirs: ["node_modules"], stdout: stdout)
+      pruner = ZipTreePruner.new(
+        exclude_dirs: ["node_modules"],
+        stdout: stdout,
+        show_unchanged: true
+      )
       pruner.prune_files([zip_path.to_s])
 
       assert_equal ["keep.txt"], zip_entries(zip_path)

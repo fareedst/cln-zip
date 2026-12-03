@@ -1,3 +1,22 @@
+ARCH-CLN_ZIP_ARCHIVE_PROBE:
+  cross_references:
+    - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+  decision: "A read-only archive_rewrite_plan runs before with_locked_source. When no entries would be removed and show_unchanged is false, the pruner increments skipped_unchanged and returns without locking. When entries would be removed, the existing locked rewrite or dry-run path runs unchanged."
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_ARCHIVE_PROBE.yaml"
+  implementation_approach:
+    details:
+      - "archive_rewrite_plan shares entry safety checks and partition with build_pruned_archive"
+      - "Hidden unchanged skips writable and flock checks accepted because no write occurs"
+    summary: "Probe-then-lock seam in ZipTreePruner#prune_file"
+  name: "Archive probe before lock"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_ARCHIVE_PROBE"
+    requirements:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+    tests:
+      - "test/hide_unchanged_test.rb"
 ARCH-CLN_ZIP_ARGV_PRESCAN:
   description: "A pre-scan removes plural option groups from argv before OptionParser runs. OptionParser keeps only single-value options."
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_ARGV_PRESCAN.yaml"
@@ -19,7 +38,21 @@ ARCH-CLN_ZIP_PRUNER_PIPELINE:
   name: "Pruner pipeline"
   status: "Active"
 ARCH-CLN_ZIP_REPORTER:
+  cross_references:
+    - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+    - "REQ-CLN_ZIP_OUTPUT_MODES"
   description: "A Reporter object owns all user-visible output. It routes results to stdout and errors to stderr, emits JSONL events when enabled, and applies ANSI color only through one color predicate. ZipTreePruner calls the Reporter instead of writing to streams directly."
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_REPORTER.yaml"
   name: "Output reporter"
   status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_COLOR"
+      - "IMPL-CLN_ZIP_DRY_RUN"
+      - "IMPL-CLN_ZIP_REPORTER"
+    requirements:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "test/hide_unchanged_test.rb"
+      - "test/output_modes_test.rb"

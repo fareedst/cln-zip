@@ -13,6 +13,8 @@ require "zip"
 #   ruby cln-zip.rb --exclude-dir PATTERN --exclude-file PATTERN FILE.zip [FILE.zip ...]
 #   ruby cln-zip.rb --git-mode FILE.zip [FILE.zip ...]
 #   ruby cln-zip.rb --dry-run --jsonl --exclude-dir node_modules FILE.zip
+#   ruby cln-zip.rb --exclude-dirs .git --zips backups/*.zip   # unchanged ZIPs are silent by default
+#   ruby cln-zip.rb --show-unchanged --exclude-dirs .git backups/*.zip
 #
 # Example:
 #   ruby cln-zip.rb --git-mode --gitignore deploy.ignore dist/app.zip
@@ -95,10 +97,16 @@ class Reporter
     end
   end
 
-  def summary(processed:, failed:)
+  def summary(processed:, failed:, skipped_unchanged: 0)
     return unless @jsonl
 
-    emit(event: "run_summary", processed: processed, failed: failed, dry_run: @dry_run)
+    emit(
+      event: "run_summary",
+      processed: processed,
+      failed: failed,
+      skipped_unchanged: skipped_unchanged,
+      dry_run: @dry_run
+    )
   end
 
   private
@@ -164,8 +172,11 @@ class ZipTreePruner
     stderr: $stderr,
     dry_run: false,
     jsonl: false,
-    color: false
+    color: false,
+    show_unchanged: false
   )
+    @show_unchanged = show_unchanged
+    @skipped_unchanged = 0
     @exclude_dirs = normalize_exclude_patterns(exclude_dirs, label: "directory")
     @exclude_files = normalize_exclude_patterns(exclude_files, label: "file")
     @gitignore = gitignore
@@ -201,7 +212,11 @@ class ZipTreePruner
       end
     end
 
-    reporter.summary(processed: zip_paths.length, failed: failures.length)
+    reporter.summary(
+      processed: zip_paths.length,
+      failed: failures.length,
+      skipped_unchanged: @skipped_unchanged
+    )
     return if failures.empty?
 
     raise PruneError, "#{failures.length} file(s) failed"
@@ -269,6 +284,18 @@ class ZipTreePruner
   end
 
   def prune_file(source_path, display_path:)
+    rewrite = archive_rewrite_plan(source_path)
+
+    unless rewrite[:changed]
+      if !@show_unchanged
+        @skipped_unchanged += 1
+        return
+      end
+
+      report_rewrite(display_path, rewrite)
+      return
+    end
+
     with_locked_source(source_path) do |source_io, original_stat|
       if @dry_run
         rewrite = build_pruned_archive(source_path, nil)
@@ -372,7 +399,11 @@ class ZipTreePruner
           "parent directory is group- or world-writable without the sticky bit"
   end
 
-  def build_pruned_archive(source_path, stage_file)
+  def archive_rewrite_plan(source_path)
+    path_stat = source_path.lstat
+    raise SafetyError, "symbolic links are not rewritten" if path_stat.symlink?
+    raise SafetyError, "not a regular file" unless path_stat.file?
+
     Zip::File.open(source_path.to_s) do |input_zip|
       entries = input_zip.entries
       declared_count = Zip::File.count_entries(source_path.to_s)
@@ -414,16 +445,25 @@ class ZipTreePruner
         }
       end
 
-      if stage_file.nil?
-        return {
-          changed: true,
-          removed: removed_entries.length,
-          kept: kept_entries.length,
-          removed_names: removed_entries.map(&:name),
-          signatures: [],
-          comment: input_zip.comment.to_s.b
-        }
-      end
+      {
+        changed: true,
+        removed: removed_entries.length,
+        kept: kept_entries.length,
+        removed_names: removed_entries.map(&:name),
+        signatures: [],
+        comment: input_zip.comment.to_s.b
+      }
+    end
+  end
+
+  def build_pruned_archive(source_path, stage_file)
+    rewrite = archive_rewrite_plan(source_path)
+    return rewrite unless rewrite[:changed]
+    return rewrite if stage_file.nil?
+
+    Zip::File.open(source_path.to_s) do |input_zip|
+      kept_entries, _removed_entries =
+        input_zip.entries.partition { |entry| !prunable_entry?(entry.name) }
 
       ensure_available_space!(source_path.dirname, source_path.size * 2)
 
@@ -438,14 +478,9 @@ class ZipTreePruner
         raise
       end
 
-      {
-        changed: true,
-        removed: removed_entries.length,
-        kept: kept_entries.length,
-        removed_names: removed_entries.map(&:name),
-        signatures: kept_entries.map { |entry| entry_signature(entry) },
-        comment: input_zip.comment.to_s.b
-      }
+      rewrite.merge(
+        signatures: kept_entries.map { |entry| entry_signature(entry) }
+      )
     end
   end
 
@@ -1096,6 +1131,7 @@ def build_option_parser(options)
     opts.separator "Patterns may be nested (b/c). A leading / anchors to the ZIP root."
     opts.separator "--git-mode reads .gitignore from the current working directory."
     opts.separator "When processing multiple ZIPs, failures are reported per file and remaining files continue."
+    opts.separator "By default, archives with nothing to remove are omitted from success output; use --show-unchanged to list them."
     opts.separator ""
     opts.separator "Plural options take one or more targets up to the next option or a bare --:"
     opts.separator "  --exclude-dirs PATTERN...     same as repeated --exclude-dir"
@@ -1143,6 +1179,13 @@ def build_option_parser(options)
       options[:no_color] = true
     end
 
+    opts.on(
+      "--show-unchanged",
+      "List archives that would not change (default: omit them from success output)"
+    ) do
+      options[:show_unchanged] = true
+    end
+
     opts.on("-h", "--help", "Show this help") do
       help_text($stdout, options)
       exit 0
@@ -1159,7 +1202,8 @@ def parse_cli(argv, stdin: $stdin, stderr: $stderr)
     gitignore_stdin: false,
     dry_run: false,
     jsonl: false,
-    no_color: false
+    no_color: false,
+    show_unchanged: false
   }
 
   remaining_argv, groups = extract_multi_target_options(argv)
@@ -1231,7 +1275,8 @@ if $PROGRAM_NAME == __FILE__
         gitignore: cli[:gitignore],
         dry_run: cli[:dry_run],
         jsonl: cli[:jsonl],
-        color: color
+        color: color,
+        show_unchanged: cli[:show_unchanged]
       ).prune_files(cli[:zip_paths])
     end
   rescue OptionParser::ParseError => e

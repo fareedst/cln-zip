@@ -1,0 +1,112 @@
+CITDP-REQ-CLN_ZIP_HIDE_UNCHANGED:
+  change_definition:
+    current_behavior: "Every input ZIP is processed through with_locked_source. When no entry is removed, the tool still takes an exclusive lock and prints a green summary line with (unchanged) on stdout."
+    desired_behavior: "By default, when no entry would be removed, skip the exclusive lock and rewrite path, omit per-archive success output, and count the archive in run_summary.skipped_unchanged (JSONL). --show-unchanged restores the (unchanged) line and JSONL zip_result for unchanged archives."
+    non_goals:
+      - "Heuristic skip without reading the ZIP central directory"
+      - "--show-unchanged= forms"
+      - "Changing exit codes"
+      - "Changing exclude matching or rewrite semantics for changed archives"
+    success_criteria:
+      - "SC-HIDE-01..06 tests in test/hide_unchanged_test.rb pass"
+      - "All existing tests pass with the legacy unchanged test updated to use show_unchanged"
+      - "Manual batch run on hl7receiver-*.zip shows output only for archives that remove entries"
+    unchanged_behavior: "Rewrite, safety checks on the changed-archive path, dry-run and JSONL for changed archives, exit codes, and exclude/gitignore matching."
+  completion_criteria:
+    activation:
+      artifact_hashes: {}
+      phase: "verification"
+      project_id: "~"
+      request_token: "REQ-CLN_ZIP_HIDE_UNCHANGED"
+      run_id: "~"
+      scope: []
+      scope_hash: "~"
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "Not yet run"
+  evidence:
+    command_seq:
+      - "ruby test/hide_unchanged_test.rb"
+      - "ruby test/cln_zip_test.rb"
+      - "ruby test/output_modes_test.rb"
+      - "ruby test/multi_target_options_test.rb"
+    manifest_reference: "~"
+    profile_reference: "~"
+    proof_boundaries:
+      - "flock spy is unit-test scoped; no CI batch over sponsor backup paths"
+      - "Hidden unchanged path skips writable checks in with_locked_source by design"
+  impact_analysis:
+    impl_inventory_notes: "IMPL-CLN_ZIP_ARCHIVE_PROBE, IMPL-CLN_ZIP_REPORTER (extend)"
+    modules_or_boundaries: "cln-zip.rb: analyze_archive, prune_file, build_pruned_archive, Reporter#result, Reporter#summary, ZipTreePruner#prune_files, build_option_parser, parse_cli, main"
+    tied_tokens_affected:
+      - "ARCH-CLN_ZIP_REPORTER"
+      - "IMPL-CLN_ZIP_REPORTER"
+      - "REQ-CLN_ZIP_CLI_CONTRACT"
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tied_tokens_new:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+      - "ARCH-CLN_ZIP_ARCHIVE_PROBE"
+      - "IMPL-CLN_ZIP_ARCHIVE_PROBE"
+  leap_feedback:
+    divergences_from_analysis: "none yet"
+    record_status: "draft"
+    tied_stack_updates_required:
+      - "Author REQ, ARCH, IMPL before RED tests"
+      - "Record vocab terms in output-modes.md"
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_HIDE_UNCHANGED"
+    recorded_at: "2026-12-02"
+    title: "Hide unchanged input archives by default"
+  risk_analysis:
+    abuse_cases: []
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "Unchanged archive with encryption must error even when hidden"
+        - "Mixed batch must not print unchanged paths on default stdout"
+        - "Changed archive must still flock and rewrite"
+        - "show_unchanged must emit zip_result in JSONL for unchanged archives"
+      depth_change_waiver: null
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "Sponsor accepted skipping with_locked_source for hidden unchanged archives (no writable check on that path)"
+      eligibility_triggers_matched:
+        - "external_input"
+      evidence_references:
+        - "cln-zip.rb: prune_file, with_locked_source, build_pruned_archive"
+        - "tied-project/working/REQ-CLN_ZIP_HIDE_UNCHANGED/PLAN.md"
+      falsification_questions:
+        - "Can an unchanged archive still take flock when hidden?"
+        - "Does JSONL run_summary.processed exclude skipped archives?"
+      gate_policy: "advisory"
+      integrated_waiver: null
+      prior_depth_tier: null
+      rationale: "CLI arguments are external input; integrated eligibility applies"
+      research_profile: "integrated-agent"
+      strict_eligibility_prerequisites: []
+    residual_risk:
+      expiry: "2027-12-31"
+      owner: "Fareed Stevenson"
+      summary: "Hidden unchanged archives skip lock-time writable and hard-link checks; probe-only checks remain"
+    risks:
+      - "Default silence breaks scripts grepping (unchanged); mitigated by --show-unchanged and help text"
+      - "OUTPUT_MODES assumed byte-identical default output for all archives; only unchanged case changes"
+    scenarios:
+      - "Single unchanged ZIP default: empty stdout"
+      - "--show-unchanged on single unchanged: (unchanged) line"
+      - "Two ZIPs one changed one not: one line"
+  tdd_sequence:
+    summary: "RED in hide_unchanged_test.rb then analyze_archive + reporter gating + CLI; regress full suite"
+  test_strategy:
+    matrix_notes: "See working/REQ-CLN_ZIP_HIDE_UNCHANGED/test-strategy.md"
+    summary: "Six SC-HIDE criteria plus regression and legacy test adjustment"

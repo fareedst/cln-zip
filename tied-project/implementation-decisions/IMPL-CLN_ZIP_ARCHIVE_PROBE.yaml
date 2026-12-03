@@ -1,0 +1,13 @@
+IMPL-CLN_ZIP_ARCHIVE_PROBE:
+  code_locations:
+    files:
+      - path: "cln-zip.rb"
+  description: "Probe before lock implementation"
+  essence_pseudocode_path: "implementation-decisions/IMPL-CLN_ZIP_ARCHIVE_PROBE-pseudocode.md"
+  name: "Archive probe implementation"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_ARCHIVE_PROBE"
+    requirements:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"

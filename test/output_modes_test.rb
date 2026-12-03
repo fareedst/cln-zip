@@ -156,6 +156,9 @@ class OutputModesTest < Minitest::Test
   # S-14: help has ANSI only on a TTY without --no-color or --jsonl.
   # S-15: help lists the three new flags.
   def test_help_color
+    original_no_color = ENV["NO_COLOR"]
+    ENV.delete("NO_COLOR")
+
     options = { no_color: false, jsonl: false }
 
     tty_out = TtyIO.new
@@ -177,6 +180,8 @@ class OutputModesTest < Minitest::Test
     assert_includes plain_out.string, "--dry-run" # S-15
     assert_includes plain_out.string, "--jsonl" # S-15
     assert_includes plain_out.string, "--no-color" # S-15
+  ensure
+    original_no_color.nil? ? ENV.delete("NO_COLOR") : ENV["NO_COLOR"] = original_no_color
   end
 
   private

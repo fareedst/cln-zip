@@ -1,3 +1,19 @@
+IMPL-CLN_ZIP_ARCHIVE_PROBE:
+  code_locations:
+    files:
+      - description: "archive_rewrite_plan, prune_file probe branch, show_unchanged flag"
+        path: "cln-zip.rb"
+  description: "archive_rewrite_plan and probe-first prune_file branch; show_unchanged on ZipTreePruner and --show-unchanged in parse_cli."
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_ARCHIVE_PROBE.yaml"
+  name: "Archive probe implementation"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_ARCHIVE_PROBE"
+    requirements:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+    tests:
+      - "test/hide_unchanged_test.rb"
 IMPL-CLN_ZIP_ARGV_PRESCAN:
   description: "extract_multi_target_options in cln-zip.rb, called from parse_cli before OptionParser runs."
   detail_file: "implementation-decisions/IMPL-CLN_ZIP_ARGV_PRESCAN.yaml"
@@ -33,3 +49,12 @@ IMPL-CLN_ZIP_REPORTER:
   detail_file: "implementation-decisions/IMPL-CLN_ZIP_REPORTER.yaml"
   name: "Output reporter implementation"
   status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER"
+    requirements:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "test/hide_unchanged_test.rb"
+      - "test/output_modes_test.rb"

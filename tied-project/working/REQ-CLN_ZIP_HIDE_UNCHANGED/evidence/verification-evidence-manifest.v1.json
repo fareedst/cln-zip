@@ -1,0 +1,64 @@
+{
+  "schema_version": "verification-evidence-manifest.v1",
+  "run_id": "hide-unchanged-verify-2026-12-02",
+  "commit": "5bf698dacc4e56acf1ba495f40f8bb45e2f6fdaa",
+  "environment": {
+    "ruby": "system",
+    "platform": "darwin"
+  },
+  "command_results": [
+    {
+      "id": "hide-unchanged-suite",
+      "command": [
+        "ruby",
+        "test/hide_unchanged_test.rb"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "id": "cln-zip-regression",
+      "command": [
+        "ruby",
+        "test/cln_zip_test.rb"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "id": "output-modes-regression",
+      "command": [
+        "ruby",
+        "test/output_modes_test.rb"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed"
+    },
+    {
+      "id": "multi-target-regression",
+      "command": [
+        "ruby",
+        "test/multi_target_options_test.rb"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed"
+    }
+  ],
+  "quality_rows": [],
+  "covered_tokens": [
+    "REQ-CLN_ZIP_HIDE_UNCHANGED",
+    "ARCH-CLN_ZIP_ARCHIVE_PROBE",
+    "IMPL-CLN_ZIP_ARCHIVE_PROBE",
+    "IMPL-CLN_ZIP_REPORTER"
+  ],
+  "proof_boundaries": [
+    "Unit tests with temp ZIPs; no batch glob over sponsor backup paths"
+  ],
+  "decision_references": [
+    "tied-project/working/REQ-CLN_ZIP_HIDE_UNCHANGED/PLAN.md"
+  ]
+}
