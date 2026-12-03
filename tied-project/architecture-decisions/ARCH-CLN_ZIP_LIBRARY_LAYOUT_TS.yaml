@@ -1,0 +1,14 @@
+ARCH-CLN_ZIP_LIBRARY_LAYOUT_TS:
+  cross_references:
+    - "REQ-CLN_ZIP_LIBRARY_API"
+    - "REQ-CLN_ZIP_TS_SPINE"
+  decision: "Embedder API under ts/src/clnzip; cmd/clnzip CLI; ts/src/internal/clnzip modules behind ESM import firewall."
+  name: "TypeScript library layout"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_LIBRARY_LOAD_TS"
+    requirements:
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    tests:
+      - "ts/src/clnzip/clnzip.test.ts"

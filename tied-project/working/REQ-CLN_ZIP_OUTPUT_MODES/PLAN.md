@@ -32,7 +32,7 @@ Existing tests (`test/cln_zip_test.rb`, `test/multi_target_options_test.rb`) ass
 
 ## Steps
 
-1. **TIED records first.** Author `REQ-CLN_ZIP_OUTPUT_MODES` with its satisfaction criteria (SC-OUT-01..07) through the tied-yaml MCP, after `tied_config_get_base_path` confirms the `tied-project/` target. Add `ARCH-CLN_ZIP_REPORTER` and `IMPL-CLN_ZIP_REPORTER`, `IMPL-CLN_ZIP_DRY_RUN`, and `IMPL-CLN_ZIP_COLOR`. Record each new token in `semantic-tokens.yaml`. Status: pending.
+1. **TIED records first.** Author `REQ-CLN_ZIP_OUTPUT_MODES` with its satisfaction criteria (SC-OUT-01..07) through the tied-yaml MCP, after `tied_config_get_base_path` confirms the `tied-project/` target. Add `ARCH-CLN_ZIP_REPORTER` and `IMPL-CLN_ZIP_REPORTER_RUBY`, `IMPL-CLN_ZIP_DRY_RUN_RUBY`, and `IMPL-CLN_ZIP_COLOR_RUBY`. Record each new token in `semantic-tokens.yaml`. Status: pending.
 2. **IMPL pseudo-code with token comments**, per `[PROC-IMPL_PSEUDOCODE_TOKENS]`. Cover the Reporter, the dry-run branch in `prune_file` and `build_pruned_archive`, the color predicate, and the parse_cli flag additions. Status: pending.
 3. **Vocabulary.** Create `tied-project/vocab/output-modes.md` with terms: dry run, reporter, JSONL event, color gate. Link it from `tied-project/vocab/routing.md` (client glossary table). Status: pending.
 4. **RED tests** in a new file `test/output_modes_test.rb`, written before any product code. Status: pending.

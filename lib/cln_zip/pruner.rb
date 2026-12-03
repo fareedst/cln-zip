@@ -26,7 +26,7 @@ module ClnZip
   #
   class SafetyError < ClnZip::SafetyError; end
 
-  # [IMPL-CLN_ZIP_PROCESS_HOOKS] [ARCH-CLN_ZIP_PROCESS_HOOKS] [REQ-CLN_ZIP_LIBRARY_API]
+  # [IMPL-CLN_ZIP_PROCESS_HOOKS_RUBY] [ARCH-CLN_ZIP_PROCESS_HOOKS] [REQ-CLN_ZIP_LIBRARY_API]
   def initialize(
     exclude_dirs: [],
     exclude_files: [],

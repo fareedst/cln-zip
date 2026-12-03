@@ -515,9 +515,9 @@ steps:
     tracking:
       consideration_before_proceeding: "Full suite and lint pass; post-test sub-pseudocode-validation-pass complete; token validation ok; three-way audit done; IMPL metadata updated; module validation documented; canonical vocabulary reconciled (RECORD) with final tests/code."
       evidence_refs:
-        - "tied-project/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/evidence/verification-evidence-manifest.v1.json"
-        - "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-verification/run-multi-target-verify-tagged2-2026-12-03/gate-result.json"
         - "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-verification/run-multi-target-verify-tagged2-2026-12-03/finding-ledger.jsonl"
+        - "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-verification/run-multi-target-verify-tagged2-2026-12-03/gate-result.json"
+        - "tied-project/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/evidence/verification-evidence-manifest.v1.json"
       notes: "Commit 730fa4d. 32 runs, 0 failures. Verification inquiry run multi-target-verify-tagged2-2026-12-03: 12 reliability findings accepted as out of scope (expiry 2027-12-31, sponsor Fareed Stevenson); 3 informational kind-label findings advisory. Recorded as residual risk. Three-way audit, pseudocode static analysis (Layer C), and vocabulary reconciliation are not run in this session."
       retry_count: "0"
       returned_from: []
@@ -832,10 +832,13 @@ steps:
     title: "Commit per PROC-COMMIT_MESSAGES; no push unless asked"
     tracking:
       consideration_before_proceeding: "sub-vocabulary-sync (VALIDATE) passed or immature-client deferral noted; commit created; format per PROC-COMMIT_MESSAGES; tokens in body/footer."
+      evidence_refs:
+        - "commit e349ba1 (Move multi-target tests to their owning test file for close-out)"
+      notes: "Committed under close-out as e349ba1. Template E2E-only and UI-term checks were not run for this REQ; no E2E behavior is in scope."
       retry_count: "0"
       returned_from: []
       state_history: []
-      status: "pending"
+      status: "completed"
   - flow:
       branches: []
       calls:
@@ -986,8 +989,8 @@ steps:
     tracking:
       consideration_before_proceeding: "sub-pseudocode-validation-pass and sub-pseudocode-static-analysis-pass returned for changed in-scope IMPLs; pre-RED Layer B+C gates satisfied; test-dependent Layer B rows documented N/A if tests do not exist yet."
       evidence_refs:
-        - "tied-project/implementation-decisions/IMPL-CLN_ZIP_ARGV_PRESCAN-pseudocode.md"
-      notes: "pseudocode_validate (gate_mode, require_contracts) on IMPL-CLN_ZIP_ARGV_PRESCAN: ok true, 0 diagnostics, 0 leakage after replacing four '=>' arrows with 'means'. Layer C static analysis not run; this is a Layer B pass only. Behavioral coverage is separate."
+        - "tied-project/implementation-decisions/IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY-pseudocode.md"
+      notes: "pseudocode_validate (gate_mode, require_contracts) on IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY: ok true, 0 diagnostics, 0 leakage after replacing four '=>' arrows with 'means'. Layer C static analysis not run; this is a Layer B pass only. Behavioral coverage is separate."
       retry_count: "0"
       returned_from: []
       state_history: []

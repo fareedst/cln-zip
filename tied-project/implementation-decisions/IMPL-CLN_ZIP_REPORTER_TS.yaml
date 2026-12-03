@@ -1,0 +1,20 @@
+IMPL-CLN_ZIP_REPORTER_TS:
+  cross_references:
+    - "ARCH-CLN_ZIP_REPORTER_TS"
+    - "REQ-CLN_ZIP_OUTPUT_MODES"
+  implementation_approach:
+    summary: "report/reporter.ts formats text and JSONL output."
+  name: "TypeScript reporter"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_REPORTER_GO"
+      - "IMPL-CLN_ZIP_REPORTER_RUBY"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER_TS"
+    requirements:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "ts/src/internal/clnzip/prune/output_modes.test.ts"

@@ -1,0 +1,14 @@
+{
+  "schema_version": "not-applicable-receipt.v1",
+  "request_token": "REQ-CLN_ZIP_TS_SPINE",
+  "artifact_kind": "adversarial_inquiry",
+  "depth_tier": "minimal",
+  "phases": [
+    "close_out",
+    "pre_implementation",
+    "verification"
+  ],
+  "reason": "Adversarial inquiry at minimal depth_tier per CITDP depth_change_waiver; integrated triple-spine inquiry deferred optional post-close-out",
+  "generated_at": "2026-12-03T19:32:00.000Z",
+  "source": "close-out-operator"
+}

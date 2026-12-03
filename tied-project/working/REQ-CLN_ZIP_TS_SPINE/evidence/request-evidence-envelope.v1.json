@@ -1,0 +1,252 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:18c90b74bce104718651353432261c334dfd348b1abeb2d909a5a345308b2a54",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/not-applicable-adversarial-pre-implementation.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:21e1386b49d1eb595798086d41fe1c878cee374d672c8e01757847f5091f03c9",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/polyglot-vocab-delta.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:3ed6581963f7a9b70e7ce7932f9a7a1ac30856b9e937c424ef3826e9fe260936",
+      "kind": "verification_evidence_manifest",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/verification-evidence-manifest.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "verification-evidence-manifest.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:444e478b020accecc24d870c029b274fb2678162c079cc39b0b4fcc7d96ba8ba",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/go-wave-a-backfill-checklist.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:4491f08bddae016a84bf30786b5afd67e5a50aa9c8994142b292fb9d06f9f715",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/go-backfill-arch.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:6b9da6f67251bc3726eb3eff66249509125913395aef0172c9addbde96ff0d52",
+      "kind": "not_applicable_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/not-applicable-receipt.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "not-applicable-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:701edcb0144357b222d1a2d3f807e1e1b0719e7c31c33144b763eea1f078a20d",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/ts-spine-impl.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:7c7b6d461b1df8b3e2b1f22c186185163ffa560ddcea09cf49b081fb8f3a67c3",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/go-backfill-impl.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:8f46643a993eeec9097d3a2f3d5974a89fb698ffaecfcc90ba6d043ce8028aa6",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/risk-assessment.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:92cc60625aa44d54e11970ab390e0d254508619c47f10085a662617acb3752d8",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/verify-spines-stdout.txt",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:bb64e94e7f201930dab621fd95484c922d40c604264964bef625ca78f6443697",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/triple-harness.stderr.txt",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:cce85a2abc396c51b93dc64876883dcf0e486fe0673e9b143388908b3324758b",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/gates/close_out-2026-12-03T19-32-18-266Z.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:cd7f98a5e68330d165f278151650e71f5a00711a1847b057fbce034aa83ccf20",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/ts-spine-arch.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:d1eecbb773e9b3caace38e21c4821fe616d6ace60a1c6041c1d9af87a673f4e6",
+      "kind": "request_evidence_envelope",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/request-evidence-envelope.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "request-evidence-envelope.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:d3abfd2031441fac99b2e8a7adc305a24738bd3cce46dff42f8eb925015c4a48",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/ts-spine-req.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:d954a44984edae1d536ca7f230246f6f9eb9503cbb4510268e866e817f6af38b",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/ts-typecheck.stderr.txt",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:f0b26177bce9592a5c1ab11e8ea65c040db20e3435a43702fdd2decc58ea6fa6",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/triple-harness.stdout.txt",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:f2e61a2eb31d4a142b23ba1fcf3c28c681fe444dde02034daf2eeb84804da1b1",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/impact-discovery-notes.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:f773654a53adfdbd347b3d035bb709acae832fdc489644b891f98306d133f4c9",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/ts-typecheck.stdout.txt",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": null,
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-12-03T19:32:18.267Z",
+    "generator": "request_evidence_envelope_patch",
+    "revision": 2
+  },
+  "gaps": [],
+  "identity": {
+    "depth_tier": "minimal",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "48da04484c9dc5a0",
+    "request_token": "REQ-CLN_ZIP_TS_SPINE"
+  },
+  "runs": [
+    {
+      "generator": "persistGateDecisionReceipt",
+      "phase": "close_out",
+      "run_id": "ts-spine-close-out-2026-12-03",
+      "started_at": null
+    }
+  ],
+  "schema_version": "request-evidence-envelope.v1"
+}

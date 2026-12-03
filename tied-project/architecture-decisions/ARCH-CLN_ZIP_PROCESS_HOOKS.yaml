@@ -1,14 +1,13 @@
 ARCH-CLN_ZIP_PROCESS_HOOKS:
-  ARCH-CLN_ZIP_PROCESS_HOOKS:
-    cross_references:
+  cross_references:
+    - "REQ-CLN_ZIP_LIBRARY_API"
+  decision: "Fan-out: reporter first, then block; reporter nil suppresses built-in I/O."
+  name: "Process hooks"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_PROCESS_HOOKS_RUBY"
+    requirements:
       - "REQ-CLN_ZIP_LIBRARY_API"
-    decision: "Fan-out: reporter first, then block; reporter nil suppresses built-in I/O."
-    name: "Process hooks"
-    status: "Active"
-    traceability:
-      implementation:
-        - "IMPL-CLN_ZIP_PROCESS_HOOKS"
-      requirements:
-        - "REQ-CLN_ZIP_LIBRARY_API"
-      tests:
-        - "test/process_hooks_test.rb"
+    tests:
+      - "test/process_hooks_test.rb"

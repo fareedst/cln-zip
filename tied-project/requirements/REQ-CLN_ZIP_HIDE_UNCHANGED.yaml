@@ -29,7 +29,7 @@ REQ-CLN_ZIP_HIDE_UNCHANGED:
       - "ARCH-CLN_ZIP_ARCHIVE_PROBE"
       - "ARCH-CLN_ZIP_REPORTER"
     implementation:
-      - "IMPL-CLN_ZIP_ARCHIVE_PROBE"
-      - "IMPL-CLN_ZIP_REPORTER"
+      - "IMPL-CLN_ZIP_ARCHIVE_PROBE_RUBY"
+      - "IMPL-CLN_ZIP_REPORTER_RUBY"
     tests:
       - "test/hide_unchanged_test.rb"

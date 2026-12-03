@@ -3,7 +3,7 @@
 
 # REQ-CLN_ZIP_OUTPUT_MODES
 # Assertions carry S-NN tags that bind them to the behavior statements in the
-# IMPL-CLN_ZIP_REPORTER, IMPL-CLN_ZIP_DRY_RUN, and IMPL-CLN_ZIP_COLOR sidecars.
+# IMPL-CLN_ZIP_REPORTER_RUBY, IMPL-CLN_ZIP_DRY_RUN_RUBY, and IMPL-CLN_ZIP_COLOR_RUBY sidecars.
 
 require "json"
 require "minitest/autorun"

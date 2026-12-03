@@ -1,0 +1,16 @@
+ARCH-CLN_ZIP_PRUNER_PIPELINE_TS:
+  cross_references:
+    - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+    - "REQ-CLN_ZIP_TS_SPINE"
+  decision: "ts/src/internal/clnzip/prune orchestrates probe, lock, stage, validate, install per archive."
+  name: "TypeScript pruner pipeline layout"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE_TS"
+      - "IMPL-CLN_ZIP_ZIP_IO_TS"
+    requirements:
+      - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+      - "REQ-CLN_ZIP_SAFE_REPLACE"
+    tests:
+      - "ts/src/internal/clnzip/prune/pruner.test.ts"

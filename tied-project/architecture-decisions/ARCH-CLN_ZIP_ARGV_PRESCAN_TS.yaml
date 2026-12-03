@@ -1,0 +1,15 @@
+ARCH-CLN_ZIP_ARGV_PRESCAN_TS:
+  cross_references:
+    - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+    - "REQ-CLN_ZIP_TS_SPINE"
+  decision: "ts/src/cmd/clnzip prescan removes plural option groups before CLI flag parsing."
+  name: "TypeScript argv prescan layout"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_ARGV_PRESCAN_TS"
+    requirements:
+      - "REQ-CLN_ZIP_CLI_CONTRACT"
+      - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+    tests:
+      - "ts/src/cmd/clnzip/cli.test.ts"

@@ -33,7 +33,7 @@ flowchart TD
   full --> report[Reporter result and entry_removed]
 ```
 
-New token **`ARCH-CLN_ZIP_ARCHIVE_PROBE`**: seam between read-only **analyze** and locked **rewrite**. Reporter gating stays on **`ARCH-CLN_ZIP_REPORTER`** via **`IMPL-CLN_ZIP_REPORTER`**.
+New token **`ARCH-CLN_ZIP_ARCHIVE_PROBE`**: seam between read-only **analyze** and locked **rewrite**. Reporter gating stays on **`ARCH-CLN_ZIP_REPORTER`** via **`IMPL-CLN_ZIP_REPORTER_RUBY`**.
 
 ## Refinements from review
 
@@ -68,7 +68,7 @@ Counterexamples to bind in tests:
 
 ## Steps
 
-1. **TIED records.** `feature_create` and author `REQ-CLN_ZIP_HIDE_UNCHANGED` (SC-HIDE-01..05), `ARCH-CLN_ZIP_ARCHIVE_PROBE`, extend or add `IMPL-CLN_ZIP_ARCHIVE_PROBE` and `IMPL-CLN_ZIP_REPORTER`. Update `semantic-tokens.yaml`. Write `tied-project/citdp/CITDP-REQ-CLN_ZIP_HIDE_UNCHANGED.yaml` after implementation per CITDP policy; keep `citdp-draft.yaml` in this folder until then. Status: pending.
+1. **TIED records.** `feature_create` and author `REQ-CLN_ZIP_HIDE_UNCHANGED` (SC-HIDE-01..05), `ARCH-CLN_ZIP_ARCHIVE_PROBE`, extend or add `IMPL-CLN_ZIP_ARCHIVE_PROBE_RUBY` and `IMPL-CLN_ZIP_REPORTER_RUBY`. Update `semantic-tokens.yaml`. Write `tied-project/citdp/CITDP-REQ-CLN_ZIP_HIDE_UNCHANGED.yaml` after implementation per CITDP policy; keep `citdp-draft.yaml` in this folder until then. Status: pending.
 2. **IMPL pseudo-code** with token comments and S-NN behavior statements (probe, reporter gating, CLI flag, `run_summary` field). Run `pseudocode_validate`. Status: pending.
 3. **Vocabulary.** Extend [`tied-project/vocab/output-modes.md`](tied-project/vocab/output-modes.md): archive probe, show unchanged, skipped unchanged. Status: pending.
 4. **RED tests** in `test/hide_unchanged_test.rb`; adjust `test_unchanged_archive_reports_without_rewrite` to use `show_unchanged: true` (or CLI). Status: pending.

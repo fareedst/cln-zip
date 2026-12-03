@@ -1,0 +1,17 @@
+ARCH-CLN_ZIP_ZIP_IO_TS:
+  cross_references:
+    - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+    - "REQ-CLN_ZIP_SAFE_REPLACE"
+    - "REQ-CLN_ZIP_TS_SPINE"
+  decision: "TypeScript zipio uses yauzl for read and yazl for write with stored/raw entry copy so local headers and compressed payloads are preserved without recompression; preserve archive comment. Reject high-level rewrite writers until Class C fixtures pass."
+  name: "TypeScript raw ZIP I/O"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_ZIP_IO_TS"
+    requirements:
+      - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+      - "REQ-CLN_ZIP_SAFE_REPLACE"
+    tests:
+      - "ts/src/internal/clnzip/prune/pruner.test.ts"
+      - "ts/src/internal/clnzip/zipio/zipio.test.ts"

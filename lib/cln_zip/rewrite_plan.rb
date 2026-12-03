@@ -4,7 +4,7 @@ require "zip"
 
 require_relative "entry_signature"
 
-# [IMPL-CLN_ZIP_ENTRY_CLASSIFIER] [ARCH-CLN_ZIP_ARCHIVE_PROBE] [REQ-CLN_ZIP_LIBRARY_API]
+# [IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY] [ARCH-CLN_ZIP_ARCHIVE_PROBE] [REQ-CLN_ZIP_LIBRARY_API]
 module ClnZip
   module RewritePlan
     module_function

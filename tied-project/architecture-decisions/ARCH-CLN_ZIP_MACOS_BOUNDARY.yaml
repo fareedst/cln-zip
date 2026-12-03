@@ -11,7 +11,7 @@ ARCH-CLN_ZIP_MACOS_BOUNDARY:
   status: "Active"
   traceability:
     implementation:
-      - "IMPL-CLN_ZIP_MACOS_BOUNDARY"
+      - "IMPL-CLN_ZIP_MACOS_BOUNDARY_RUBY"
     requirements:
       - "REQ-CLN_ZIP_SAFE_REPLACE"
     tests: []

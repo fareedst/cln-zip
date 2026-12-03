@@ -27,7 +27,7 @@ REQ-CLN_ZIP_MULTI_TARGET_OPTIONS:
     architecture:
       - "ARCH-CLN_ZIP_ARGV_PRESCAN"
     implementation:
-      - "IMPL-CLN_ZIP_ARGV_PRESCAN"
+      - "IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY"
     tests:
       - "test/cln_zip_test.rb"
   validation_criteria:

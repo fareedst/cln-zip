@@ -1,0 +1,17 @@
+IMPL-CLN_ZIP_PROCESS_HOOKS_RUBY:
+  cross_references:
+    - "ARCH-CLN_ZIP_PROCESS_HOOKS"
+    - "REQ-CLN_ZIP_LIBRARY_API"
+  implementation_approach:
+    details:
+      - "Event types align with JSONL shapes where practical"
+    summary: "emit_process_event in ZipTreePruner; optional reporter nil."
+  name: "Process hooks"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_PROCESS_HOOKS"
+    requirements:
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    tests:
+      - "test/process_hooks_test.rb"

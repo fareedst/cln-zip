@@ -11,7 +11,7 @@ ARCH-CLN_ZIP_GITIGNORE_ENGINE:
   status: "Active"
   traceability:
     implementation:
-      - "IMPL-CLN_ZIP_GITIGNORE_ENGINE"
+      - "IMPL-CLN_ZIP_GITIGNORE_ENGINE_RUBY"
     requirements:
       - "REQ-CLN_ZIP_GITIGNORE_RULES"
     tests:

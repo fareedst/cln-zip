@@ -1,0 +1,23 @@
+IMPL-CLN_ZIP_GITIGNORE_ENGINE_RUBY:
+  code_locations:
+    files:
+      - description: "GitignoreRuleSet#ignored?"
+        path: "cln-zip.rb"
+  cross_references:
+    - "ARCH-CLN_ZIP_GITIGNORE_ENGINE"
+    - "REQ-CLN_ZIP_GITIGNORE_RULES"
+  decision: "Implement gitignore matching in cln-zip.rb with a parent-exclusion early return in ignored?."
+  implementation_approach:
+    details:
+      - "Iterate prefixes outermost first"
+      - "Return true when ignored and not the final prefix"
+    summary: "GitignoreRuleSet#ignored? returns true as soon as an excluded parent directory is found."
+  name: "Gitignore engine implementation"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_GITIGNORE_ENGINE"
+    requirements:
+      - "REQ-CLN_ZIP_GITIGNORE_RULES"
+    tests:
+      - "test/cln_zip_test.rb"

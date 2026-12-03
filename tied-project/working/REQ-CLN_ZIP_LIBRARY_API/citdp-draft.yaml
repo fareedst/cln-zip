@@ -3,16 +3,16 @@ CITDP-REQ-CLN_ZIP_LIBRARY_API:
     current_behavior: "All product code lives in cln-zip.rb. Embedders can only require the script and use top-level classes. Classification and probe logic are private methods on ZipTreePruner."
     desired_behavior: "Core logic lives under lib/cln_zip/*.rb with ClnZip namespace, public EntryClassifier, RewritePlan.build, and optional process hooks on prune_files. cln-zip.rb remains the CLI entry. Top-level constant aliases preserve tests and scripts."
     non_goals:
-      - "RubyGems gem or gemspec"
       - "CLI flag or exit code changes"
       - "Non-macOS support"
       - "Removing top-level ZipTreePruner alias"
+      - "RubyGems gem or gemspec"
+    runtime_notes: "Maintainer Ruby 3.3.3 (rbenv). REQ records minimum Ruby 3.3 for library API; add .ruby-version at build."
     success_criteria:
-      - "S-LIB-01..10 tests pass"
       - "All 46 existing tests pass"
       - "README documents library usage"
+      - "S-LIB-01..10 tests pass"
     unchanged_behavior: "Pruning semantics, exclude/gitignore matching, safety checks, reporter JSONL/text, hide unchanged, plural argv prescan."
-    runtime_notes: "Maintainer Ruby 3.3.3 (rbenv). REQ records minimum Ruby 3.3 for library API; add .ruby-version at build."
   completion_criteria:
     activation:
       artifact_hashes: {}
@@ -47,23 +47,23 @@ CITDP-REQ-CLN_ZIP_LIBRARY_API:
     manifest_reference: "~"
     profile_reference: "~"
     proof_boundaries:
-      - "Mechanical extract must not change behavior in the same commit as test additions when avoidable"
       - "Hooks tests do not cover full install_archive! failure matrix (inherited from REQ-CLN_ZIP_SAFE_REPLACE)"
+      - "Mechanical extract must not change behavior in the same commit as test additions when avoidable"
   impact_analysis:
-    impl_inventory_notes: "New IMPL-CLN_ZIP_LIBRARY_LOAD, IMPL-CLN_ZIP_ENTRY_CLASSIFIER, IMPL-CLN_ZIP_PROCESS_HOOKS; extend ARCH-CLN_ZIP_PRUNER_PIPELINE references"
+    impl_inventory_notes: "New IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY, IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY, IMPL-CLN_ZIP_PROCESS_HOOKS_RUBY; extend ARCH-CLN_ZIP_PRUNER_PIPELINE references"
     modules_or_boundaries: "lib/cln_zip/*, cln-zip.rb shim, test/*.rb, docs/PROJECT_OVERVIEW.md, README.md"
     tied_tokens_affected:
       - "ARCH-CLN_ZIP_ARCHIVE_PROBE"
       - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
-      - "IMPL-CLN_ZIP_PRUNER_PIPELINE"
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE_RUBY"
       - "REQ-CLN_ZIP_CLI_CONTRACT"
     tied_tokens_new:
-      - "REQ-CLN_ZIP_LIBRARY_API"
       - "ARCH-CLN_ZIP_LIBRARY_LAYOUT"
       - "ARCH-CLN_ZIP_PROCESS_HOOKS"
-      - "IMPL-CLN_ZIP_LIBRARY_LOAD"
-      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER"
-      - "IMPL-CLN_ZIP_PROCESS_HOOKS"
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY"
+      - "IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY"
+      - "IMPL-CLN_ZIP_PROCESS_HOOKS_RUBY"
+      - "REQ-CLN_ZIP_LIBRARY_API"
   leap_feedback:
     divergences_from_analysis: "none yet"
     record_status: "draft"
@@ -81,9 +81,9 @@ CITDP-REQ-CLN_ZIP_LIBRARY_API:
       assurance_profile: "baseline-functional"
       close_out_inquiry_waiver: null
       counterexamples:
+        - "Double reporter + hook output breaks JSONL consumers"
         - "Require order causes silent wrong constant"
         - "RewritePlan without safety checks allows unsafe rewrite path"
-        - "Double reporter + hook output breaks JSONL consumers"
       depth_change_waiver: null
       depth_tier: "minimal"
       disconfirming_observations: []
@@ -92,8 +92,8 @@ CITDP-REQ-CLN_ZIP_LIBRARY_API:
         - "cln-zip.rb"
         - "tied-project/working/REQ-CLN_ZIP_LIBRARY_API/PLAN.md"
       falsification_questions:
-        - "Does lib-extract change JSONL line shapes?"
         - "Can EntryClassifier each_decision skip encrypted entry detection?"
+        - "Does lib-extract change JSONL line shapes?"
       gate_policy: "advisory"
       integrated_waiver: null
       prior_depth_tier: null

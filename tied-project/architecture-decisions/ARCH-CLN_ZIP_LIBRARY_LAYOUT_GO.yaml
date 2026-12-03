@@ -1,0 +1,14 @@
+ARCH-CLN_ZIP_LIBRARY_LAYOUT_GO:
+  cross_references:
+    - "REQ-CLN_ZIP_GO_SPINE"
+    - "REQ-CLN_ZIP_LIBRARY_API"
+  decision: "Embedder API under go/clnzip; cmd/clnzip CLI; internal/clnzip modules behind import firewall."
+  name: "Go library layout"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_LIBRARY_LOAD_GO"
+    requirements:
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    tests:
+      - "go/clnzip/clnzip_test.go"

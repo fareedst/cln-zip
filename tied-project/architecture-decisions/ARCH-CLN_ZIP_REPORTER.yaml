@@ -12,9 +12,9 @@ ARCH-CLN_ZIP_REPORTER:
   status: "Planned"
   traceability:
     implementation:
-      - "IMPL-CLN_ZIP_COLOR"
-      - "IMPL-CLN_ZIP_DRY_RUN"
-      - "IMPL-CLN_ZIP_REPORTER"
+      - "IMPL-CLN_ZIP_COLOR_RUBY"
+      - "IMPL-CLN_ZIP_DRY_RUN_RUBY"
+      - "IMPL-CLN_ZIP_REPORTER_RUBY"
     requirements:
       - "REQ-CLN_ZIP_OUTPUT_MODES"
     tests:

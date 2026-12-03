@@ -12,7 +12,7 @@ ARCH-CLN_ZIP_ARGV_PRESCAN:
   status: "Active"
   traceability:
     implementation:
-      - "IMPL-CLN_ZIP_ARGV_PRESCAN"
+      - "IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY"
     requirements:
       - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
     tests:

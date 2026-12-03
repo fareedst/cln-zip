@@ -1,0 +1,15 @@
+ARCH-CLN_ZIP_MACOS_BOUNDARY_GO:
+  cross_references:
+    - "REQ-CLN_ZIP_GO_SPINE"
+  decision: "Go platform package enforces darwin runtime, cp -p metadata install, and flock around rewrite."
+  name: "Go macOS boundary layout"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_MACOS_BOUNDARY_GO"
+    requirements:
+      - "REQ-CLN_ZIP_REJECT_UNSAFE_INPUT"
+      - "REQ-CLN_ZIP_SAFE_REPLACE"
+    tests:
+      - "go/internal/clnzip/platform/"
+      - "go/internal/clnzip/prune/pruner_test.go"

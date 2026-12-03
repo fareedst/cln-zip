@@ -1,0 +1,19 @@
+IMPL-CLN_ZIP_LIBRARY_LOAD_GO:
+  cross_references:
+    - "ARCH-CLN_ZIP_LIBRARY_LAYOUT_GO"
+    - "REQ-CLN_ZIP_GO_SPINE"
+    - "REQ-CLN_ZIP_LIBRARY_API"
+  implementation_approach:
+    summary: "go/clnzip exports classifier, pruner, and hook types."
+  name: "Go library load"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_LIBRARY_LAYOUT_GO"
+    requirements:
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    tests:
+      - "go/clnzip/clnzip_test.go"

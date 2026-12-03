@@ -1,0 +1,18 @@
+IMPL-CLN_ZIP_GITIGNORE_ENGINE_GO:
+  cross_references:
+    - "ARCH-CLN_ZIP_GITIGNORE_ENGINE_GO"
+    - "REQ-CLN_ZIP_GITIGNORE_RULES"
+  implementation_approach:
+    summary: "gitignore/ruleset.go loads and matches rules."
+  name: "Go gitignore engine"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_GITIGNORE_ENGINE_RUBY"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_GITIGNORE_ENGINE_GO"
+    requirements:
+      - "REQ-CLN_ZIP_GITIGNORE_RULES"
+    tests:
+      - "go/internal/clnzip/gitignore/ruleset_test.go"

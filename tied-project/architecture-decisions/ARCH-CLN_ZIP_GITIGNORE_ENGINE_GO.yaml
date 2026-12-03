@@ -1,0 +1,14 @@
+ARCH-CLN_ZIP_GITIGNORE_ENGINE_GO:
+  cross_references:
+    - "REQ-CLN_ZIP_GITIGNORE_RULES"
+    - "REQ-CLN_ZIP_GO_SPINE"
+  decision: "Go gitignore package implements GitignoreRuleSet with wildmatch and parent exclusion parity."
+  name: "Go gitignore engine layout"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_GITIGNORE_ENGINE_GO"
+    requirements:
+      - "REQ-CLN_ZIP_GITIGNORE_RULES"
+    tests:
+      - "go/internal/clnzip/gitignore/ruleset_test.go"

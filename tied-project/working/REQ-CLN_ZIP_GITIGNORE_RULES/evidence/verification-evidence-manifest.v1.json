@@ -14,7 +14,7 @@
   "commit": "70dc4a7",
   "covered_tokens": [
     "ARCH-CLN_ZIP_GITIGNORE_ENGINE",
-    "IMPL-CLN_ZIP_GITIGNORE_ENGINE",
+    "IMPL-CLN_ZIP_GITIGNORE_ENGINE_RUBY",
     "REQ-CLN_ZIP_GITIGNORE_RULES"
   ],
   "environment": {

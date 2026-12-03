@@ -18,7 +18,7 @@ REQ-CLN_ZIP_GITIGNORE_RULES:
     architecture:
       - "ARCH-CLN_ZIP_GITIGNORE_ENGINE"
     implementation:
-      - "IMPL-CLN_ZIP_GITIGNORE_ENGINE"
+      - "IMPL-CLN_ZIP_GITIGNORE_ENGINE_RUBY"
     tests:
       - "test/cln_zip_test.rb"
   validation_criteria:

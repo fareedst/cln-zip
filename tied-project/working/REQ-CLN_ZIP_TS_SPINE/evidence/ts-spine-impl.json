@@ -1,0 +1,146 @@
+[
+  {
+    "token": "IMPL-CLN_ZIP_ARCHIVE_PROBE_TS",
+    "index_record": {"name": "TypeScript archive probe", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_ARCHIVE_PROBE_TS", "REQ-CLN_ZIP_HIDE_UNCHANGED", "REQ-CLN_ZIP_TS_SPINE"],
+      "implementation_approach": {"summary": "plan/rewrite.ts read-only probe before flock."},
+      "name": "TypeScript archive probe",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_ARCHIVE_PROBE_RUBY"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_ARCHIVE_PROBE_TS"], "requirements": ["REQ-CLN_ZIP_HIDE_UNCHANGED"], "tests": ["ts/src/internal/clnzip/plan/rewrite.test.ts"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_LIBRARY_LOAD_TS",
+    "index_record": {"name": "TypeScript library load", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_LIBRARY_LAYOUT_TS", "REQ-CLN_ZIP_LIBRARY_API", "REQ-CLN_ZIP_TS_SPINE"],
+      "implementation_approach": {"summary": "ts/src/clnzip exports classifier, pruner, and hook types."},
+      "name": "TypeScript library load",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY", "IMPL-CLN_ZIP_LIBRARY_LOAD_GO"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_LIBRARY_LAYOUT_TS"], "requirements": ["REQ-CLN_ZIP_LIBRARY_API"], "tests": ["ts/src/clnzip/clnzip.test.ts"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_ARGV_PRESCAN_TS",
+    "index_record": {"name": "TypeScript argv prescan", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_ARGV_PRESCAN_TS", "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"],
+      "implementation_approach": {"summary": "cmd/clnzip/prescan.ts extracts plural groups before parse."},
+      "name": "TypeScript argv prescan",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY", "IMPL-CLN_ZIP_ARGV_PRESCAN_GO"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_ARGV_PRESCAN_TS"], "requirements": ["REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"], "tests": ["ts/src/cmd/clnzip/cli.test.ts"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_GITIGNORE_ENGINE_TS",
+    "index_record": {"name": "TypeScript gitignore engine", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS", "REQ-CLN_ZIP_GITIGNORE_RULES"],
+      "implementation_approach": {"summary": "gitignore/ruleset.ts loads and matches rules."},
+      "name": "TypeScript gitignore engine",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_GITIGNORE_ENGINE_RUBY", "IMPL-CLN_ZIP_GITIGNORE_ENGINE_GO"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS"], "requirements": ["REQ-CLN_ZIP_GITIGNORE_RULES"], "tests": ["ts/src/internal/clnzip/gitignore/ruleset.test.ts"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_MACOS_BOUNDARY_TS",
+    "index_record": {"name": "TypeScript macOS boundary", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_MACOS_BOUNDARY_TS"],
+      "implementation_approach": {"summary": "platform/runtime.ts, install.ts, lock.ts with fs-ext."},
+      "name": "TypeScript macOS boundary",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_MACOS_BOUNDARY_RUBY", "IMPL-CLN_ZIP_MACOS_BOUNDARY_GO"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_MACOS_BOUNDARY_TS"], "requirements": ["REQ-CLN_ZIP_SAFE_REPLACE"], "tests": ["ts/src/internal/clnzip/prune/pruner.test.ts"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_PROCESS_HOOKS_TS",
+    "index_record": {"name": "TypeScript process hooks", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_PROCESS_HOOKS_TS", "REQ-CLN_ZIP_LIBRARY_API"],
+      "implementation_approach": {"summary": "clnzip and prune/events.ts deliver hook events."},
+      "name": "TypeScript process hooks",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_PROCESS_HOOKS_RUBY", "IMPL-CLN_ZIP_PROCESS_HOOKS_GO"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_PROCESS_HOOKS_TS"], "requirements": ["REQ-CLN_ZIP_LIBRARY_API"], "tests": ["ts/src/clnzip/clnzip.test.ts"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_PRUNER_PIPELINE_TS",
+    "index_record": {"name": "TypeScript pruner pipeline", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_PRUNER_PIPELINE_TS", "REQ-CLN_ZIP_PRUNE_ENTRIES"],
+      "implementation_approach": {"summary": "prune/pruner.ts orchestrates per-archive rewrite."},
+      "name": "TypeScript pruner pipeline",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_PRUNER_PIPELINE_RUBY", "IMPL-CLN_ZIP_PRUNER_PIPELINE_GO"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_PRUNER_PIPELINE_TS"], "requirements": ["REQ-CLN_ZIP_PRUNE_ENTRIES", "REQ-CLN_ZIP_SAFE_REPLACE"], "tests": ["ts/src/internal/clnzip/prune/pruner.test.ts"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_REPORTER_TS",
+    "index_record": {"name": "TypeScript reporter", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_REPORTER_TS", "REQ-CLN_ZIP_OUTPUT_MODES"],
+      "implementation_approach": {"summary": "report/reporter.ts formats text and JSONL output."},
+      "name": "TypeScript reporter",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_REPORTER_RUBY", "IMPL-CLN_ZIP_REPORTER_GO"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_REPORTER_TS"], "requirements": ["REQ-CLN_ZIP_OUTPUT_MODES", "REQ-CLN_ZIP_HIDE_UNCHANGED"], "tests": ["ts/src/internal/clnzip/prune/output_modes.test.ts"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_COLOR_TS",
+    "index_record": {"name": "TypeScript color palette", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_REPORTER_TS", "REQ-CLN_ZIP_OUTPUT_MODES"],
+      "implementation_approach": {"summary": "report/color.ts and palette.ts ANSI gating."},
+      "name": "TypeScript color palette",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_COLOR_RUBY", "IMPL-CLN_ZIP_COLOR_GO"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_REPORTER_TS"], "requirements": ["REQ-CLN_ZIP_OUTPUT_MODES"], "tests": ["ts/src/internal/clnzip/prune/output_modes.test.ts"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_DRY_RUN_TS",
+    "index_record": {"name": "TypeScript dry-run", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_REPORTER_TS", "REQ-CLN_ZIP_OUTPUT_MODES"],
+      "implementation_approach": {"summary": "prune dry-run branch skips install."},
+      "name": "TypeScript dry-run",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_DRY_RUN_RUBY", "IMPL-CLN_ZIP_DRY_RUN_GO"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_REPORTER_TS"], "requirements": ["REQ-CLN_ZIP_OUTPUT_MODES"], "tests": ["ts/src/internal/clnzip/prune/output_modes.test.ts"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_TS",
+    "index_record": {"name": "TypeScript entry classifier", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_ARCHIVE_PROBE_TS", "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"],
+      "implementation_approach": {"summary": "classify/ and plan/rewrite.ts partition entries."},
+      "name": "TypeScript entry classifier",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY", "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_GO"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_ARCHIVE_PROBE_TS"], "requirements": ["REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS", "REQ-CLN_ZIP_LIBRARY_API"], "tests": ["ts/src/internal/clnzip/classify/classifier.test.ts", "ts/src/internal/clnzip/plan/rewrite.test.ts"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_ZIP_IO_TS",
+    "index_record": {"name": "TypeScript raw ZIP copy", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_ZIP_IO_TS", "REQ-CLN_ZIP_TS_SPINE"],
+      "implementation_approach": {"summary": "zipio/rawcopy.ts via yauzl read and yazl stored/raw entry copy."},
+      "name": "TypeScript raw ZIP copy",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_PRUNER_PIPELINE_RUBY", "IMPL-CLN_ZIP_ZIP_IO_GO"]},
+      "status": "Planned",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_ZIP_IO_TS"], "requirements": ["REQ-CLN_ZIP_TS_SPINE", "REQ-CLN_ZIP_SAFE_REPLACE"], "tests": ["ts/src/internal/clnzip/prune/pruner.test.ts", "ts/src/internal/clnzip/zipio/zipio.test.ts"]}
+    }
+  }
+]

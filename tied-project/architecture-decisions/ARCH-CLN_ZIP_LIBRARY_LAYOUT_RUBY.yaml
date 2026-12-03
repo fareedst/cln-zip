@@ -1,0 +1,14 @@
+ARCH-CLN_ZIP_LIBRARY_LAYOUT_RUBY:
+  cross_references:
+    - "REQ-CLN_ZIP_LIBRARY_API"
+    - "REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B"
+  decision: "lib/cln_zip load order: errors, palette, reporter, exclude, gitignore, entry_signature, rewrite_plan, pruner, cli. Barrel lib/cln_zip.rb sets aliases. No gemspec in this REQ. Ruby 3.3+."
+  name: "Ruby library layout"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY"
+    requirements:
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    tests:
+      - "test/library_load_test.rb"

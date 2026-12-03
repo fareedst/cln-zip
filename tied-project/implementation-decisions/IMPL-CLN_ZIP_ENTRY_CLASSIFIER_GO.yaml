@@ -1,0 +1,20 @@
+IMPL-CLN_ZIP_ENTRY_CLASSIFIER_GO:
+  cross_references:
+    - "ARCH-CLN_ZIP_ARCHIVE_PROBE_GO"
+    - "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"
+  implementation_approach:
+    summary: "classify/ and plan/rewrite.go partition entries."
+  name: "Go entry classifier"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_ARCHIVE_PROBE_GO"
+    requirements:
+      - "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    tests:
+      - "go/internal/clnzip/classify/classifier_test.go"
+      - "go/internal/clnzip/plan/rewrite_test.go"

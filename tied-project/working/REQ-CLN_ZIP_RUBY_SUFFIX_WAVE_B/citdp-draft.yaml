@@ -1,0 +1,81 @@
+CITDP-REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B:
+  change_definition:
+    current_behavior: "Ruby TIED uses unsuffixed IMPL-CLN_ZIP_* and mixed behavioral ARCH; Go/TS use *_GO / *_TS. composed_with links brownfield IMPL names."
+    desired_behavior: "Ruby IMPL use *_RUBY; behavioral ARCH remain unsuffixed where spine-neutral; LIBRARY_LAYOUT split; composed_with triads complete; zero stale token refs in product tree."
+    non_goals:
+      - "Product behavior change"
+      - "New REQ tokens per language for existing behaviors"
+      - "Ruby ZIP I/O ARCH/IMPL"
+      - "Methodology edits under tied-bundle/"
+    success_criteria:
+      - "evidence/token-rename-manifest.md fully applied"
+      - "scripts/verify-spines.sh exits 0"
+      - "S-WB-01..04 per evidence/req-enrollment-draft.yaml and test-strategy.md"
+    unchanged_behavior: "All observable CLI, library, prune, and output semantics witnessed by existing tri-spine tests."
+    runtime_notes: "No runtime version changes."
+  completion_criteria:
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "Not yet run"
+  evidence:
+    command_seq:
+      - "scripts/verify-spines.sh"
+    manifest_reference: "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/verification-evidence-manifest.v1.json"
+    proof_boundaries:
+      - "TIED YAML and comments only unless grep gate requires script"
+      - "Atomic single commit preferred"
+  impact_analysis:
+    modules_or_boundaries: "tied-project/**, lib/**, test/**, docs/**, go/**, ts/** (comments only)"
+    tied_tokens_new:
+      - "REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B"
+      - "ARCH-CLN_ZIP_LIBRARY_LAYOUT_RUBY"
+    tied_tokens_affected: "11 IMPL renames; 8 ARCH traceability; all IMPL-*_GO/_TS composed_with"
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B"
+    recorded_at: "2026-12-03"
+    title: "Wave B Ruby _RUBY suffix LEAP"
+  risk_analysis:
+    abuse_cases:
+      - "Accidental suffix on behavioral ARCH breaks methodology diagram"
+      - "Partial rename leaves Go/TS composed_with pointing at deleted token"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      depth_tier: "minimal"
+      gate_policy: "advisory"
+      prior_depth_tier: null
+      research_profile: "integrated-agent"
+      rationale: "TIED migration only; no new executable contracts"
+      not_applicable_policy:
+        sub-adversarial-inquiry-pass: "No behavior change; grep + harness suffice"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/PLAN.md"
+        - "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/token-rename-manifest.md"
+        - "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/risk-assessment.md"
+        - "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/impact-discovery-notes.md"
+        - "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/not-applicable-adversarial-pre-implementation.md"
+        - "tied-bundle/docs/multi-language-client-implementation.md"
+      disconfirming_observations:
+        - "If verify-spines fails after rename-only diff, a non-comment code change slipped in"
+      counterexamples:
+        - "Rename breaks composed_with and validate_consistency"
+        - "Behavioral ARCH incorrectly suffixed breaking tri-spine methodology"
+      falsification_questions:
+        - "Does verify-spines fail after comment-only retarget?"
+        - "Does rg still find unsuffixed IMPL in lib/ or test/?"
+    technical_risks:
+      - id: "mis-split-arch"
+        severity: "medium"
+        mitigation: "LIBRARY_LAYOUT first; sponsor diff review"
+      - id: "rename-partial"
+        severity: "high"
+        mitigation: "token-rename-manifest + atomic commit"

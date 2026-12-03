@@ -1,0 +1,21 @@
+IMPL-CLN_ZIP_ENTRY_CLASSIFIER_TS:
+  cross_references:
+    - "ARCH-CLN_ZIP_ARCHIVE_PROBE_TS"
+    - "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"
+  implementation_approach:
+    summary: "classify/ and plan/rewrite.ts partition entries."
+  name: "TypeScript entry classifier"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_GO"
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_ARCHIVE_PROBE_TS"
+    requirements:
+      - "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    tests:
+      - "ts/src/internal/clnzip/classify/classifier.test.ts"
+      - "ts/src/internal/clnzip/plan/rewrite.test.ts"

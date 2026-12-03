@@ -1,0 +1,14 @@
+ARCH-CLN_ZIP_PROCESS_HOOKS_GO:
+  cross_references:
+    - "REQ-CLN_ZIP_GO_SPINE"
+    - "REQ-CLN_ZIP_LIBRARY_API"
+  decision: "Go clnzip exposes optional hook callbacks for zip_result and entry events."
+  name: "Go process hooks layout"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_PROCESS_HOOKS_GO"
+    requirements:
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    tests:
+      - "go/clnzip/clnzip_test.go"

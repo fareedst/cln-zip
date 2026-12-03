@@ -6,7 +6,7 @@ Grammar-Version: v2
 
 ## RAW_COPY_ENTRIES
 
-// [IMPL-CLN_ZIP_ZIP_IO_GO] [ARCH-CLN_ZIP_ZIP_IO_GO] [REQ-CLN_ZIP_SAFE_REPLACE] How: open source with yeka/zip reader; for each kept entry copy local header and compressed payload without recompression.
+// [IMPL-CLN_ZIP_ZIP_IO_GO] [ARCH-CLN_ZIP_ZIP_IO_GO] [REQ-CLN_ZIP_SAFE_REPLACE] How: archive/zip OpenReader; for each kept entry CreateRaw plus OpenRaw copy compressed payload without recompression (stdlib CreateRaw/OpenRaw).
 
 INPUT:
   source_path string

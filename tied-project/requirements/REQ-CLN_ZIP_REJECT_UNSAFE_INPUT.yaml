@@ -13,7 +13,7 @@ REQ-CLN_ZIP_REJECT_UNSAFE_INPUT:
     architecture:
       - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
     implementation:
-      - "IMPL-CLN_ZIP_PRUNER_PIPELINE"
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE_RUBY"
     tests: []
   validation_criteria:
     - coverage: "No automated test yet; see handoff test gap list"

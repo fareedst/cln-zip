@@ -1,0 +1,7 @@
+{
+  "request_token": "REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B",
+  "recorded_at": "2026-12-03",
+  "finding": "tied_token_rename substring collision",
+  "detail": "Renaming brownfield IMPL-CLN_ZIP_FOO also rewrote tokens inside IMPL-CLN_ZIP_FOO_GO/_TS. Repaired with second-pass renames FOO_RUBY_GO -> FOO_GO.",
+  "prevention": "Rename Ruby brownfield tokens before Go/TS enrollment, or use boundary-aware rename tooling for nested suffix tokens."
+}

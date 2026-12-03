@@ -52,8 +52,8 @@
   "covered_tokens": [
     "REQ-CLN_ZIP_HIDE_UNCHANGED",
     "ARCH-CLN_ZIP_ARCHIVE_PROBE",
-    "IMPL-CLN_ZIP_ARCHIVE_PROBE",
-    "IMPL-CLN_ZIP_REPORTER"
+    "IMPL-CLN_ZIP_ARCHIVE_PROBE_RUBY",
+    "IMPL-CLN_ZIP_REPORTER_RUBY"
   ],
   "proof_boundaries": [
     "Unit tests with temp ZIPs; no batch glob over sponsor backup paths"

@@ -24,6 +24,7 @@ date: 2026-12-03
 - 2026-12-03 close-out: blocked. commit skipped.
 - 2026-12-03 close-out (second attempt): gate allowed false. Blockers: activation_pairing_incomplete (no close-out-phase inquiry run), pending_required_step:traceable-commit, hydration_envelope_gaps_missing. commit skipped.
 - 2026-12-03 close-out (third attempt): close-out-phase inquiry multi-target-close-out-2026-12-03 run; same 14 findings accepted (sponsor Fareed Stevenson, expiry 2027-12-31). Activation pairing now satisfied. Gate allowed false: warn_not_success (inquiry verdict UNRELIABLE), pending_required_step:traceable-commit. commit skipped.
+- 2026-12-03 close-out (fourth attempt): plural-option tests moved to test/multi_target_options_test.rb (owner file for IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY). Close-out inquiry multi-target-own-file-2026-12-03 verdict PASS for SC-MULTI-01..04; 2 informational kind-label findings accepted (sponsor Fareed Stevenson, expiry 2027-12-31). Committed e349ba1. close_out gate allowed true, non-blocking. Open: missing_typed_evidence:traceable-commit:reviewer_disposition (needs a human reviewer disposition). Verification manifest still pins 730fa4d; rebuild at e349ba1 if tied_verify is rerun.
 - 2026-12-03 verification: inquiry run multi-target-verify-tagged2-2026-12-03; 12 out-of-scope reliability and 2 informational findings accepted (sponsor Fareed Stevenson, expiry 2027-12-31). Verification gate allowed true. tied_verify refused: warn_not_success (inquiry verdict UNRELIABLE) and missing_completion_activation.
 
 ## Close-out blockers

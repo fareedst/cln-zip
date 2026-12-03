@@ -84,7 +84,7 @@ date: 2026-12-03
 | --- | --- |
 | Machine close_out | **pass** (`gates/close_out-2026-12-03T18-21-57-464Z.json`) |
 | Process contract | **pass** — 9/9 build slices; dual harness green; envelope `gaps: []` |
-| Close-out | **traceable commit** pending below (this pass) |
+| Close-out | **6dd07d9** — traceable commit (`close_out` gate minimal) |
 
 ## Do next
 

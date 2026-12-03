@@ -1,0 +1,30 @@
+{
+  "name": "@fareedst/cln-zip-ts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "tsx --test $(find src -name '*.test.ts' | tr '\\n' ' ')",
+    "typecheck": "tsc -b",
+    "build": "tsc -b"
+  },
+  "bin": {
+    "cln-zip-ts": "./dist/cmd/clnzip/cli.js"
+  },
+  "dependencies": {
+    "fs-ext": "^2.1.1",
+    "minimatch": "^10.0.1",
+    "yauzl": "^2.10.0",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/fs-ext": "^2.0.3",
+    "@types/yauzl": "^2.10.3",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

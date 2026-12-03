@@ -4,13 +4,13 @@ CITDP-REQ-CLN_ZIP_OUTPUT_MODES:
     desired_behavior: "--dry-run reports the entries a real run would remove and writes nothing. --jsonl emits one JSON object per line on stdout for real and dry runs. --no-color forces plain output; NO_COLOR also disables color. Color (informational, on a TTY only) applies to help and per-ZIP output."
     non_goals:
       - "--color=always|auto|never or any = form for the new flags"
-      - "Changing exit codes"
       - "Changing exclude matching or the rewrite algorithm"
+      - "Changing exit codes"
       - "Non-macOS support"
     success_criteria:
-      - "SC-OUT-01..07 tests in test/output_modes_test.rb pass"
       - "All existing tests in test/cln_zip_test.rb and test/multi_target_options_test.rb pass unchanged"
       - "Default output with no new flag and non-TTY stdout is byte-identical to before"
+      - "SC-OUT-01..07 tests in test/output_modes_test.rb pass"
     unchanged_behavior: "Exclude matching, safety checks, rewrite, verify-and-rename, exit codes 0/1/2/130/143, and plain text output when no new flag is set and stdout is not a TTY."
   completion_criteria:
     activation:
@@ -43,21 +43,21 @@ CITDP-REQ-CLN_ZIP_OUTPUT_MODES:
     manifest_reference: "~"
     profile_reference: "~"
     proof_boundaries:
-      - "TTY color is covered by stubbing tty?, not a real pseudo-terminal; the real-TTY check is manual"
       - "Dry-run equivalence is checked on fixtures built by the tests, not on arbitrary real archives"
+      - "TTY color is covered by stubbing tty?, not a real pseudo-terminal; the real-TTY check is manual"
   impact_analysis:
-    impl_inventory_notes: "IMPL-CLN_ZIP_REPORTER, IMPL-CLN_ZIP_DRY_RUN, IMPL-CLN_ZIP_COLOR (to be authored)"
+    impl_inventory_notes: "IMPL-CLN_ZIP_REPORTER_RUBY, IMPL-CLN_ZIP_DRY_RUN_RUBY, IMPL-CLN_ZIP_COLOR_RUBY (to be authored)"
     modules_or_boundaries: "cln-zip.rb: ZipTreePruner#initialize, prune_files, prune_file, build_pruned_archive, load_gitignore_rules, build_option_parser, parse_cli, main block; new Reporter and color predicate"
     tied_tokens_affected:
       - "REQ-CLN_ZIP_CLI_CONTRACT"
-      - "REQ-CLN_ZIP_SAFE_REPLACE"
       - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+      - "REQ-CLN_ZIP_SAFE_REPLACE"
     tied_tokens_new:
-      - "REQ-CLN_ZIP_OUTPUT_MODES"
       - "ARCH-CLN_ZIP_REPORTER"
-      - "IMPL-CLN_ZIP_REPORTER"
-      - "IMPL-CLN_ZIP_DRY_RUN"
-      - "IMPL-CLN_ZIP_COLOR"
+      - "IMPL-CLN_ZIP_COLOR_RUBY"
+      - "IMPL-CLN_ZIP_DRY_RUN_RUBY"
+      - "IMPL-CLN_ZIP_REPORTER_RUBY"
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
   leap_feedback:
     divergences_from_analysis: "none yet"
     record_status: "draft"
@@ -74,11 +74,11 @@ CITDP-REQ-CLN_ZIP_OUTPUT_MODES:
       assurance_profile: "baseline-functional"
       close_out_inquiry_waiver: null
       counterexamples:
-        - "--dry-run on a file with a symlink or hard link must fail the same way a real run does"
         - "--dry-run must not change mtime, inode, or bytes even when the entry list is non-empty"
+        - "--dry-run on a file with a symlink or hard link must fail the same way a real run does"
+        - "--help under --jsonl must print plain help, not JSON"
         - "--jsonl with an error must still exit non-zero and must not emit ANSI sequences"
         - "NO_COLOR set to an empty string must not disable color"
-        - "--help under --jsonl must print plain help, not JSON"
       depth_change_waiver: null
       depth_tier: "integrated"
       disconfirming_observations:
@@ -104,10 +104,10 @@ CITDP-REQ-CLN_ZIP_OUTPUT_MODES:
       owner: "repository owner"
       summary: "A dry run cannot predict disk-space or concurrent-modification failures that happen only during a real rewrite"
     risks:
-      - "Dry-run code path drifts from the real path and reports a different entry list"
       - "A stderr write bypasses the reporter, breaking JSONL-only stdout"
       - "Color codes leak into redirected output"
       - "Default output changes, breaking existing substring assertions"
+      - "Dry-run code path drifts from the real path and reports a different entry list"
     scenarios:
       - "Dry run on a 3-entry archive with one matching entry: archive bytes unchanged, output lists one entry, exit 0"
       - "Dry run on a symlink: SafetyError, exit 1, same message as real run"

@@ -13,7 +13,7 @@ REQ-CLN_ZIP_CLI_CONTRACT:
     architecture:
       - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
     implementation:
-      - "IMPL-CLN_ZIP_PRUNER_PIPELINE"
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE_RUBY"
     tests:
       - "test/cln_zip_test.rb"
   validation_criteria:

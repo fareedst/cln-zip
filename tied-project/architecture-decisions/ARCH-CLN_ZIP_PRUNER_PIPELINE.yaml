@@ -16,7 +16,7 @@ ARCH-CLN_ZIP_PRUNER_PIPELINE:
   status: "Active"
   traceability:
     implementation:
-      - "IMPL-CLN_ZIP_PRUNER_PIPELINE"
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE_RUBY"
     requirements:
       - "REQ-CLN_ZIP_PRUNE_ENTRIES"
       - "REQ-CLN_ZIP_SAFE_REPLACE"

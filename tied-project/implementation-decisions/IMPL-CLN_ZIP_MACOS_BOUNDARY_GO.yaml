@@ -1,0 +1,17 @@
+IMPL-CLN_ZIP_MACOS_BOUNDARY_GO:
+  cross_references:
+    - "ARCH-CLN_ZIP_MACOS_BOUNDARY_GO"
+  implementation_approach:
+    summary: "platform/runtime.go, install.go, lock.go"
+  name: "Go macOS boundary"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_MACOS_BOUNDARY_RUBY"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_MACOS_BOUNDARY_GO"
+    requirements:
+      - "REQ-CLN_ZIP_SAFE_REPLACE"
+    tests:
+      - "go/internal/clnzip/prune/pruner_test.go"

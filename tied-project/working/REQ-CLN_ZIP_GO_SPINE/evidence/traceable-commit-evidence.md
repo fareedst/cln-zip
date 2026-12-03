@@ -1,5 +1,6 @@
 # Traceable commit evidence: REQ-CLN_ZIP_GO_SPINE
 
+- **commit:** `6dd07d9`
 - **Date:** 2026-12-03
 - **Gate:** `tied_checklist_gate_validate` `phase: close_out` → `allowed: true` (minimal)
 - **Gate receipt:** `gates/close_out-2026-12-03T18-21-57-464Z.json`

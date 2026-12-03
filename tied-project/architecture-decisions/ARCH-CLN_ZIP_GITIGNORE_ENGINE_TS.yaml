@@ -1,0 +1,14 @@
+ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS:
+  cross_references:
+    - "REQ-CLN_ZIP_GITIGNORE_RULES"
+    - "REQ-CLN_ZIP_TS_SPINE"
+  decision: "ts/src/internal/clnzip/gitignore implements GitignoreRuleSet with wildmatch and parent exclusion parity."
+  name: "TypeScript gitignore engine layout"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_GITIGNORE_ENGINE_TS"
+    requirements:
+      - "REQ-CLN_ZIP_GITIGNORE_RULES"
+    tests:
+      - "ts/src/internal/clnzip/gitignore/ruleset.test.ts"

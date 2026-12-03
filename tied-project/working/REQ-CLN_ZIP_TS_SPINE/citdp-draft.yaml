@@ -1,0 +1,135 @@
+CITDP-REQ-CLN_ZIP_TS_SPINE:
+  change_definition:
+    current_behavior: "Product runs on Ruby (primary) and Go (REQ-CLN_ZIP_GO_SPINE delivered). Go TIED indexes partially enrolled (ZIP_IO_GO only in YAML). No TypeScript spine."
+    desired_behavior: "Three active implementation spines (Ruby, Go, TypeScript) under one REQ stack; Go Wave A TIED backfill complete; Node.js TS spine under ts/ with Class A parity; scripts/verify-spines.sh."
+    non_goals:
+      - "Duplicate REQ tokens per language"
+      - "Non-macOS TypeScript support"
+      - "Deprecating Ruby or Go CLI"
+      - "npm registry publish"
+      - "Wave B *_RUBY rename in the same change"
+    success_criteria:
+      - "go-tied-wave-a-backfill acceptance (PLAN.md §9 and evidence/go-wave-a-backfill-checklist.md)"
+      - "REQ-CLN_ZIP_TS_SPINE umbrella: verify-spines + manifest metrics + consistency (PLAN.md refine pass 3 §17)"
+      - "scripts/verify-spines.sh exits 0"
+      - "cd ts && npm test passes with metric coverage per test-strategy.md"
+      - "Ruby and Go harnesses remain green"
+      - "tied_validate_consistency passes"
+      - "README documents TypeScript build/test"
+    unchanged_behavior: "Observable prune, exclude, gitignore, CLI, output modes, library semantics as witnessed by existing Ruby tests and Go metric witnesses."
+    runtime_notes: "Ruby 3.3+ unchanged. Go >= 1.22 unchanged. Node.js >= 20 LTS in ts/package.json."
+  completion_criteria:
+    activation:
+      artifact_hashes: {}
+      phase: "verification"
+      project_id: "~"
+      request_token: "REQ-CLN_ZIP_TS_SPINE"
+      run_id: "~"
+      scope: []
+      scope_hash: "~"
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "2026-12-03 verification + close_out gates allowed (minimal); envelope ok; verify-spines green"
+  evidence:
+    command_seq:
+      - "scripts/verify-spines.sh"
+      - "npx tsc -b ts/"
+    manifest_reference: "~"
+    profile_reference: "~"
+    proof_boundaries:
+      - "No single cross-language test executable"
+      - "Go backfill is YAML/pseudo-code only unless LEAP requires code"
+      - "ZIP raw-byte parity via Class C fixtures for TS library choice"
+  impact_analysis:
+    active_spines:
+      - language: "Ruby"
+        status: "active"
+      - language: "Go"
+        status: "active"
+      - language: "TypeScript"
+        status: "active"
+    async_in_scope: true
+    go_spine_lessons:
+      worked:
+        - "Slice dependency graph and metric comments"
+        - "Early ZIP I/O ARCH before pruner"
+        - "verify-both harness and testdata Class C"
+      failed_or_partial:
+        - "Wave A *_GO TIED indexes mostly missing — only ZIP_IO_GO in project YAML"
+        - "ZIP_IO_GO pseudo-code vs CreateRaw implementation drift (yeka/zip planned, stdlib shipped)"
+    impl_inventory_notes: "Backfill ~10 ARCH/IMPL-*_GO + pseudo-code; add ~10 ARCH/IMPL-*_TS + ARCH-CLN_ZIP_ZIP_IO_TS; REQ-CLN_ZIP_TS_SPINE"
+    modules_or_boundaries: "ts/**, tied-project/**, scripts/verify-spines.sh, README, docs/PROJECT_OVERVIEW.md"
+    tied_tokens_affected: "Go backfill on all planned *_GO; new *_TS; REQ-CLN_ZIP_TS_SPINE; semantic-tokens.yaml"
+    tied_tokens_new:
+      - "REQ-CLN_ZIP_TS_SPINE"
+      - "ARCH-CLN_ZIP_ZIP_IO_TS"
+  leap_feedback:
+    divergences_from_analysis: "none at plan time"
+    record_status: "draft"
+    tied_stack_updates_required:
+      - "LEAP IMPL-CLN_ZIP_ZIP_IO_GO pseudo-code to match Go rawcopy.go before TS ZIP ARCH"
+      - "Author TS pseudo-code before TS RED"
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_TS_SPINE"
+    recorded_at: "2026-12-03"
+    title: "Add TypeScript spine + Go TIED Wave A backfill"
+  risk_analysis:
+    abuse_cases:
+      - "Third spine drift if Go indexes remain comment-only"
+      - "TS port weakens safety if ZIP I/O ARCH skipped"
+      - "Async Node I/O races vs flock contract"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "TS recompresses entries Ruby/Go copy raw"
+        - "TS hide-unchanged takes flock when unchanged"
+        - "Library hook events missing zip_result in TS"
+      depth_tier: "minimal"
+      depth_change_waiver:
+        approval: "refine-plan 2026-12-03"
+        expiry: "2026-12-31"
+        owner: "sponsor"
+        rationale: "Pre-RED plan; restore integrated at verification when ts tests exist"
+      disconfirming_observations:
+        - "If TS output ZIP differs from Go/Ruby on Class C fixture after prune, ZIP I/O ARCH is wrong"
+      eligibility_triggers_matched:
+        - "cross-language parity"
+        - "filesystem mutation"
+      evidence_references:
+        - "tied-project/working/REQ-CLN_ZIP_TS_SPINE/PLAN.md"
+        - "tied-project/working/REQ-CLN_ZIP_GO_SPINE/evidence/verification-evidence-manifest.v1.json"
+        - "tied-bundle/docs/multi-language-client-implementation.md"
+      falsification_questions:
+        - "Does TS JSONL match Ruby line-for-line on fixed fixtures?"
+        - "Does verify-spines fail if one spine regresses?"
+      gate_policy: "advisory"
+      integrated_waiver:
+        approval: "refine-plan 2026-12-03"
+        expiry: "2026-12-31"
+        owner: "sponsor"
+        rationale: "Integrated inquiry deferred to verification; three Mode B paths"
+      not_applicable_policy:
+        sub-adversarial-inquiry-pass: "No executable TS tests at pre_implementation"
+      prior_depth_tier: "integrated"
+      rationale: "Tri-spine parity; high blast radius on ZIP rewrite"
+      research_profile: "integrated-agent"
+    technical_risks:
+      - id: "go-tied-gap"
+        severity: "high"
+        mitigation: "go-tied-wave-a-backfill gate before ts-scaffold"
+      - id: "zip-raw-io-ts"
+        severity: "high"
+        mitigation: "ARCH-CLN_ZIP_ZIP_IO_TS before pruner RED"
+      - id: "tri-spine-drift"
+        severity: "medium"
+        mitigation: "verify-spines.sh + shared metrics"

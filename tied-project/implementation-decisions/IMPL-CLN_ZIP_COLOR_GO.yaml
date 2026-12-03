@@ -1,0 +1,18 @@
+IMPL-CLN_ZIP_COLOR_GO:
+  cross_references:
+    - "ARCH-CLN_ZIP_REPORTER_GO"
+    - "REQ-CLN_ZIP_OUTPUT_MODES"
+  implementation_approach:
+    summary: "report/color.go and palette.go ANSI gating."
+  name: "Go color palette"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_COLOR_RUBY"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER_GO"
+    requirements:
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "go/internal/clnzip/prune/output_modes_test.go"

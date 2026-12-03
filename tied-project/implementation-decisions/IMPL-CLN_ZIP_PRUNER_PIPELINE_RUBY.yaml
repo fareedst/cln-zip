@@ -1,0 +1,23 @@
+IMPL-CLN_ZIP_PRUNER_PIPELINE_RUBY:
+  code_locations:
+    files:
+      - description: "ZipTreePruner pipeline"
+        path: "cln-zip.rb"
+  cross_references:
+    - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
+    - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+  decision: "Implement the pruner pipeline in cln-zip.rb ZipTreePruner."
+  implementation_approach:
+    details:
+      - "Raw-copy retained entries"
+      - "Verify before atomic rename"
+    summary: "Methods prune_file, with_locked_source, build_pruned_archive, validate_rewritten_archive!, install_archive!."
+  name: "Pruner pipeline implementation"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
+    requirements:
+      - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+    tests:
+      - "test/cln_zip_test.rb"

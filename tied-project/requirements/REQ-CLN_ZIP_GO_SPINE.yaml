@@ -1,22 +1,21 @@
 REQ-CLN_ZIP_GO_SPINE:
-  REQ-CLN_ZIP_GO_SPINE:
-    category: "Functional"
-    cross_references:
-      requirements:
-        - "REQ-CLN_ZIP_CLI_CONTRACT"
-        - "REQ-CLN_ZIP_LIBRARY_API"
-        - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
-    description: "Active Go implementation spine under go/ with Class A parity to Ruby product tests."
-    name: "Go implementation spine"
-    priority: "P1"
-    satisfaction_criteria:
-      - id: "S-GO-01"
-        metric: "verify_both_script"
-        text: "scripts/verify-both.sh exits 0 on macOS"
-      - id: "S-GO-02"
-        metric: "go_test_all_packages"
-        text: "go test ./... under go/ passes"
-      - id: "S-GO-03"
-        metric: "tied_validate_consistency_clean"
-        text: "TIED consistency validation passes after enrollment"
-    status: "Planned"
+  category: "Functional"
+  cross_references:
+    requirements:
+      - "REQ-CLN_ZIP_CLI_CONTRACT"
+      - "REQ-CLN_ZIP_LIBRARY_API"
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  description: "Active Go implementation spine under go/ with Class A parity to Ruby product tests."
+  name: "Go implementation spine"
+  priority: "P1"
+  satisfaction_criteria:
+    - id: "S-GO-01"
+      metric: "verify_both_script"
+      text: "scripts/verify-both.sh exits 0 on macOS"
+    - id: "S-GO-02"
+      metric: "go_test_all_packages"
+      text: "go test ./... under go/ passes"
+    - id: "S-GO-03"
+      metric: "tied_validate_consistency_clean"
+      text: "TIED consistency validation passes after enrollment"
+  status: "Planned"

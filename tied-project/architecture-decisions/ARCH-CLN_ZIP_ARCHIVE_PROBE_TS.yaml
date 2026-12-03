@@ -1,0 +1,18 @@
+ARCH-CLN_ZIP_ARCHIVE_PROBE_TS:
+  cross_references:
+    - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+    - "REQ-CLN_ZIP_TS_SPINE"
+  decision: "ts/src/internal/clnzip/plan probe mirrors Ruby archive_rewrite_plan and Go RewritePlan before flock; skip lock when unchanged and hide_unchanged."
+  name: "TypeScript archive probe layout"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_ARCHIVE_PROBE_TS"
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_TS"
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE_TS"
+    requirements:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    tests:
+      - "ts/src/internal/clnzip/plan/rewrite.test.ts"
+      - "ts/src/internal/clnzip/prune/pruner.test.ts"

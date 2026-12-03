@@ -1,0 +1,14 @@
+ARCH-CLN_ZIP_PROCESS_HOOKS_TS:
+  cross_references:
+    - "REQ-CLN_ZIP_LIBRARY_API"
+    - "REQ-CLN_ZIP_TS_SPINE"
+  decision: "ts/src/clnzip exposes optional hook callbacks for zip_result and entry events."
+  name: "TypeScript process hooks layout"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_PROCESS_HOOKS_TS"
+    requirements:
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    tests:
+      - "ts/src/clnzip/clnzip.test.ts"

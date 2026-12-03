@@ -6,4 +6,4 @@ restores the (unchanged) line and JSONL zip_result. JSONL run_summary carries
 skipped_unchanged.
 
 Tests: test/hide_unchanged_test.rb. TIED: REQ-CLN_ZIP_HIDE_UNCHANGED,
-ARCH-CLN_ZIP_ARCHIVE_PROBE, IMPL-CLN_ZIP_ARCHIVE_PROBE.
+ARCH-CLN_ZIP_ARCHIVE_PROBE, IMPL-CLN_ZIP_ARCHIVE_PROBE_RUBY.

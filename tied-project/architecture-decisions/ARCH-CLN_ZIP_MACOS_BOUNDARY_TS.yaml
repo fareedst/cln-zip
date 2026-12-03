@@ -1,0 +1,15 @@
+ARCH-CLN_ZIP_MACOS_BOUNDARY_TS:
+  cross_references:
+    - "REQ-CLN_ZIP_TS_SPINE"
+  decision: "ts/src/internal/clnzip/platform enforces darwin runtime, spawn cp -p metadata install, and fs-ext flock around rewrite."
+  name: "TypeScript macOS boundary layout"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_MACOS_BOUNDARY_TS"
+    requirements:
+      - "REQ-CLN_ZIP_REJECT_UNSAFE_INPUT"
+      - "REQ-CLN_ZIP_SAFE_REPLACE"
+    tests:
+      - "ts/src/internal/clnzip/platform/"
+      - "ts/src/internal/clnzip/prune/pruner.test.ts"

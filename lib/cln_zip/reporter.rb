@@ -4,7 +4,7 @@ require "json"
 
 require_relative "palette"
 
-# [IMPL-CLN_ZIP_REPORTER] [ARCH-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_OUTPUT_MODES]
+# [IMPL-CLN_ZIP_REPORTER_RUBY] [ARCH-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_OUTPUT_MODES]
 module ClnZip
   class Reporter
     def initialize(stdout:, stderr:, jsonl: false, color: false, dry_run: false)

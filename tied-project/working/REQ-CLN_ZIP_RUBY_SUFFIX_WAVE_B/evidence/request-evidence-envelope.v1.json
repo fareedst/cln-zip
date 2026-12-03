@@ -1,0 +1,152 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:0fd17dbe8db9c0b5a8491036b88dd000ab30475c6baae08b7b58d9acbb553597",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/gates/pre_implementation-2026-12-03T19-56-30-782Z.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:277ea5c37c01ee437949f1651cc4ccf05232ffadc956a1ebcff0ef9281bb86d8",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/gates/pre_implementation-2026-12-03T19-44-40-762Z.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:7a7fe30f35fb1efbae53e0a2cef8b9f9bb15198da9f758a38ec606a8aed945b1",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/gates/pre_implementation-2026-12-03T19-44-31-495Z.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:7c81bbc2fe8a4bb4ad984ebab1b22c9925c6c58597567cea8c69136ef6a6b775",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/not-applicable-adversarial-pre-implementation.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:8f2262c77cd580225df6ed8b8736e6e4b30594897b26d169ed957294c16a6255",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/risk-assessment.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:c6ed87fc1e763813bf7933161c4f8aa7e6ce7c61e988f071c617e3548300e12b",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/gates/pre_implementation-2026-12-03T19-47-34-009Z.json",
+      "phase": "pre_implementation",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:dc5063dc77405fcfa61d702ed99546bff9d70de19bf42813d3b6fb0802ca5fa4",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/gates/verification-2026-12-03T22-12-01-503Z.json",
+      "phase": "verification",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:dd1edca02b91e8285f44f1f7811484d5980f5a17245df56bab06e6db0db65343",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/token-rename-manifest.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:f89e5a5b4b5040b34ee99335a46ca8d310a8ead04c0e1b50d051ffd24889019c",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": null,
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-12-03T22:12:01.506Z",
+    "generator": "request_evidence_envelope_patch",
+    "revision": 5
+  },
+  "gaps": [
+    {
+      "artifact_kind": "evidence_chain_profile",
+      "code": "expected_artifact_missing",
+      "detail": "Integrated depth expects evidence-chain-profile artifact",
+      "phase": null,
+      "severity": "error",
+      "source": "profile-cross-link"
+    }
+  ],
+  "identity": {
+    "depth_tier": "integrated",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "b0755ab15bb01d0e",
+    "request_token": "REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B"
+  },
+  "runs": [
+    {
+      "generator": "persistGateDecisionReceipt",
+      "phase": "pre_implementation",
+      "run_id": "wave-b-pre-impl-2026-12-03",
+      "started_at": null
+    },
+    {
+      "generator": "persistGateDecisionReceipt",
+      "phase": "pre_implementation",
+      "run_id": "wave-b-pre-impl-2026-12-03-r2",
+      "started_at": null
+    },
+    {
+      "generator": "persistGateDecisionReceipt",
+      "phase": "pre_implementation",
+      "run_id": "wave-b-pre-impl-refine2-2026-12-03",
+      "started_at": null
+    }
+  ],
+  "schema_version": "request-evidence-envelope.v1"
+}

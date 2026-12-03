@@ -1,0 +1,122 @@
+[
+  {
+    "token": "IMPL-CLN_ZIP_LIBRARY_LOAD_GO",
+    "index_record": {"name": "Go library load", "status": "Active"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_LIBRARY_LAYOUT_GO", "REQ-CLN_ZIP_LIBRARY_API", "REQ-CLN_ZIP_GO_SPINE"],
+      "implementation_approach": {"summary": "go/clnzip exports classifier, pruner, and hook types."},
+      "name": "Go library load",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY"]},
+      "status": "Active",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_LIBRARY_LAYOUT_GO"], "requirements": ["REQ-CLN_ZIP_LIBRARY_API"], "tests": ["go/clnzip/clnzip_test.go"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_ARGV_PRESCAN_GO",
+    "index_record": {"name": "Go argv prescan", "status": "Active"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_ARGV_PRESCAN_GO", "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"],
+      "implementation_approach": {"summary": "prescan.go extracts plural groups before parse."},
+      "name": "Go argv prescan",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY"]},
+      "status": "Active",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_ARGV_PRESCAN_GO"], "requirements": ["REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"], "tests": ["go/internal/clnzip/cli/cli_test.go"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_GITIGNORE_ENGINE_GO",
+    "index_record": {"name": "Go gitignore engine", "status": "Active"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_GITIGNORE_ENGINE_GO", "REQ-CLN_ZIP_GITIGNORE_RULES"],
+      "implementation_approach": {"summary": "gitignore/ruleset.go loads and matches rules."},
+      "name": "Go gitignore engine",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_GITIGNORE_ENGINE_RUBY"]},
+      "status": "Active",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_GITIGNORE_ENGINE_GO"], "requirements": ["REQ-CLN_ZIP_GITIGNORE_RULES"], "tests": ["go/internal/clnzip/gitignore/ruleset_test.go"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_MACOS_BOUNDARY_GO",
+    "index_record": {"name": "Go macOS boundary", "status": "Active"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_MACOS_BOUNDARY_GO"],
+      "implementation_approach": {"summary": "platform/runtime.go, install.go, lock.go"},
+      "name": "Go macOS boundary",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_MACOS_BOUNDARY_RUBY"]},
+      "status": "Active",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_MACOS_BOUNDARY_GO"], "requirements": ["REQ-CLN_ZIP_SAFE_REPLACE"], "tests": ["go/internal/clnzip/prune/pruner_test.go"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_PROCESS_HOOKS_GO",
+    "index_record": {"name": "Go process hooks", "status": "Active"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_PROCESS_HOOKS_GO", "REQ-CLN_ZIP_LIBRARY_API"],
+      "implementation_approach": {"summary": "clnzip and prune/events.go deliver hook events."},
+      "name": "Go process hooks",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_PROCESS_HOOKS_RUBY"]},
+      "status": "Active",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_PROCESS_HOOKS_GO"], "requirements": ["REQ-CLN_ZIP_LIBRARY_API"], "tests": ["go/clnzip/clnzip_test.go"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_PRUNER_PIPELINE_GO",
+    "index_record": {"name": "Go pruner pipeline", "status": "Active"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_PRUNER_PIPELINE_GO", "REQ-CLN_ZIP_PRUNE_ENTRIES"],
+      "implementation_approach": {"summary": "prune/pruner.go orchestrates per-archive rewrite."},
+      "name": "Go pruner pipeline",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_PRUNER_PIPELINE_RUBY"]},
+      "status": "Active",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_PRUNER_PIPELINE_GO"], "requirements": ["REQ-CLN_ZIP_PRUNE_ENTRIES", "REQ-CLN_ZIP_SAFE_REPLACE"], "tests": ["go/internal/clnzip/prune/pruner_test.go"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_REPORTER_GO",
+    "index_record": {"name": "Go reporter", "status": "Active"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_REPORTER_GO", "REQ-CLN_ZIP_OUTPUT_MODES"],
+      "implementation_approach": {"summary": "report/reporter.go formats text and JSONL output."},
+      "name": "Go reporter",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_REPORTER_RUBY"]},
+      "status": "Active",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_REPORTER_GO"], "requirements": ["REQ-CLN_ZIP_OUTPUT_MODES", "REQ-CLN_ZIP_HIDE_UNCHANGED"], "tests": ["go/internal/clnzip/prune/output_modes_test.go"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_COLOR_GO",
+    "index_record": {"name": "Go color palette", "status": "Active"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_REPORTER_GO", "REQ-CLN_ZIP_OUTPUT_MODES"],
+      "implementation_approach": {"summary": "report/color.go and palette.go ANSI gating."},
+      "name": "Go color palette",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_COLOR_RUBY"]},
+      "status": "Active",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_REPORTER_GO"], "requirements": ["REQ-CLN_ZIP_OUTPUT_MODES"], "tests": ["go/internal/clnzip/prune/output_modes_test.go"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_DRY_RUN_GO",
+    "index_record": {"name": "Go dry-run", "status": "Active"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_REPORTER_GO", "REQ-CLN_ZIP_OUTPUT_MODES"],
+      "implementation_approach": {"summary": "prune dry-run branch skips install."},
+      "name": "Go dry-run",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_DRY_RUN_RUBY"]},
+      "status": "Active",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_REPORTER_GO"], "requirements": ["REQ-CLN_ZIP_OUTPUT_MODES"], "tests": ["go/internal/clnzip/prune/output_modes_test.go"]}
+    }
+  },
+  {
+    "token": "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_GO",
+    "index_record": {"name": "Go entry classifier", "status": "Active"},
+    "detail_record": {
+      "cross_references": ["ARCH-CLN_ZIP_ARCHIVE_PROBE_GO", "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"],
+      "implementation_approach": {"summary": "classify/ and plan/rewrite.go partition entries."},
+      "name": "Go entry classifier",
+      "related_decisions": {"composed_with": ["IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY"]},
+      "status": "Active",
+      "traceability": {"architecture": ["ARCH-CLN_ZIP_ARCHIVE_PROBE_GO"], "requirements": ["REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS", "REQ-CLN_ZIP_LIBRARY_API"], "tests": ["go/internal/clnzip/classify/classifier_test.go", "go/internal/clnzip/plan/rewrite_test.go"]}
+    }
+  }
+]

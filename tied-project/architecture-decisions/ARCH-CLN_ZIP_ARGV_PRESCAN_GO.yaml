@@ -1,0 +1,15 @@
+ARCH-CLN_ZIP_ARGV_PRESCAN_GO:
+  cross_references:
+    - "REQ-CLN_ZIP_GO_SPINE"
+    - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+  decision: "Go internal/clnzip/cli prescan removes plural option groups before flag parsing."
+  name: "Go argv prescan layout"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_ARGV_PRESCAN_GO"
+    requirements:
+      - "REQ-CLN_ZIP_CLI_CONTRACT"
+      - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+    tests:
+      - "go/internal/clnzip/cli/cli_test.go"

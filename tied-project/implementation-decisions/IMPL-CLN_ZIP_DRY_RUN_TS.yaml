@@ -1,0 +1,19 @@
+IMPL-CLN_ZIP_DRY_RUN_TS:
+  cross_references:
+    - "ARCH-CLN_ZIP_REPORTER_TS"
+    - "REQ-CLN_ZIP_OUTPUT_MODES"
+  implementation_approach:
+    summary: "prune dry-run branch skips install."
+  name: "TypeScript dry-run"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_DRY_RUN_GO"
+      - "IMPL-CLN_ZIP_DRY_RUN_RUBY"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER_TS"
+    requirements:
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "ts/src/internal/clnzip/prune/output_modes.test.ts"

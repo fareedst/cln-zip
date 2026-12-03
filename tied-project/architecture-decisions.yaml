@@ -12,21 +12,45 @@ ARCH-CLN_ZIP_ARCHIVE_PROBE:
   status: "Planned"
   traceability:
     implementation:
-      - "IMPL-CLN_ZIP_ARCHIVE_PROBE"
+      - "IMPL-CLN_ZIP_ARCHIVE_PROBE_RUBY"
     requirements:
       - "REQ-CLN_ZIP_HIDE_UNCHANGED"
     tests:
       - "test/hide_unchanged_test.rb"
+ARCH-CLN_ZIP_ARCHIVE_PROBE_GO:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_ARCHIVE_PROBE_GO.yaml"
+  name: "Go archive probe layout"
+  status: "Active"
+ARCH-CLN_ZIP_ARCHIVE_PROBE_TS:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_ARCHIVE_PROBE_TS.yaml"
+  name: "TypeScript archive probe layout"
+  status: "Planned"
 ARCH-CLN_ZIP_ARGV_PRESCAN:
   description: "A pre-scan removes plural option groups from argv before OptionParser runs. OptionParser keeps only single-value options."
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_ARGV_PRESCAN.yaml"
   name: "Argv pre-scan for variadic options"
   status: "Active"
+ARCH-CLN_ZIP_ARGV_PRESCAN_GO:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_ARGV_PRESCAN_GO.yaml"
+  name: "Go argv prescan layout"
+  status: "Active"
+ARCH-CLN_ZIP_ARGV_PRESCAN_TS:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_ARGV_PRESCAN_TS.yaml"
+  name: "TypeScript argv prescan layout"
+  status: "Planned"
 ARCH-CLN_ZIP_GITIGNORE_ENGINE:
   description: "GitignoreRuleSet and GitignoreWildmatch parse and evaluate gitignore rules separately from the pruner, with last-match-wins and git-style parent exclusion."
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_GITIGNORE_ENGINE.yaml"
   name: "Gitignore rule engine"
   status: "Active"
+ARCH-CLN_ZIP_GITIGNORE_ENGINE_GO:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_GITIGNORE_ENGINE_GO.yaml"
+  name: "Go gitignore engine layout"
+  status: "Active"
+ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS.yaml"
+  name: "TypeScript gitignore engine layout"
+  status: "Planned"
 ARCH-CLN_ZIP_LIBRARY_LAYOUT:
   cross_references:
     - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
@@ -35,11 +59,34 @@ ARCH-CLN_ZIP_LIBRARY_LAYOUT:
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_LIBRARY_LAYOUT.yaml"
   name: "Library module layout"
   status: "Active"
+ARCH-CLN_ZIP_LIBRARY_LAYOUT_GO:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_LIBRARY_LAYOUT_GO.yaml"
+  name: "Go library layout"
+  status: "Active"
+ARCH-CLN_ZIP_LIBRARY_LAYOUT_RUBY:
+  cross_references:
+    - "REQ-CLN_ZIP_LIBRARY_API"
+    - "REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B"
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_LIBRARY_LAYOUT_RUBY.yaml"
+  name: "Ruby library layout"
+  status: "Active"
+ARCH-CLN_ZIP_LIBRARY_LAYOUT_TS:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_LIBRARY_LAYOUT_TS.yaml"
+  name: "TypeScript library layout"
+  status: "Planned"
 ARCH-CLN_ZIP_MACOS_BOUNDARY:
   description: "Hard macOS runtime check, /bin/cp -p for metadata template, and a required rubyzip raw-copy API (count_entries, write_buffer, copy_raw_entry)."
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_MACOS_BOUNDARY.yaml"
   name: "macOS and rubyzip platform boundary"
   status: "Active"
+ARCH-CLN_ZIP_MACOS_BOUNDARY_GO:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_MACOS_BOUNDARY_GO.yaml"
+  name: "Go macOS boundary layout"
+  status: "Active"
+ARCH-CLN_ZIP_MACOS_BOUNDARY_TS:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_MACOS_BOUNDARY_TS.yaml"
+  name: "TypeScript macOS boundary layout"
+  status: "Planned"
 ARCH-CLN_ZIP_PROCESS_HOOKS:
   cross_references:
     - "ARCH-CLN_ZIP_REPORTER"
@@ -48,11 +95,27 @@ ARCH-CLN_ZIP_PROCESS_HOOKS:
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_PROCESS_HOOKS.yaml"
   name: "Process hooks"
   status: "Active"
+ARCH-CLN_ZIP_PROCESS_HOOKS_GO:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_PROCESS_HOOKS_GO.yaml"
+  name: "Go process hooks layout"
+  status: "Active"
+ARCH-CLN_ZIP_PROCESS_HOOKS_TS:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_PROCESS_HOOKS_TS.yaml"
+  name: "TypeScript process hooks layout"
+  status: "Planned"
 ARCH-CLN_ZIP_PRUNER_PIPELINE:
   description: "Per-archive pipeline: lock source, build pruned archive into a staging file, validate it, then install it atomically."
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_PRUNER_PIPELINE.yaml"
   name: "Pruner pipeline"
   status: "Active"
+ARCH-CLN_ZIP_PRUNER_PIPELINE_GO:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_PRUNER_PIPELINE_GO.yaml"
+  name: "Go pruner pipeline layout"
+  status: "Active"
+ARCH-CLN_ZIP_PRUNER_PIPELINE_TS:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_PRUNER_PIPELINE_TS.yaml"
+  name: "TypeScript pruner pipeline layout"
+  status: "Planned"
 ARCH-CLN_ZIP_REPORTER:
   cross_references:
     - "REQ-CLN_ZIP_HIDE_UNCHANGED"
@@ -63,16 +126,28 @@ ARCH-CLN_ZIP_REPORTER:
   status: "Planned"
   traceability:
     implementation:
-      - "IMPL-CLN_ZIP_COLOR"
-      - "IMPL-CLN_ZIP_DRY_RUN"
-      - "IMPL-CLN_ZIP_REPORTER"
+      - "IMPL-CLN_ZIP_COLOR_RUBY"
+      - "IMPL-CLN_ZIP_DRY_RUN_RUBY"
+      - "IMPL-CLN_ZIP_REPORTER_RUBY"
     requirements:
       - "REQ-CLN_ZIP_HIDE_UNCHANGED"
       - "REQ-CLN_ZIP_OUTPUT_MODES"
     tests:
       - "test/hide_unchanged_test.rb"
       - "test/output_modes_test.rb"
+ARCH-CLN_ZIP_REPORTER_GO:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_REPORTER_GO.yaml"
+  name: "Go reporter layout"
+  status: "Active"
+ARCH-CLN_ZIP_REPORTER_TS:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_REPORTER_TS.yaml"
+  name: "TypeScript reporter layout"
+  status: "Planned"
 ARCH-CLN_ZIP_ZIP_IO_GO:
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_ZIP_IO_GO.yaml"
   name: "Go raw ZIP I/O"
   status: "Active"
+ARCH-CLN_ZIP_ZIP_IO_TS:
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_ZIP_IO_TS.yaml"
+  name: "TypeScript raw ZIP I/O"
+  status: "Planned"

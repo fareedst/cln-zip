@@ -418,6 +418,10 @@ steps:
       state_history: []
       status: "pending"
   - agentstream_new_session: "true"
+    disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/working/REQ-CLN_ZIP_OUTPUT_MODES/citdp-draft.yaml"
     flow:
       branches: []
       calls: []
@@ -429,10 +433,6 @@ steps:
     references:
       - "tied-bundle/docs/processes.md § [PROC-CITDP] step 4"
     slug: "risk-assessment"
-    disposition: "completed"
-    evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/working/REQ-CLN_ZIP_OUTPUT_MODES/citdp-draft.yaml"
     tasks:
       - "[REQ-TIED_SPONSOR_TWO_LANE_DELIVERY] At risk-assessment, batch unresolved charter-lane costly choices into **sponsor_charter_backlog** on the working CITDP (decision_id, phase, lane, default_or_option, consequence_rung, disposition, evidence_refs)."
       - "Apply the eligibility table at docs/integrated-activation-checklist-enforcement-plan.md §7: external input, auth, network, persistence, or strict close-out defaults depth_tier to integrated."
@@ -950,7 +950,15 @@ steps:
         - "sync-tied-stack"
       state_history: []
       status: "pending"
-  - flow:
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-project/implementation-decisions/IMPL-CLN_ZIP_COLOR_RUBY-pseudocode.md"
+      - kind: "file_path"
+        path: "tied-project/implementation-decisions/IMPL-CLN_ZIP_DRY_RUN_RUBY-pseudocode.md"
+      - kind: "file_path"
+        path: "tied-project/implementation-decisions/IMPL-CLN_ZIP_REPORTER_RUBY-pseudocode.md"
+    flow:
       branches: []
       calls:
         - "sub-adversarial-inquiry-pass"
@@ -967,14 +975,6 @@ steps:
       - "tied-bundle/docs/pseudocode-validation-checklist.yaml"
       - "tied-bundle/docs/pseudocode-writing-and-validation.md"
     slug: "gate-pseudocode-validation"
-    disposition: "completed"
-    evidence_refs:
-      - kind: "file_path"
-        path: "tied-project/implementation-decisions/IMPL-CLN_ZIP_REPORTER-pseudocode.md"
-      - kind: "file_path"
-        path: "tied-project/implementation-decisions/IMPL-CLN_ZIP_DRY_RUN-pseudocode.md"
-      - kind: "file_path"
-        path: "tied-project/implementation-decisions/IMPL-CLN_ZIP_COLOR-pseudocode.md"
     tasks:
       - "Async adversarial inquiry binding (W2 checklist text only): when depth_tier is integrated and async_in_scope: true, document request for four bounded cases at pre_implementation — timeout without FAILURE_MODE, double AWAIT on non-idempotent DATA, missing ordering between SEND and AWAIT, retry without duplicate protection. Do not silently run inquiry; W3 owns MCP activation. async_in_scope alone never authorizes inquiry."
       - "CALL sub-adversarial-inquiry-pass with phase pre_implementation and blocking false; this pass makes no runtime claim — it only checks structural and contract completeness after depth selection."
@@ -1308,6 +1308,47 @@ steps:
       state_history: []
       status: "pending"
 sub_procedures:
+  - disposition: "completed"
+    evidence_refs:
+      - kind: "file_path"
+        path: "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-pre_implementation/run-output-modes-pre-impl-2026-12-02/gate-result.json"
+      - kind: "file_path"
+        path: "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-pre_implementation/run-output-modes-pre-impl-2026-12-02/obligation-report.json"
+    flow:
+      return_to: "caller"
+    goals: "Bind SELECT_ADVERSARIAL_INQUIRY_DEPTH, MAP_ADVERSARIAL_OBLIGATIONS, EVALUATE_ADVERSARIAL_FINDINGS, ROUTE_UNRESOLVED_CRITICAL_FINDINGS, and PERSIST_WORKING_ARTIFACTS behind one checklist-callable name for bounded adversarial inquiry."
+    invoked_by:
+      - "flag-contradictory-specs"
+      - "flag-insufficient-specs"
+      - "gate-pseudocode-validation"
+      - "three-way-alignment-unit"
+      - "traceable-commit"
+      - "verification-gate"
+    outcomes: "Report path, proof-boundary summary, and open-finding count returned to caller; canonical TIED YAML unchanged; observed findings remain review-gated; blocking only when caller blocking=true, strict-eligible, and error-severity finding unresolved."
+    preconditions:
+      - "Artifact root is working/{REQ-TOKEN}/adversarial-inquiry; generated evidence is not canonical TIED intent."
+      - "Caller supplies scope, phase (pre_implementation|verification|close_out), proof_boundaries, blocking (default false), and profile_depth (minimal|integrated|strict_candidate) selected before this call."
+    references:
+      - "mcp-server/src/adversarial-inquiry/checklist-integration.ts"
+      - "tied-project/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST-pseudocode.md"
+      - "tied-project/vocab/fidelity-research.md"
+      - "tied-project/vocab/quality-assurance.md"
+    slug: "sub-adversarial-inquiry-pass"
+    tasks:
+      - "IF profile_depth >= integrated: CALL tied_adversarial_inquiry_run via MAP_ADVERSARIAL_OBLIGATIONS with explicit scope, phase, and read-only guarantee; persist only under working/{REQ-TOKEN}/adversarial-inquiry."
+      - "Partition results by proof boundary: traceability_structure | pseudo_code_structure | semantic_fidelity | executable_behavior | human_decision."
+      - "PRELOAD tied-project/vocab/fidelity-research.md; RESOLVE adversarial case, proof boundary, and finding lifecycle terms per caller mode ([PROC-VOCABULARY_INDEX])."
+      - "RETURN report path, proof-boundary summary, and open-finding count to caller."
+      - "Run EVALUATE_ADVERSARIAL_FINDINGS: append observed findings to the per-request finding ledger; never mutate canonical TIED YAML."
+      - "Run PERSIST_WORKING_ARTIFACTS: write obligation-report.json, finding-ledger.jsonl, gate-result.json, and evidence-provenance.json deterministically under the working artifact directory."
+      - "Run ROUTE_UNRESOLVED_CRITICAL_FINDINGS: IF blocking AND strict-eligible AND unresolved error-severity finding remains THEN RETURN failure to caller with GOTO target per finding proof boundary; otherwise warn-only."
+      - "Run SELECT_ADVERSARIAL_INQUIRY_DEPTH: resolve research profile, assurance profiles, and gate policy independently before tool invocation."
+    title: "Checklist-local adversarial inquiry pass"
+    tracking:
+      consideration_before_proceeding: "Report persisted under working/{REQ-TOKEN}/adversarial-inquiry; caller receives summary; blocking only when caller blocking=true, strict-eligible, and error finding unresolved."
+      retry_count: "0"
+      state_history: []
+      status: "pending"
   - flow:
       return_to: "caller"
     goals: "Apply presentation-only client YAML styling after baseline canonical formatting; fail closed when semantics change or formatter misbehaves."
@@ -1335,47 +1376,6 @@ sub_procedures:
     title: "Client YAML presentation styling and semantic-equivalence gate"
     tracking:
       consideration_before_proceeding: "styling_status recorded; post-style lint_yaml passed; yaml_semantic_compare passed when client_formatter configured; no writes outside project-owned ./tied-project/."
-      retry_count: "0"
-      state_history: []
-      status: "pending"
-  - flow:
-      return_to: "caller"
-    goals: "Bind SELECT_ADVERSARIAL_INQUIRY_DEPTH, MAP_ADVERSARIAL_OBLIGATIONS, EVALUATE_ADVERSARIAL_FINDINGS, ROUTE_UNRESOLVED_CRITICAL_FINDINGS, and PERSIST_WORKING_ARTIFACTS behind one checklist-callable name for bounded adversarial inquiry."
-    invoked_by:
-      - "flag-contradictory-specs"
-      - "flag-insufficient-specs"
-      - "gate-pseudocode-validation"
-      - "three-way-alignment-unit"
-      - "traceable-commit"
-      - "verification-gate"
-    outcomes: "Report path, proof-boundary summary, and open-finding count returned to caller; canonical TIED YAML unchanged; observed findings remain review-gated; blocking only when caller blocking=true, strict-eligible, and error-severity finding unresolved."
-    preconditions:
-      - "Artifact root is working/{REQ-TOKEN}/adversarial-inquiry; generated evidence is not canonical TIED intent."
-      - "Caller supplies scope, phase (pre_implementation|verification|close_out), proof_boundaries, blocking (default false), and profile_depth (minimal|integrated|strict_candidate) selected before this call."
-    references:
-      - "mcp-server/src/adversarial-inquiry/checklist-integration.ts"
-      - "tied-project/implementation-decisions/IMPL-TIED_ADVERSARIAL_INQUIRY_CHECKLIST-pseudocode.md"
-      - "tied-project/vocab/fidelity-research.md"
-      - "tied-project/vocab/quality-assurance.md"
-    slug: "sub-adversarial-inquiry-pass"
-    disposition: "completed"
-    evidence_refs:
-      - kind: "file_path"
-        path: "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-pre_implementation/run-output-modes-pre-impl-2026-12-02/gate-result.json"
-      - kind: "file_path"
-        path: "tied-bundle/working/REQ-CLN_ZIP_OUTPUT_MODES/adversarial-inquiry/phase-pre_implementation/run-output-modes-pre-impl-2026-12-02/obligation-report.json"
-    tasks:
-      - "IF profile_depth >= integrated: CALL tied_adversarial_inquiry_run via MAP_ADVERSARIAL_OBLIGATIONS with explicit scope, phase, and read-only guarantee; persist only under working/{REQ-TOKEN}/adversarial-inquiry."
-      - "Partition results by proof boundary: traceability_structure | pseudo_code_structure | semantic_fidelity | executable_behavior | human_decision."
-      - "PRELOAD tied-project/vocab/fidelity-research.md; RESOLVE adversarial case, proof boundary, and finding lifecycle terms per caller mode ([PROC-VOCABULARY_INDEX])."
-      - "RETURN report path, proof-boundary summary, and open-finding count to caller."
-      - "Run EVALUATE_ADVERSARIAL_FINDINGS: append observed findings to the per-request finding ledger; never mutate canonical TIED YAML."
-      - "Run PERSIST_WORKING_ARTIFACTS: write obligation-report.json, finding-ledger.jsonl, gate-result.json, and evidence-provenance.json deterministically under the working artifact directory."
-      - "Run ROUTE_UNRESOLVED_CRITICAL_FINDINGS: IF blocking AND strict-eligible AND unresolved error-severity finding remains THEN RETURN failure to caller with GOTO target per finding proof boundary; otherwise warn-only."
-      - "Run SELECT_ADVERSARIAL_INQUIRY_DEPTH: resolve research profile, assurance profiles, and gate policy independently before tool invocation."
-    title: "Checklist-local adversarial inquiry pass"
-    tracking:
-      consideration_before_proceeding: "Report persisted under working/{REQ-TOKEN}/adversarial-inquiry; caller receives summary; blocking only when caller blocking=true, strict-eligible, and error finding unresolved."
       retry_count: "0"
       state_history: []
       status: "pending"

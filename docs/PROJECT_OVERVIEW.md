@@ -40,8 +40,12 @@ Trust boundaries: **macOS only**; requires **rubyzip** with `count_entries`, `wr
 | `go/cmd/clnzip` | Go CLI binary (`cln-zip-go` when built locally) |
 | `go/clnzip` | Go embedder API (classifier, pruner, hooks) |
 | `go/internal/clnzip/*` | Go modules behind the public API |
-| `testdata/archives/` | Class C byte fixtures for Ruby/Go parity |
-| `scripts/verify-both.sh` | Dual harness: Ruby tests then `go test ./...` |
+| `ts/src/clnzip` | TypeScript embedder API (classifier, pruner, hooks) |
+| `ts/src/cmd/clnzip` | TypeScript CLI (`cln-zip-ts` when built) |
+| `ts/src/internal/*` | TypeScript modules behind the public API |
+| `testdata/archives/` | Class C byte fixtures for Ruby, Go, and TypeScript parity |
+| `scripts/verify-spines.sh` | Tri-spine harness: Ruby tests, `go test ./...`, `npm test` under `ts/` |
+| `scripts/verify-both.sh` | Alias to `verify-spines.sh` |
 | `test/*_test.rb` | Minitest evidence mapped to `REQ-CLN_ZIP_*` |
 
 **Fig 1 — modules and data flow**

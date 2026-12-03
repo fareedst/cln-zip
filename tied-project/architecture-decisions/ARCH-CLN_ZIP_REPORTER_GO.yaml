@@ -1,0 +1,19 @@
+ARCH-CLN_ZIP_REPORTER_GO:
+  cross_references:
+    - "REQ-CLN_ZIP_GO_SPINE"
+    - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+    - "REQ-CLN_ZIP_OUTPUT_MODES"
+  decision: "Go report package owns stdout/stderr, JSONL, color gating, and dry-run reporting."
+  name: "Go reporter layout"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_COLOR_GO"
+      - "IMPL-CLN_ZIP_DRY_RUN_GO"
+      - "IMPL-CLN_ZIP_REPORTER_GO"
+    requirements:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "go/internal/clnzip/prune/output_modes_test.go"
+      - "go/internal/clnzip/report/"

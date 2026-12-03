@@ -14,7 +14,10 @@
 | --- | --- | --- |
 | **implementation spine** | language fork, duplicate REQ | One language’s ARCH (layout) → IMPL → tests → code chain for a feature |
 | **behavioral ARCH** | layout ARCH (alone) | Language-agnostic contract ARCH (CLI, I/O, invariants); **no** `_RUBY` / `_GO` suffix |
-| **language suffix** | language tag | `_RUBY`, `_GO`, … on per-language ARCH/IMPL tokens |
+| **language suffix** | language tag | `_RUBY`, `_GO`, `_TS`, … on per-language ARCH/IMPL tokens |
+| **Wave B** | ruby rename | Optional `REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B`: brownfield unsuffixed Ruby IMPL → `*_RUBY`; behavioral ARCH often **unsuffixed** |
+| **verify-spines** | verify-both | `scripts/verify-spines.sh` — Ruby, Go, and TypeScript harness in one fail-fast script |
+| **tri-spine** | triple stack | Three active implementation spines in one client repo |
 | **Voice** | per-language vocab | Shared domain vocabulary under `tied-project/vocab/` |
 | **parity class A** | mandatory parity | REQ criterion every active language must test |
 | **parity class B** | optional parity | Optional language-only criterion |
@@ -40,4 +43,6 @@
 | parity class A | Preferred terms vs synonyms |
 | parity class B | Preferred terms vs synonyms |
 | parity class C | Preferred terms vs synonyms |
+| tri-spine | Preferred terms vs synonyms |
+| verify-spines | Preferred terms vs synonyms |
 | Voice | Preferred terms vs synonyms |

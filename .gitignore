@@ -13,3 +13,5 @@ AGENTS.md
 .claude/settings.json
 # END TIED INSTALL MANAGED
 /go/bin/
+/ts/node_modules/
+/ts/dist/

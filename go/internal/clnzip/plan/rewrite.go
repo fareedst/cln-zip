@@ -1,5 +1,5 @@
 // Package plan builds read-only rewrite plans before ZIP mutation.
-// [IMPL-CLN_ZIP_ENTRY_CLASSIFIER_GO] [ARCH-CLN_ZIP_ARCHIVE_PROBE] [REQ-CLN_ZIP_LIBRARY_API]
+// [IMPL-CLN_ZIP_ENTRY_CLASSIFIER_GO] [ARCH-CLN_ZIP_ARCHIVE_PROBE_GO] [REQ-CLN_ZIP_LIBRARY_API]
 package plan
 
 import (

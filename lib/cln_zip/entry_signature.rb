@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# [IMPL-CLN_ZIP_LIBRARY_LOAD] [ARCH-CLN_ZIP_LIBRARY_LAYOUT] [REQ-CLN_ZIP_LIBRARY_API]
+# [IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY] [ARCH-CLN_ZIP_LIBRARY_LAYOUT] [REQ-CLN_ZIP_LIBRARY_API]
 module ClnZip
   module EntrySignature
     module_function

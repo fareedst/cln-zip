@@ -1,0 +1,17 @@
+ARCH-CLN_ZIP_ARCHIVE_PROBE_GO:
+  cross_references:
+    - "REQ-CLN_ZIP_GO_SPINE"
+    - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+  decision: "Go plan.RewritePlan and pruner probe branch mirror Ruby archive_rewrite_plan before flock; skip lock when unchanged and hide_unchanged."
+  name: "Go archive probe layout"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_GO"
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE_GO"
+    requirements:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+      - "REQ-CLN_ZIP_LIBRARY_API"
+    tests:
+      - "go/internal/clnzip/plan/rewrite_test.go"
+      - "go/internal/clnzip/prune/pruner_test.go"

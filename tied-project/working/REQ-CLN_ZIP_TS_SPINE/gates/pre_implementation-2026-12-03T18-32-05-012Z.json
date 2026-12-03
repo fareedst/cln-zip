@@ -1,0 +1,20 @@
+{
+  "allowed": true,
+  "depth": "minimal",
+  "diagnostics": [],
+  "gate_result": {
+    "allowed": true,
+    "blocking": false,
+    "depth": "minimal",
+    "diagnostics": [],
+    "ok": true,
+    "phase": "pre_implementation"
+  },
+  "input_hashes": {
+    "citdp_hash": "sha256:ca2670e45084a398d9de8394a6d4f20ef3f47bb759e3765c58f35f7a428213ba",
+    "tracker_hash": "sha256:1386ab71e951fad7a1dfe07d28fa4b5c201347bea3716d6423703e44662ddbcb"
+  },
+  "phase": "pre_implementation",
+  "schema_version": "checklist-gate-receipt.v1",
+  "timestamp": "2026-12-03T18:32:05.012Z"
+}

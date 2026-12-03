@@ -1,0 +1,177 @@
+Run options: --seed 39860
+
+# Running:
+
+.............../var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/d20261203-97385-e75246/sample.zip: removed 1, kept 1
+..../var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/d20261203-97385-g1cgmh/sample.zip: removed 1, kept 1
+.....
+
+Finished in 0.187969s, 127.6806 runs/s, 287.2814 assertions/s.
+
+24 runs, 54 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 43714
+
+# Running:
+
+.......
+
+Finished in 0.024345s, 287.5334 runs/s, 1807.3526 assertions/s.
+
+7 runs, 44 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 42672
+
+# Running:
+
+.......
+
+Finished in 0.027963s, 250.3308 runs/s, 679.4693 assertions/s.
+
+7 runs, 19 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 29024
+
+# Running:
+
+........
+
+Finished in 0.016127s, 496.0625 runs/s, 868.1094 assertions/s.
+
+8 runs, 14 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 7073
+
+# Running:
+
+..
+
+Finished in 0.000369s, 5420.0540 runs/s, 16260.1619 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 21805
+
+# Running:
+
+...
+
+Finished in 0.005956s, 503.6938 runs/s, 1007.3875 assertions/s.
+
+3 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 1487
+
+# Running:
+
+..
+
+Finished in 0.003540s, 564.9718 runs/s, 1694.9153 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 53908
+
+# Running:
+
+..
+
+Finished in 0.015690s, 127.4697 runs/s, 382.4092 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 53604
+
+# Running:
+
+.
+
+Finished in 0.022457s, 44.5295 runs/s, 89.0591 assertions/s.
+
+1 runs, 2 assertions, 0 failures, 0 errors, 0 skips
+ok  	github.com/fareedst/cln-zip/go/clnzip	(cached)
+?   	github.com/fareedst/cln-zip/go/cmd/clnzip	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/classify	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/cli	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/errors	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/fixtures	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/gitignore	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/plan	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/platform	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/prune	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/report	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/zipio	(cached)
+
+> @fareedst/cln-zip-ts@0.0.0 test
+> tsx --test $(find src -name '*.test.ts' | tr '\n' ' ')
+
+✔ public_library_exports (0.52275ms)
+✔ public_library_modules (5.318292ms)
+✔ hooks_receive_zip_result_without_reporter (42.083583ms)
+✔ hooks_entry_removed_dry_run (1.797166ms)
+✔ classifier_dir_nested_anywhere (1.610625ms)
+✔ classifier_dir_root_anchor (0.193041ms)
+✔ entry_decision_data_define (5.851542ms)
+✔ exclude_dir_nested_path_matches_anywhere (0.207333ms)
+✔ exclude_dir_nested_path_root_anchor (0.097ms)
+✔ exclude_file_nested_path_matches_anywhere (0.1095ms)
+✔ exclude_file_nested_path_root_anchor (0.0655ms)
+✔ invalid_exclude_patterns_are_rejected (0.14825ms)
+✔ nested_exclude_patterns_are_accepted (0.089709ms)
+✔ gitignore_merges_with_manual_excludes (0.422417ms)
+✔ parse_cli_requires_excludes (0.823ms)
+✔ parse_cli_requires_zip_paths (0.144ms)
+✔ plural_exclude_dirs_expands_to_singular (0.094417ms)
+✔ plural_group_ends_at_next_option (0.081125ms)
+✔ zips_option_collects_archives (0.367917ms)
+✔ plural_option_without_targets_raises (0.105042ms)
+✔ equals_form_is_rejected (0.0705ms)
+✔ bare_double_dash_ends_plural_group (0.063292ms)
+✔ parse_cli_show_unchanged_flag (0.242459ms)
+✔ color_tty_gating (0.156375ms)
+✔ help_color (0.639541ms)
+✔ gitignore_files_plural_loads_each_file (3.130083ms)
+✔ plural_options_end_to_end_prune (43.151916ms)
+▶ class_c_fixture_parity
+  ✔ mixed-entries-exclude-node-modules (28.010959ms)
+  ✔ nested-dir-prune-raw-bytes (30.383833ms)
+✔ class_c_fixture_parity (61.105583ms)
+✔ gitignore_escaped_comment_is_a_pattern (0.68125ms)
+✔ gitignore_map_files (0.169083ms)
+✔ gitignore_directory_rule (0.079ms)
+✔ gitignore_root_anchored_directory (0.966333ms)
+✔ gitignore_negation (0.155959ms)
+✔ gitignore_negation_cannot_reinclude_under_excluded_directory (0.166667ms)
+✔ gitignore_double_star_pattern (0.081541ms)
+✔ rewrite_plan_unchanged (6.556083ms)
+✔ rewrite_plan_changed (1.6805ms)
+▶ output_modes_darwin
+  ✔ dry_run_does_not_modify_archive (7.419875ms)
+  ✔ dry_run_matches_real_run (38.989958ms)
+  ✔ jsonl_events_parse (3.925416ms)
+  ✔ default_hides_unchanged_stdout (4.50025ms)
+  ✔ jsonl_omits_hidden_zip_result (29.032ms)
+✔ output_modes_darwin (85.040709ms)
+✔ metric_exclude_dir_nested_path_matches_anywhere (35.51825ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-gLDu3K/sample.zip: removed 1, kept 2
+✔ metric_exclude_dir_nested_path_root_anchor (39.349292ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-j1nXH5/sample.zip: removed 2, kept 2
+✔ metric_exclude_dir_removes_matching_components (20.072458ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-g6PKLZ/sample.zip: removed 2, kept 2
+✔ metric_exclude_dir_glob_removes_matching_components (10.652833ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-RDWXp0/sample.zip: removed 2, kept 2
+✔ metric_exclude_file_glob_removes_matching_leaf_files_only (11.010917ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-Ko4qgE/sample.zip: removed 2, kept 2
+✔ metric_exclude_file_removes_leaf_files_only (10.983ms)
+✔ metric_unchanged_archive_reports_without_rewrite (1.376958ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-5S8XVz/sample.zip: removed 1, kept 2
+✔ metric_gitignore_map_files (11.388584ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-YnHQ4r/sample.zip: removed 1, kept 1
+✔ metric_gitignore_directory_rule (11.063209ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-4W6c7B/sample.zip: removed 1, kept 2
+✔ metric_gitignore_negation (10.853583ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-1NLNDs/sample.zip: removed 1, kept 1
+✔ metric_build_pruned_archive (11.134875ms)
+✔ metric_validate_rewritten_archive (8.641791ms)
+✔ ts_scaffold_package_contract (0.585333ms)
+✔ ts_import_firewall_dirs (0.169875ms)
+ℹ tests 59
+ℹ suites 0
+ℹ pass 59
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 363.370375

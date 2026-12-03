@@ -1,0 +1,18 @@
+IMPL-CLN_ZIP_ARGV_PRESCAN_GO:
+  cross_references:
+    - "ARCH-CLN_ZIP_ARGV_PRESCAN_GO"
+    - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+  implementation_approach:
+    summary: "prescan.go extracts plural groups before parse."
+  name: "Go argv prescan"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_ARGV_PRESCAN_GO"
+    requirements:
+      - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+    tests:
+      - "go/internal/clnzip/cli/cli_test.go"

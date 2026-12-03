@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 
 # REQ-CLN_ZIP_HIDE_UNCHANGED
-# Assertions carry S-NN tags bound to IMPL-CLN_ZIP_ARCHIVE_PROBE behavior statements.
+# Assertions carry S-NN tags bound to IMPL-CLN_ZIP_ARCHIVE_PROBE_RUBY behavior statements.
 
 require "json"
 require "minitest/autorun"

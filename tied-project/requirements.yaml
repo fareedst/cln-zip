@@ -64,8 +64,8 @@ REQ-CLN_ZIP_HIDE_UNCHANGED:
       - "ARCH-CLN_ZIP_ARCHIVE_PROBE"
       - "ARCH-CLN_ZIP_REPORTER"
     implementation:
-      - "IMPL-CLN_ZIP_ARCHIVE_PROBE"
-      - "IMPL-CLN_ZIP_REPORTER"
+      - "IMPL-CLN_ZIP_ARCHIVE_PROBE_RUBY"
+      - "IMPL-CLN_ZIP_REPORTER_RUBY"
     tests:
       - "test/hide_unchanged_test.rb"
   validation_criteria:
@@ -83,9 +83,9 @@ REQ-CLN_ZIP_LIBRARY_API:
       - "ARCH-CLN_ZIP_LIBRARY_LAYOUT"
       - "ARCH-CLN_ZIP_PROCESS_HOOKS"
     implementation:
-      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER"
-      - "IMPL-CLN_ZIP_LIBRARY_LOAD"
-      - "IMPL-CLN_ZIP_PROCESS_HOOKS"
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY"
+      - "IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY"
+      - "IMPL-CLN_ZIP_PROCESS_HOOKS_RUBY"
     tests:
       - "test/entry_classifier_test.rb"
       - "test/library_load_test.rb"
@@ -119,10 +119,48 @@ REQ-CLN_ZIP_REJECT_UNSAFE_INPUT:
   name: "Reject unsafe ZIP inputs"
   priority: "P1"
   status: "Planned"
+REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B:
+  category: "Functional"
+  cross_references:
+    requirements:
+      - "REQ-CLN_ZIP_GO_SPINE"
+      - "REQ-CLN_ZIP_LIBRARY_API"
+      - "REQ-CLN_ZIP_TS_SPINE"
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  description: "Atomic TIED LEAP: brownfield unsuffixed Ruby IMPL-* migrate to IMPL-*_RUBY; behavioral ARCH remain unsuffixed where spine-neutral; split ARCH-CLN_ZIP_LIBRARY_LAYOUT into behavioral contract plus ARCH-CLN_ZIP_LIBRARY_LAYOUT_RUBY; complete composed_with triads with Go/TS. No product behavior change."
+  detail_file: "requirements/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B.yaml"
+  name: "Ruby implementation spine — Wave B _RUBY suffix"
+  priority: "P1"
+  related_requirements:
+    depends_on:
+      - "REQ-CLN_ZIP_GO_SPINE"
+      - "REQ-CLN_ZIP_TS_SPINE"
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  satisfaction_criteria:
+    - id: "S-WB-01"
+      metric: "verify_spines_unchanged"
+      text: "scripts/verify-spines.sh exits 0"
+    - id: "S-WB-02"
+      metric: "ruby_impl_ruby_suffix"
+      text: "All 11 brownfield IMPL-CLN_ZIP_* rows in implementation-decisions.yaml use *_RUBY keys with detail files"
+    - id: "S-WB-03"
+      metric: "stale_unsuffixed_refs_zero"
+      text: "Manifest deny-list rg clean (scripts/check-token-refs.sh or equivalent PLAN grep gate)"
+    - id: "S-WB-04"
+      metric: "tied_validate_consistency_project"
+      text: "Project-scoped tied_validate_consistency passes for indexes and detail after rename (inherited methodology gaps documented if unchanged)"
+  status: "Planned"
 REQ-CLN_ZIP_SAFE_REPLACE:
   category: "Non-Functional"
   description: "The rewritten archive is synced, reopened, and verified before an atomic rename replaces the original. Mode, owner, group, and mtime are preserved. The source is left untouched on failure."
   detail_file: "requirements/REQ-CLN_ZIP_SAFE_REPLACE.yaml"
   name: "Verified atomic archive replacement"
+  priority: "P1"
+  status: "Planned"
+REQ-CLN_ZIP_TS_SPINE:
+  category: "Functional"
+  description: "Active Node.js/TypeScript spine under ts/ with Class A parity to Ruby product tests and Go witnesses."
+  detail_file: "requirements/REQ-CLN_ZIP_TS_SPINE.yaml"
+  name: "TypeScript implementation spine"
   priority: "P1"
   status: "Planned"

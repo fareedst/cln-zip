@@ -1,15 +1,16 @@
 ARCH-CLN_ZIP_ZIP_IO_GO:
-  ARCH-CLN_ZIP_ZIP_IO_GO:
-    cross_references:
-      - "REQ-CLN_ZIP_GO_SPINE"
+  cross_references:
+    - "REQ-CLN_ZIP_GO_SPINE"
+    - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+    - "REQ-CLN_ZIP_SAFE_REPLACE"
+  decision: "Go zipio uses archive/zip OpenReader with CreateRaw and OpenRaw to copy local headers and compressed payloads without recompression; preserve archive comment."
+  name: "Go raw ZIP I/O"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_ZIP_IO_GO"
+    requirements:
       - "REQ-CLN_ZIP_PRUNE_ENTRIES"
       - "REQ-CLN_ZIP_SAFE_REPLACE"
-    decision: "Go pruner uses github.com/yeka/zip (or equivalent) to copy local headers and compressed payloads without recompression; preserve archive comment."
-    name: "Go raw ZIP I/O"
-    status: "Active"
-    traceability:
-      implementation:
-        - "IMPL-CLN_ZIP_ZIP_IO_GO"
-      requirements:
-        - "REQ-CLN_ZIP_PRUNE_ENTRIES"
-        - "REQ-CLN_ZIP_SAFE_REPLACE"
+    tests:
+      - "go/internal/clnzip/zipio/zipio_test.go"

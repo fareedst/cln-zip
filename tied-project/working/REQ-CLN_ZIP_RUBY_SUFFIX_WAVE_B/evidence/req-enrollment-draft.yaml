@@ -1,0 +1,37 @@
+# Draft only — enroll via build-plan slice enroll-req-wave-b (MCP tied_token_create_with_detail).
+# Maps S-WB-01..04 from test-strategy.md to future REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B detail.
+
+REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B:
+  category: "Functional"
+  name: "Ruby implementation spine — Wave B _RUBY suffix"
+  description: >
+    Atomic TIED LEAP: brownfield unsuffixed Ruby IMPL-* migrate to IMPL-*_RUBY;
+    behavioral ARCH remain unsuffixed where spine-neutral; split ARCH-CLN_ZIP_LIBRARY_LAYOUT
+  into behavioral contract plus ARCH-CLN_ZIP_LIBRARY_LAYOUT_RUBY; complete composed_with triads
+  with Go/TS. No product behavior change.
+  priority: "P1"
+  status: "Planned"
+  cross_references:
+    requirements:
+      - "REQ-CLN_ZIP_LIBRARY_API"
+      - "REQ-CLN_ZIP_GO_SPINE"
+      - "REQ-CLN_ZIP_TS_SPINE"
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  related_requirements:
+    depends_on:
+      - "REQ-CLN_ZIP_GO_SPINE"
+      - "REQ-CLN_ZIP_TS_SPINE"
+      - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  satisfaction_criteria:
+    - id: "S-WB-01"
+      metric: verify_spines_unchanged
+      text: "scripts/verify-spines.sh exits 0"
+    - id: "S-WB-02"
+      metric: ruby_impl_ruby_suffix
+      text: "All 11 brownfield IMPL-CLN_ZIP_* rows in implementation-decisions.yaml use *_RUBY keys with detail files"
+    - id: "S-WB-03"
+      metric: stale_unsuffixed_refs_zero
+      text: "Manifest deny-list rg clean (scripts/check-token-refs.sh or equivalent PLAN grep gate)"
+    - id: "S-WB-04"
+      metric: tied_validate_consistency_project
+      text: "Project-scoped tied_validate_consistency passes for indexes and detail after rename (inherited methodology gaps documented if unchanged)"

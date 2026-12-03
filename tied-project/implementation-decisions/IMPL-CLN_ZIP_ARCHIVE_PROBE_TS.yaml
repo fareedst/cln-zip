@@ -1,0 +1,19 @@
+IMPL-CLN_ZIP_ARCHIVE_PROBE_TS:
+  cross_references:
+    - "ARCH-CLN_ZIP_ARCHIVE_PROBE_TS"
+    - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+    - "REQ-CLN_ZIP_TS_SPINE"
+  implementation_approach:
+    summary: "plan/rewrite.ts read-only probe before flock."
+  name: "TypeScript archive probe"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_ARCHIVE_PROBE_RUBY"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_ARCHIVE_PROBE_TS"
+    requirements:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+    tests:
+      - "ts/src/internal/clnzip/plan/rewrite.test.ts"

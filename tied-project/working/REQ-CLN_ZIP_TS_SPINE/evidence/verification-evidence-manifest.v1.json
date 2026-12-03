@@ -1,0 +1,42 @@
+{
+  "schema_version": "verification-evidence-manifest.v1",
+  "run_id": "ts-spine-triple-verify-2026-12-03",
+  "commit": "6dd07d9",
+  "environment": {
+    "platform": "darwin",
+    "ruby": "3.3.3",
+    "go": "1.24.3",
+    "node": "26.13.0"
+  },
+  "command_results": [
+    {
+      "id": "triple-harness",
+      "command": ["scripts/verify-spines.sh"],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed",
+      "stdout_ref": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/verify-spines-stdout.txt"
+    },
+    {
+      "id": "ts-typecheck",
+      "command": ["npm", "run", "typecheck"],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip/ts",
+      "exit_code": 0,
+      "result": "passed",
+      "stdout_ref": "tied-project/working/REQ-CLN_ZIP_TS_SPINE/evidence/ts-typecheck.stdout.txt"
+    }
+  ],
+  "quality_rows": [],
+  "covered_tokens": [
+    "REQ-CLN_ZIP_TS_SPINE",
+    "ARCH-CLN_ZIP_ZIP_IO_TS",
+    "IMPL-CLN_ZIP_ZIP_IO_TS"
+  ],
+  "proof_boundaries": [
+    "scripts/verify-spines.sh: Ruby minitest + go test ./... + ts npm test (59 tests)",
+    "Class C: testdata/archives/ raw byte parity via TS class_c_fixture_parity",
+    "Pre-commit close-out: HEAD 6dd07d9 + working tree; sponsor traceable commit follows",
+    "S-TS-03: project REQ/ARCH/IMPL indexes valid; inherited REQ-TIED_QMM gap accepted per handoff",
+    "Manifest collected in workspace shell (MCP isolated runner lacks GOMODCACHE)"
+  ]
+}

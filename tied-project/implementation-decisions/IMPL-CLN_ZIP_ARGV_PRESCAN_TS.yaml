@@ -1,0 +1,19 @@
+IMPL-CLN_ZIP_ARGV_PRESCAN_TS:
+  cross_references:
+    - "ARCH-CLN_ZIP_ARGV_PRESCAN_TS"
+    - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+  implementation_approach:
+    summary: "cmd/clnzip/prescan.ts extracts plural groups before parse."
+  name: "TypeScript argv prescan"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_ARGV_PRESCAN_GO"
+      - "IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_ARGV_PRESCAN_TS"
+    requirements:
+      - "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+    tests:
+      - "ts/src/cmd/clnzip/cli.test.ts"

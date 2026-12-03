@@ -14,7 +14,7 @@
   "commit": "730fa4d",
   "covered_tokens": [
     "ARCH-CLN_ZIP_ARGV_PRESCAN",
-    "IMPL-CLN_ZIP_ARGV_PRESCAN",
+    "IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY",
     "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
   ],
   "environment": {

@@ -1,19 +1,24 @@
 ARCH-CLN_ZIP_LIBRARY_LAYOUT:
-  ARCH-CLN_ZIP_LIBRARY_LAYOUT:
-    cross_references:
+  cross_references:
+    - "REQ-CLN_ZIP_LIBRARY_API"
+    - "REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B"
+    - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+  decision: "Cross-spine embedder contract: each spine exposes a library entry surface satisfying REQ-CLN_ZIP_LIBRARY_API; per-language load order and directory mapping live in ARCH-CLN_ZIP_LIBRARY_LAYOUT_RUBY, ARCH-CLN_ZIP_LIBRARY_LAYOUT_GO, and ARCH-CLN_ZIP_LIBRARY_LAYOUT_TS."
+  implementation_approach:
+    details:
+      - "No gemspec in this REQ"
+      - "Ruby 3.3+"
+    summary: "Barrel lib/cln_zip.rb sets aliases."
+  name: "Library module layout (behavioral)"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_LIBRARY_LOAD_GO"
+      - "IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY"
+      - "IMPL-CLN_ZIP_LIBRARY_LOAD_TS"
+    requirements:
       - "REQ-CLN_ZIP_LIBRARY_API"
-    decision: "lib/cln_zip load order: errors, palette, reporter, exclude, gitignore, entry_signature, rewrite_plan, pruner, cli."
-    implementation_approach:
-      details:
-        - "No gemspec in this REQ"
-        - "Ruby 3.3+"
-      summary: "Barrel lib/cln_zip.rb sets aliases."
-    name: "Library module layout"
-    status: "Active"
-    traceability:
-      implementation:
-        - "IMPL-CLN_ZIP_LIBRARY_LOAD"
-      requirements:
-        - "REQ-CLN_ZIP_LIBRARY_API"
-      tests:
-        - "test/library_load_test.rb"
+    tests:
+      - "go/clnzip/clnzip_test.go"
+      - "test/library_load_test.rb"
+      - "ts/src/clnzip/clnzip.test.ts"

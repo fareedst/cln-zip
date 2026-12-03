@@ -1,0 +1,18 @@
+IMPL-CLN_ZIP_DRY_RUN_GO:
+  cross_references:
+    - "ARCH-CLN_ZIP_REPORTER_GO"
+    - "REQ-CLN_ZIP_OUTPUT_MODES"
+  implementation_approach:
+    summary: "prune dry-run branch skips install."
+  name: "Go dry-run"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_DRY_RUN_RUBY"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER_GO"
+    requirements:
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "go/internal/clnzip/prune/output_modes_test.go"

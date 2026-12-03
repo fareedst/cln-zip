@@ -1,0 +1,83 @@
+Run options: --seed 35293
+
+# Running:
+
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/d20261203-15817-xhv7r8/sample.zip: removed 1, kept 1
+......../var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/d20261203-15817-1vjy0s/sample.zip: removed 1, kept 1
+................
+
+Finished in 0.188498s, 127.3223 runs/s, 286.4752 assertions/s.
+
+24 runs, 54 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 22719
+
+# Running:
+
+.......
+
+Finished in 0.017907s, 390.9086 runs/s, 2457.1397 assertions/s.
+
+7 runs, 44 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 7004
+
+# Running:
+
+.......
+
+Finished in 0.027478s, 254.7493 runs/s, 691.4623 assertions/s.
+
+7 runs, 19 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 20144
+
+# Running:
+
+........
+
+Finished in 0.015459s, 517.4979 runs/s, 905.6213 assertions/s.
+
+8 runs, 14 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 22741
+
+# Running:
+
+..
+
+Finished in 0.000380s, 5263.1597 runs/s, 15789.4792 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 53070
+
+# Running:
+
+...
+
+Finished in 0.004076s, 736.0157 runs/s, 1472.0314 assertions/s.
+
+3 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 19801
+
+# Running:
+
+..
+
+Finished in 0.002854s, 700.7708 runs/s, 2102.3125 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 62487
+
+# Running:
+
+..
+
+Finished in 0.016572s, 120.6855 runs/s, 362.0565 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 30435
+
+# Running:
+
+.
+
+Finished in 0.017698s, 56.5036 runs/s, 113.0071 assertions/s.
+
+1 runs, 2 assertions, 0 failures, 0 errors, 0 skips

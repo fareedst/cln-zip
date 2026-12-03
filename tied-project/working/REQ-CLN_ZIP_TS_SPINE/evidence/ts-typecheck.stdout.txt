@@ -1,0 +1,4 @@
+
+> @fareedst/cln-zip-ts@0.0.0 typecheck
+> tsc -b
+

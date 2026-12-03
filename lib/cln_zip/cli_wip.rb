@@ -9,7 +9,7 @@ require_relative "pruner"
 
 module ClnZip
   module CLI
-    # [IMPL-CLN_ZIP_ARGV_PRESCAN] [ARCH-CLN_ZIP_ARGV_PRESCAN] [REQ-CLN_ZIP_MULTI_TARGET_OPTIONS]
+    # [IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY] [ARCH-CLN_ZIP_ARGV_PRESCAN] [REQ-CLN_ZIP_MULTI_TARGET_OPTIONS]
     MULTI_TARGET_OPTIONS = %w[--exclude-dirs --exclude-files --gitignore-files --zips].freeze
 
     ##

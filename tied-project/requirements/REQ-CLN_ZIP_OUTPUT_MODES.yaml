@@ -30,9 +30,9 @@ REQ-CLN_ZIP_OUTPUT_MODES:
     architecture:
       - "ARCH-CLN_ZIP_REPORTER"
     implementation:
-      - "IMPL-CLN_ZIP_COLOR"
-      - "IMPL-CLN_ZIP_DRY_RUN"
-      - "IMPL-CLN_ZIP_REPORTER"
+      - "IMPL-CLN_ZIP_COLOR_RUBY"
+      - "IMPL-CLN_ZIP_DRY_RUN_RUBY"
+      - "IMPL-CLN_ZIP_REPORTER_RUBY"
     tests:
       - "test/output_modes_test.rb"
   validation_criteria:

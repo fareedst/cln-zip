@@ -9,7 +9,7 @@ plan_phase: pre-implementation
 
 ## Plan execution steps
 
-- [x] **tied-records** (required): REQ-CLN_ZIP_OUTPUT_MODES, ARCH-CLN_ZIP_REPORTER, IMPL-CLN_ZIP_REPORTER, IMPL-CLN_ZIP_DRY_RUN, IMPL-CLN_ZIP_COLOR authored via tied-yaml MCP (build-plan, 2026-12-02). semantic-tokens.yaml not yet updated.
+- [x] **tied-records** (required): REQ-CLN_ZIP_OUTPUT_MODES, ARCH-CLN_ZIP_REPORTER, IMPL-CLN_ZIP_REPORTER_RUBY, IMPL-CLN_ZIP_DRY_RUN_RUBY, IMPL-CLN_ZIP_COLOR_RUBY authored via tied-yaml MCP (build-plan, 2026-12-02). semantic-tokens.yaml not yet updated.
 - [x] **impl-pseudocode** (required): essence_pseudocode for the three IMPL tokens, token comments on every block; pseudocode_validate ok for all three (build-plan, 2026-12-02)
 - [ ] **vocab** (required): tied-project/vocab/output-modes.md created and linked from routing.md
 - [ ] **red-tests** (required): test/output_modes_test.rb, failing before product code
@@ -28,7 +28,7 @@ plan_phase: pre-implementation
 - 2026-12-02 build-plan: `tied_adversarial_inquiry_run` (mode project, phase pre_implementation, advisory) ran with production_path cln-zip.rb and test_path test/output_modes_test.rb. ok: true, gate not blocking, verdict UNRESOLVED for all seven SC-OUT criteria (no implementation evidence yet). Run id output-modes-pre-impl-2026-12-02.
 - 2026-12-02 build-plan: gate re-run still allowed: false. Diagnostics unchanged: pending_required_step for gate-pseudocode-validation, risk-assessment, sub-adversarial-inquiry-pass; activation_pairing_incomplete; sub_stub_pending. Writing `completed` entries into the tracker did not clear them, so those entries were reverted. The mechanism that records step completion is not yet identified.
 - 2026-12-02 build-plan: `tied_checklist_activation_collect` (pre_implementation, run output-modes-pre-impl-2026-12-02) ok: true, 4 artifacts valid. Gate with full activation payload: activation_pairing cleared, identity mismatch cleared after passing the full artifact entries (first attempt trimmed identity fields and was refused).
-- 2026-12-02 build-plan: `pseudocode_analyze` (gate_mode) ok: true for IMPL-CLN_ZIP_REPORTER, IMPL-CLN_ZIP_DRY_RUN, IMPL-CLN_ZIP_COLOR, zero diagnostics. Limit: 36 statements across the three blocks are reported unsupported_syntax (prose-style lines), so static coverage is partial.
+- 2026-12-02 build-plan: `pseudocode_analyze` (gate_mode) ok: true for IMPL-CLN_ZIP_REPORTER_RUBY, IMPL-CLN_ZIP_DRY_RUN_RUBY, IMPL-CLN_ZIP_COLOR_RUBY, zero diagnostics. Limit: 36 statements across the three blocks are reported unsupported_syntax (prose-style lines), so static coverage is partial.
 - 2026-12-02 build-plan: tracker steps gate-pseudocode-validation, risk-assessment, sub-adversarial-inquiry-pass set to disposition completed with file_path evidence. Caveat: risk-assessment's charter-lane backlog task was not performed; no costly choices were open, so the backlog is empty.
 - 2026-12-02 build-plan: `tied_checklist_gate_validate` (pre_implementation) **allowed: true**, blocking false, no diagnostics.
 - 2026-12-02 build-plan RED: test/output_modes_test.rb bodies written (7 tests). All 7 failed for the missing feature (unknown keyword dry_run/jsonl, undefined color_enabled?/help_text). One fixture bug (StringIO wrapped in StringIO) was found and fixed before counting as RED.

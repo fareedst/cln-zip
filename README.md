@@ -95,11 +95,13 @@ ruby test/process_hooks_test.rb
 ruby test/class_c_fixtures_test.rb
 ```
 
-**Dual harness** (Ruby + Go, recommended before merge on macOS):
+**Tri-spine harness** (Ruby + Go + TypeScript, recommended before merge on macOS):
 
 ```bash
-scripts/verify-both.sh
+scripts/verify-spines.sh
 ```
+
+`scripts/verify-both.sh` delegates to `verify-spines.sh` for backward compatibility.
 
 ## TIED and agents
 

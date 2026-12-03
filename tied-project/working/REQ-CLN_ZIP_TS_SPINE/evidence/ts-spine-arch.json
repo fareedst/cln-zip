@@ -1,0 +1,137 @@
+[
+  {
+    "token": "ARCH-CLN_ZIP_ARCHIVE_PROBE_TS",
+    "index_record": {"name": "TypeScript archive probe layout", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["REQ-CLN_ZIP_TS_SPINE", "REQ-CLN_ZIP_HIDE_UNCHANGED"],
+      "decision": "ts/src/internal/clnzip/plan probe mirrors Ruby archive_rewrite_plan and Go RewritePlan before flock; skip lock when unchanged and hide_unchanged.",
+      "name": "TypeScript archive probe layout",
+      "status": "Planned",
+      "traceability": {
+        "implementation": ["IMPL-CLN_ZIP_ARCHIVE_PROBE_TS", "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_TS", "IMPL-CLN_ZIP_PRUNER_PIPELINE_TS"],
+        "requirements": ["REQ-CLN_ZIP_HIDE_UNCHANGED", "REQ-CLN_ZIP_LIBRARY_API"],
+        "tests": ["ts/src/internal/clnzip/plan/rewrite.test.ts", "ts/src/internal/clnzip/prune/pruner.test.ts"]
+      }
+    }
+  },
+  {
+    "token": "ARCH-CLN_ZIP_ARGV_PRESCAN_TS",
+    "index_record": {"name": "TypeScript argv prescan layout", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["REQ-CLN_ZIP_TS_SPINE", "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"],
+      "decision": "ts/src/cmd/clnzip prescan removes plural option groups before CLI flag parsing.",
+      "name": "TypeScript argv prescan layout",
+      "status": "Planned",
+      "traceability": {
+        "implementation": ["IMPL-CLN_ZIP_ARGV_PRESCAN_TS"],
+        "requirements": ["REQ-CLN_ZIP_MULTI_TARGET_OPTIONS", "REQ-CLN_ZIP_CLI_CONTRACT"],
+        "tests": ["ts/src/cmd/clnzip/cli.test.ts"]
+      }
+    }
+  },
+  {
+    "token": "ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS",
+    "index_record": {"name": "TypeScript gitignore engine layout", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["REQ-CLN_ZIP_TS_SPINE", "REQ-CLN_ZIP_GITIGNORE_RULES"],
+      "decision": "ts/src/internal/clnzip/gitignore implements GitignoreRuleSet with wildmatch and parent exclusion parity.",
+      "name": "TypeScript gitignore engine layout",
+      "status": "Planned",
+      "traceability": {
+        "implementation": ["IMPL-CLN_ZIP_GITIGNORE_ENGINE_TS"],
+        "requirements": ["REQ-CLN_ZIP_GITIGNORE_RULES"],
+        "tests": ["ts/src/internal/clnzip/gitignore/ruleset.test.ts"]
+      }
+    }
+  },
+  {
+    "token": "ARCH-CLN_ZIP_LIBRARY_LAYOUT_TS",
+    "index_record": {"name": "TypeScript library layout", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["REQ-CLN_ZIP_TS_SPINE", "REQ-CLN_ZIP_LIBRARY_API"],
+      "decision": "Embedder API under ts/src/clnzip; cmd/clnzip CLI; ts/src/internal/clnzip modules behind ESM import firewall.",
+      "name": "TypeScript library layout",
+      "status": "Planned",
+      "traceability": {
+        "implementation": ["IMPL-CLN_ZIP_LIBRARY_LOAD_TS"],
+        "requirements": ["REQ-CLN_ZIP_LIBRARY_API"],
+        "tests": ["ts/src/clnzip/clnzip.test.ts"]
+      }
+    }
+  },
+  {
+    "token": "ARCH-CLN_ZIP_MACOS_BOUNDARY_TS",
+    "index_record": {"name": "TypeScript macOS boundary layout", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["REQ-CLN_ZIP_TS_SPINE"],
+      "decision": "ts/src/internal/clnzip/platform enforces darwin runtime, spawn cp -p metadata install, and fs-ext flock around rewrite.",
+      "name": "TypeScript macOS boundary layout",
+      "status": "Planned",
+      "traceability": {
+        "implementation": ["IMPL-CLN_ZIP_MACOS_BOUNDARY_TS"],
+        "requirements": ["REQ-CLN_ZIP_SAFE_REPLACE", "REQ-CLN_ZIP_REJECT_UNSAFE_INPUT"],
+        "tests": ["ts/src/internal/clnzip/platform/", "ts/src/internal/clnzip/prune/pruner.test.ts"]
+      }
+    }
+  },
+  {
+    "token": "ARCH-CLN_ZIP_PROCESS_HOOKS_TS",
+    "index_record": {"name": "TypeScript process hooks layout", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["REQ-CLN_ZIP_TS_SPINE", "REQ-CLN_ZIP_LIBRARY_API"],
+      "decision": "ts/src/clnzip exposes optional hook callbacks for zip_result and entry events.",
+      "name": "TypeScript process hooks layout",
+      "status": "Planned",
+      "traceability": {
+        "implementation": ["IMPL-CLN_ZIP_PROCESS_HOOKS_TS"],
+        "requirements": ["REQ-CLN_ZIP_LIBRARY_API"],
+        "tests": ["ts/src/clnzip/clnzip.test.ts"]
+      }
+    }
+  },
+  {
+    "token": "ARCH-CLN_ZIP_PRUNER_PIPELINE_TS",
+    "index_record": {"name": "TypeScript pruner pipeline layout", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["REQ-CLN_ZIP_TS_SPINE", "REQ-CLN_ZIP_PRUNE_ENTRIES"],
+      "decision": "ts/src/internal/clnzip/prune orchestrates probe, lock, stage, validate, install per archive.",
+      "name": "TypeScript pruner pipeline layout",
+      "status": "Planned",
+      "traceability": {
+        "implementation": ["IMPL-CLN_ZIP_PRUNER_PIPELINE_TS", "IMPL-CLN_ZIP_ZIP_IO_TS"],
+        "requirements": ["REQ-CLN_ZIP_PRUNE_ENTRIES", "REQ-CLN_ZIP_SAFE_REPLACE"],
+        "tests": ["ts/src/internal/clnzip/prune/pruner.test.ts"]
+      }
+    }
+  },
+  {
+    "token": "ARCH-CLN_ZIP_REPORTER_TS",
+    "index_record": {"name": "TypeScript reporter layout", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["REQ-CLN_ZIP_TS_SPINE", "REQ-CLN_ZIP_OUTPUT_MODES", "REQ-CLN_ZIP_HIDE_UNCHANGED"],
+      "decision": "ts/src/internal/clnzip/report owns stdout/stderr, JSONL, color gating, and dry-run reporting.",
+      "name": "TypeScript reporter layout",
+      "status": "Planned",
+      "traceability": {
+        "implementation": ["IMPL-CLN_ZIP_REPORTER_TS", "IMPL-CLN_ZIP_COLOR_TS", "IMPL-CLN_ZIP_DRY_RUN_TS"],
+        "requirements": ["REQ-CLN_ZIP_OUTPUT_MODES", "REQ-CLN_ZIP_HIDE_UNCHANGED"],
+        "tests": ["ts/src/internal/clnzip/report/", "ts/src/internal/clnzip/prune/output_modes.test.ts"]
+      }
+    }
+  },
+  {
+    "token": "ARCH-CLN_ZIP_ZIP_IO_TS",
+    "index_record": {"name": "TypeScript raw ZIP I/O", "status": "Planned"},
+    "detail_record": {
+      "cross_references": ["REQ-CLN_ZIP_TS_SPINE", "REQ-CLN_ZIP_PRUNE_ENTRIES", "REQ-CLN_ZIP_SAFE_REPLACE"],
+      "decision": "TypeScript zipio uses yauzl for read and yazl for write with stored/raw entry copy so local headers and compressed payloads are preserved without recompression; preserve archive comment. Reject high-level rewrite writers until Class C fixtures pass.",
+      "name": "TypeScript raw ZIP I/O",
+      "status": "Planned",
+      "traceability": {
+        "implementation": ["IMPL-CLN_ZIP_ZIP_IO_TS"],
+        "requirements": ["REQ-CLN_ZIP_PRUNE_ENTRIES", "REQ-CLN_ZIP_SAFE_REPLACE"],
+        "tests": ["ts/src/internal/clnzip/zipio/zipio.test.ts", "ts/src/internal/clnzip/prune/pruner.test.ts"]
+      }
+    }
+  }
+]

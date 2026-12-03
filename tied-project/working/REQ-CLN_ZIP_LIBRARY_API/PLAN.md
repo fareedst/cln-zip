@@ -94,7 +94,7 @@ cln-zip.rb                  # require lib/cln_zip; ClnZip::CLI.run if $PROGRAM_N
 | --- | --- |
 | REQ | `REQ-CLN_ZIP_LIBRARY_API` |
 | ARCH | `ARCH-CLN_ZIP_LIBRARY_LAYOUT`, `ARCH-CLN_ZIP_PROCESS_HOOKS` |
-| IMPL | `IMPL-CLN_ZIP_LIBRARY_LOAD`, `IMPL-CLN_ZIP_ENTRY_CLASSIFIER`, `IMPL-CLN_ZIP_PROCESS_HOOKS` |
+| IMPL | `IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY`, `IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY`, `IMPL-CLN_ZIP_PROCESS_HOOKS_RUBY` |
 
 Vocab: [`tied-project/vocab/library-api.md`](../../vocab/library-api.md) — entry classifier, rewrite plan, process hook, harness, barrel alias.
 

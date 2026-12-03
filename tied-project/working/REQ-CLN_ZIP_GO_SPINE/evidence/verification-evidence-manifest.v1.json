@@ -1,7 +1,7 @@
 {
   "schema_version": "verification-evidence-manifest.v1",
   "run_id": "go-spine-dual-verify-2026-12-03",
-  "commit": "8015a7abe3b60a65f6c2d881ca5f4d2412594fd7",
+  "commit": "6dd07d9",
   "environment": {
     "go": "1.22+",
     "ruby": "3.3.3",
@@ -26,6 +26,6 @@
   "proof_boundaries": [
     "scripts/verify-both.sh: Ruby minitest battery + go test ./... including Class C fixtures",
     "Class C: testdata/archives/ byte or signature-level raw parity vs Ruby golden",
-    "Uncommitted Go tree since checkpoint 8015a7a; manifest records harness green on disk"
+    "Post-commit 6dd07d9; scripts/verify-both.sh green at close-out"
   ]
 }

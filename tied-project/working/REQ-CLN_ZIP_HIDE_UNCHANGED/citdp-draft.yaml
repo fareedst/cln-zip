@@ -3,14 +3,14 @@ CITDP-REQ-CLN_ZIP_HIDE_UNCHANGED:
     current_behavior: "Every input ZIP is processed through with_locked_source. When no entry is removed, the tool still takes an exclusive lock and prints a green summary line with (unchanged) on stdout."
     desired_behavior: "By default, when no entry would be removed, skip the exclusive lock and rewrite path, omit per-archive success output, and count the archive in run_summary.skipped_unchanged (JSONL). --show-unchanged restores the (unchanged) line and JSONL zip_result for unchanged archives."
     non_goals:
-      - "Heuristic skip without reading the ZIP central directory"
       - "--show-unchanged= forms"
-      - "Changing exit codes"
       - "Changing exclude matching or rewrite semantics for changed archives"
+      - "Changing exit codes"
+      - "Heuristic skip without reading the ZIP central directory"
     success_criteria:
-      - "SC-HIDE-01..06 tests in test/hide_unchanged_test.rb pass"
       - "All existing tests pass with the legacy unchanged test updated to use show_unchanged"
       - "Manual batch run on hl7receiver-*.zip shows output only for archives that remove entries"
+      - "SC-HIDE-01..06 tests in test/hide_unchanged_test.rb pass"
     unchanged_behavior: "Rewrite, safety checks on the changed-archive path, dry-run and JSONL for changed archives, exit codes, and exclude/gitignore matching."
   completion_criteria:
     activation:
@@ -45,17 +45,17 @@ CITDP-REQ-CLN_ZIP_HIDE_UNCHANGED:
       - "flock spy is unit-test scoped; no CI batch over sponsor backup paths"
       - "Hidden unchanged path skips writable checks in with_locked_source by design"
   impact_analysis:
-    impl_inventory_notes: "IMPL-CLN_ZIP_ARCHIVE_PROBE, IMPL-CLN_ZIP_REPORTER (extend)"
+    impl_inventory_notes: "IMPL-CLN_ZIP_ARCHIVE_PROBE_RUBY, IMPL-CLN_ZIP_REPORTER_RUBY (extend)"
     modules_or_boundaries: "cln-zip.rb: analyze_archive, prune_file, build_pruned_archive, Reporter#result, Reporter#summary, ZipTreePruner#prune_files, build_option_parser, parse_cli, main"
     tied_tokens_affected:
       - "ARCH-CLN_ZIP_REPORTER"
-      - "IMPL-CLN_ZIP_REPORTER"
+      - "IMPL-CLN_ZIP_REPORTER_RUBY"
       - "REQ-CLN_ZIP_CLI_CONTRACT"
       - "REQ-CLN_ZIP_OUTPUT_MODES"
     tied_tokens_new:
-      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
       - "ARCH-CLN_ZIP_ARCHIVE_PROBE"
-      - "IMPL-CLN_ZIP_ARCHIVE_PROBE"
+      - "IMPL-CLN_ZIP_ARCHIVE_PROBE_RUBY"
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
   leap_feedback:
     divergences_from_analysis: "none yet"
     record_status: "draft"
@@ -72,10 +72,10 @@ CITDP-REQ-CLN_ZIP_HIDE_UNCHANGED:
       assurance_profile: "baseline-functional"
       close_out_inquiry_waiver: null
       counterexamples:
-        - "Unchanged archive with encryption must error even when hidden"
-        - "Mixed batch must not print unchanged paths on default stdout"
         - "Changed archive must still flock and rewrite"
+        - "Mixed batch must not print unchanged paths on default stdout"
         - "show_unchanged must emit zip_result in JSONL for unchanged archives"
+        - "Unchanged archive with encryption must error even when hidden"
       depth_change_waiver: null
       depth_tier: "integrated"
       disconfirming_observations:
@@ -102,8 +102,8 @@ CITDP-REQ-CLN_ZIP_HIDE_UNCHANGED:
       - "Default silence breaks scripts grepping (unchanged); mitigated by --show-unchanged and help text"
       - "OUTPUT_MODES assumed byte-identical default output for all archives; only unchanged case changes"
     scenarios:
-      - "Single unchanged ZIP default: empty stdout"
       - "--show-unchanged on single unchanged: (unchanged) line"
+      - "Single unchanged ZIP default: empty stdout"
       - "Two ZIPs one changed one not: one line"
   tdd_sequence:
     summary: "RED in hide_unchanged_test.rb then analyze_archive + reporter gating + CLI; regress full suite"

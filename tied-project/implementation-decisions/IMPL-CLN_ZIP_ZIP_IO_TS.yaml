@@ -1,0 +1,26 @@
+IMPL-CLN_ZIP_ZIP_IO_TS:
+  cross_references:
+    - "ARCH-CLN_ZIP_ZIP_IO_TS"
+    - "REQ-CLN_ZIP_TS_SPINE"
+  implementation_approach:
+    summary: "zipio/rawcopy.ts via yauzl read and yazl stored/raw entry copy."
+  metadata:
+    last_updated:
+      author: "build-plan"
+      date: "2026-12-03"
+      reason: "zip-io-ts-arch-pseudocode slice"
+  name: "TypeScript raw ZIP copy"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE_RUBY"
+      - "IMPL-CLN_ZIP_ZIP_IO_GO"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_ZIP_IO_TS"
+    requirements:
+      - "REQ-CLN_ZIP_SAFE_REPLACE"
+      - "REQ-CLN_ZIP_TS_SPINE"
+    tests:
+      - "ts/src/internal/clnzip/prune/pruner.test.ts"
+      - "ts/src/internal/clnzip/zipio/zipio.test.ts"

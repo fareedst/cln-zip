@@ -1,0 +1,19 @@
+ARCH-CLN_ZIP_REPORTER_TS:
+  cross_references:
+    - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+    - "REQ-CLN_ZIP_OUTPUT_MODES"
+    - "REQ-CLN_ZIP_TS_SPINE"
+  decision: "ts/src/internal/clnzip/report owns stdout/stderr, JSONL, color gating, and dry-run reporting."
+  name: "TypeScript reporter layout"
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_COLOR_TS"
+      - "IMPL-CLN_ZIP_DRY_RUN_TS"
+      - "IMPL-CLN_ZIP_REPORTER_TS"
+    requirements:
+      - "REQ-CLN_ZIP_HIDE_UNCHANGED"
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "ts/src/internal/clnzip/prune/output_modes.test.ts"
+      - "ts/src/internal/clnzip/report/"

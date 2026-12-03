@@ -1,0 +1,19 @@
+IMPL-CLN_ZIP_COLOR_TS:
+  cross_references:
+    - "ARCH-CLN_ZIP_REPORTER_TS"
+    - "REQ-CLN_ZIP_OUTPUT_MODES"
+  implementation_approach:
+    summary: "report/color.ts and palette.ts ANSI gating."
+  name: "TypeScript color palette"
+  related_decisions:
+    composed_with:
+      - "IMPL-CLN_ZIP_COLOR_GO"
+      - "IMPL-CLN_ZIP_COLOR_RUBY"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER_TS"
+    requirements:
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+    tests:
+      - "ts/src/internal/clnzip/prune/output_modes.test.ts"
