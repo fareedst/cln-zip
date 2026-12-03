@@ -1,0 +1,48 @@
+{
+  "command_results": [
+    {
+      "command": "ruby test/cln_zip_test.rb",
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "diagnostics": [
+        "32 runs, 68 assertions, 0 failures, 0 errors, 0 skips"
+      ],
+      "exit_code": 0,
+      "id": "unit-tests-full-suite",
+      "result": "passed"
+    }
+  ],
+  "commit": "8e9d26d",
+  "covered_tokens": [
+    "ARCH-CLN_ZIP_ARGV_PRESCAN",
+    "IMPL-CLN_ZIP_ARGV_PRESCAN",
+    "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
+  ],
+  "environment": {
+    "platform": "darwin arm64",
+    "ruby": "3.0.3",
+    "rubyzip": "installed"
+  },
+  "human_decisions": {
+    "references": [],
+    "stored_separately": true
+  },
+  "proof_boundaries": [
+    "Unit tests and one manual CLI run cover the plural option behavior",
+    "Multi-ZIP runs with --zips are covered by unit tests only",
+    "Adversarial findings (17 reliability, 60 completeness) unresolved; recorded as residual risk"
+  ],
+  "quality_rows": [
+    {
+      "applicability": "applicable",
+      "attribute": "baseline-functional",
+      "command_or_test": "test_plural_exclude_dirs_expands_to_singular, test_plural_group_ends_at_next_option, test_zips_option_collects_archives, test_plural_option_without_targets_raises, test_equals_form_is_rejected, test_bare_double_dash_ends_plural_group, test_gitignore_files_plural_loads_each_file, test_plural_options_end_to_end_prune",
+      "evidence_method": "unit test",
+      "id": "QR-MULTI-TARGET-OPTIONS",
+      "limitation": "one ZIP per end-to-end test",
+      "rationale": "Plural options accept multiple targets up to the next option; singular behavior unchanged",
+      "result": "passed"
+    }
+  ],
+  "run_id": "multi-target-verify-2026-12-03",
+  "schema_version": "verification-evidence-manifest.v1"
+}
