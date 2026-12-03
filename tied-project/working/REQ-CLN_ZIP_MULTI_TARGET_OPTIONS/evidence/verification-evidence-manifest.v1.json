@@ -11,7 +11,7 @@
       "result": "passed"
     }
   ],
-  "commit": "8e9d26d",
+  "commit": "730fa4d",
   "covered_tokens": [
     "ARCH-CLN_ZIP_ARGV_PRESCAN",
     "IMPL-CLN_ZIP_ARGV_PRESCAN",
@@ -23,13 +23,16 @@
     "rubyzip": "installed"
   },
   "human_decisions": {
-    "references": [],
+    "references": [
+      "finding-ledger.jsonl: 12 accepted dispositions for out-of-scope reliability findings (sponsor: Fareed Stevenson, expiry 2027-12-31)"
+    ],
     "stored_separately": true
   },
   "proof_boundaries": [
     "Unit tests and one manual CLI run cover the plural option behavior",
     "Multi-ZIP runs with --zips are covered by unit tests only",
-    "Adversarial findings (17 reliability, 60 completeness) unresolved; recorded as residual risk"
+    "Adversarial inquiry: 6 spec statements S-01..S-06 bound to tagged tests; 3 informational kind-label findings (S-02, S-06) advisory",
+    "12 reliability findings on singular-option and gitignore tests accepted as out of scope, expiry 2027-12-31"
   ],
   "quality_rows": [
     {
@@ -43,6 +46,6 @@
       "result": "passed"
     }
   ],
-  "run_id": "multi-target-verify-2026-12-03",
+  "run_id": "multi-target-verify-tagged2-2026-12-03",
   "schema_version": "verification-evidence-manifest.v1"
 }

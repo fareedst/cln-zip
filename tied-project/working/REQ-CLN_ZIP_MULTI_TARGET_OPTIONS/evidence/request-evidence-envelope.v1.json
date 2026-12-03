@@ -12,6 +12,28 @@
       "status": "present"
     },
     {
+      "content_hash": "sha256:23b10eb9875f5d66fc1cfb9e8b6fac092406a5fa725bc1948b55291f34e91e8f",
+      "kind": "adversarial_inquiry_obligation",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-close_out/run-multi-target-own-file-2026-12-03/obligation-report.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-report.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:363858cdc9b67af7048f40d1df992ba5360cd6dec70725a3877852f159e100e4",
+      "kind": "adversarial_inquiry_provenance",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-close_out/run-multi-target-close-out-2026-12-03/evidence-provenance.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "provenance_identity"
+      ],
+      "schema_version": "adversarial-inquiry-provenance.v1",
+      "status": "present"
+    },
+    {
       "content_hash": "sha256:3f9a544a71a948de0598e1db55bb38fcc27878ac02ae9b9034ae462acb850fb3",
       "kind": "adversarial_inquiry_obligation",
       "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-pre_implementation/run-multi-target-pre-impl-2026-12-03/obligation-report.json",
@@ -20,6 +42,17 @@
         "gate_decision_only"
       ],
       "schema_version": "adversarial-inquiry-report.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:4a8799618a01748332b45487e623275b61b7f4d9d32d601af736c21aafa1b079",
+      "kind": "adversarial_inquiry_gate",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-close_out/run-multi-target-own-file-2026-12-03/gate-result.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-gate.v1",
       "status": "present"
     },
     {
@@ -75,6 +108,17 @@
         "gate_decision_only"
       ],
       "schema_version": "adversarial-inquiry-finding.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:b750adbba7e6a15aa30f5813331583a8ef1c532ebe25183359ddd2f51c56f3ff",
+      "kind": "adversarial_inquiry_gate",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-close_out/run-multi-target-close-out-2026-12-03/gate-result.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-gate.v1",
       "status": "present"
     },
     {
@@ -146,6 +190,17 @@
     {
       "content_hash": "sha256:dcf625c1b2f8401677bac7694b27ad0bbc4f835986a0b8ff4651fb786eefd464",
       "kind": "adversarial_inquiry_ledger",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-close_out/run-multi-target-close-out-2026-12-03/finding-ledger.jsonl",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-finding.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:dcf625c1b2f8401677bac7694b27ad0bbc4f835986a0b8ff4651fb786eefd464",
+      "kind": "adversarial_inquiry_ledger",
       "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-verification/run-multi-target-verify-tagged2-2026-12-03/finding-ledger.jsonl",
       "phase": "verification",
       "proof_boundaries": [
@@ -166,6 +221,17 @@
       "status": "present"
     },
     {
+      "content_hash": "sha256:efcaae7b1478e56e93e4e2b3e53b2bbe2baa435c97d5c8844d6ac2773a0c26a2",
+      "kind": "adversarial_inquiry_provenance",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-close_out/run-multi-target-own-file-2026-12-03/evidence-provenance.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "provenance_identity"
+      ],
+      "schema_version": "adversarial-inquiry-provenance.v1",
+      "status": "present"
+    },
+    {
       "content_hash": "sha256:f00fe84a7428943d86f67ebf2c7a17206875aed9336d0030deee94b9dc6cbe76",
       "kind": "adversarial_inquiry_provenance",
       "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-verification/run-multi-target-verify-tagged2-2026-12-03/evidence-provenance.json",
@@ -179,12 +245,34 @@
     {
       "content_hash": "sha256:f7cfcb257261fd80c21b09d5c0e562a39990bd5d2fa15eeca1a9310a1f60d514",
       "kind": "adversarial_inquiry_obligation",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-close_out/run-multi-target-close-out-2026-12-03/obligation-report.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-report.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:f7cfcb257261fd80c21b09d5c0e562a39990bd5d2fa15eeca1a9310a1f60d514",
+      "kind": "adversarial_inquiry_obligation",
       "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-verification/run-multi-target-verify-tagged2-2026-12-03/obligation-report.json",
       "phase": "verification",
       "proof_boundaries": [
         "gate_decision_only"
       ],
       "schema_version": "adversarial-inquiry-report.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:ff5fabdd2bf74fcbe4b8e29beec20f1aa2155914febc05aa64dfe67840074016",
+      "kind": "adversarial_inquiry_ledger",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-close_out/run-multi-target-own-file-2026-12-03/finding-ledger.jsonl",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "adversarial-inquiry-finding.v1",
       "status": "present"
     }
   ],
@@ -195,9 +283,9 @@
     "tracker_path": null
   },
   "envelope_meta": {
-    "generated_at": "2026-12-03T04:21:55.343Z",
+    "generated_at": "2026-12-03T04:31:54.720Z",
     "generator": "request_evidence_envelope_patch",
-    "revision": 17
+    "revision": 25
   },
   "gaps": [
     {
@@ -217,6 +305,18 @@
     "request_token": "REQ-CLN_ZIP_MULTI_TARGET_OPTIONS"
   },
   "runs": [
+    {
+      "generator": "tied_adversarial_inquiry_run",
+      "phase": "close_out",
+      "run_id": "multi-target-close-out-2026-12-03",
+      "started_at": null
+    },
+    {
+      "generator": "tied_adversarial_inquiry_run",
+      "phase": "close_out",
+      "run_id": "multi-target-own-file-2026-12-03",
+      "started_at": null
+    },
     {
       "generator": "tied_adversarial_inquiry_run",
       "phase": "pre_implementation",

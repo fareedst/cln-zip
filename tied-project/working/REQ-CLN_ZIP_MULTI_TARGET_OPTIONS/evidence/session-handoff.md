@@ -22,6 +22,9 @@ date: 2026-12-03
 - 2026-12-03 build-plan: pseudocode written, RED tests, implementation, 32 runs 0 failures
 - Deviation: RED written before pre_implementation gate (recorded in CITDP leap_feedback)
 - 2026-12-03 close-out: blocked. commit skipped.
+- 2026-12-03 close-out (second attempt): gate allowed false. Blockers: activation_pairing_incomplete (no close-out-phase inquiry run), pending_required_step:traceable-commit, hydration_envelope_gaps_missing. commit skipped.
+- 2026-12-03 close-out (third attempt): close-out-phase inquiry multi-target-close-out-2026-12-03 run; same 14 findings accepted (sponsor Fareed Stevenson, expiry 2027-12-31). Activation pairing now satisfied. Gate allowed false: warn_not_success (inquiry verdict UNRELIABLE), pending_required_step:traceable-commit. commit skipped.
+- 2026-12-03 verification: inquiry run multi-target-verify-tagged2-2026-12-03; 12 out-of-scope reliability and 2 informational findings accepted (sponsor Fareed Stevenson, expiry 2027-12-31). Verification gate allowed true. tied_verify refused: warn_not_success (inquiry verdict UNRELIABLE) and missing_completion_activation.
 
 ## Close-out blockers
 

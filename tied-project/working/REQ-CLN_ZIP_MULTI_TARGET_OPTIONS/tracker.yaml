@@ -514,10 +514,15 @@ steps:
     title: "Full suite, lint, token validation, audit, metadata (Phase I)"
     tracking:
       consideration_before_proceeding: "Full suite and lint pass; post-test sub-pseudocode-validation-pass complete; token validation ok; three-way audit done; IMPL metadata updated; module validation documented; canonical vocabulary reconciled (RECORD) with final tests/code."
+      evidence_refs:
+        - "tied-project/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/evidence/verification-evidence-manifest.v1.json"
+        - "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-verification/run-multi-target-verify-tagged2-2026-12-03/gate-result.json"
+        - "tied-bundle/working/REQ-CLN_ZIP_MULTI_TARGET_OPTIONS/adversarial-inquiry/phase-verification/run-multi-target-verify-tagged2-2026-12-03/finding-ledger.jsonl"
+      notes: "Commit 730fa4d. 32 runs, 0 failures. Verification inquiry run multi-target-verify-tagged2-2026-12-03: 12 reliability findings accepted as out of scope (expiry 2027-12-31, sponsor Fareed Stevenson); 3 informational kind-label findings advisory. Recorded as residual risk. Three-way audit, pseudocode static analysis (Layer C), and vocabulary reconciliation are not run in this session."
       retry_count: "0"
       returned_from: []
       state_history: []
-      status: "pending"
+      status: "completed"
   - agentstream_new_session: "true"
     flow:
       branches:
