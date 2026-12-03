@@ -1,0 +1,53 @@
+{
+  "schema_version": "verification-evidence-manifest.v1",
+  "run_id": "wave-b-close-out-2026-12-03",
+  "commit": "7d9e59c",
+  "environment": {
+    "platform": "darwin"
+  },
+  "command_results": [
+    {
+      "id": "verify-spines",
+      "command": ["scripts/verify-spines.sh"],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed",
+      "stdout_ref": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/verify-spines-stdout.txt"
+    },
+    {
+      "id": "check-token-refs",
+      "command": ["scripts/check-token-refs.sh"],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed"
+    }
+  ],
+  "quality_rows": [
+    {
+      "id": "S-WB-01",
+      "attribute": "regression",
+      "applicability": "applicable",
+      "rationale": "Tri-spine harness unchanged behavior",
+      "evidence_method": "command",
+      "result": "passed"
+    },
+    {
+      "id": "S-WB-03",
+      "attribute": "traceability",
+      "applicability": "applicable",
+      "rationale": "No stale brownfield IMPL keys in product tree",
+      "evidence_method": "command",
+      "result": "passed"
+    }
+  ],
+  "covered_tokens": [
+    "REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B",
+    "ARCH-CLN_ZIP_LIBRARY_LAYOUT_RUBY",
+    "IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY"
+  ],
+  "proof_boundaries": [
+    "TIED token migration only; no new Ruby tests",
+    "Feature commit d440a2d; close-out evidence at 7d9e59c",
+    "Inherited REQ-TIED_QMM methodology gap waived per PLAN §10"
+  ]
+}

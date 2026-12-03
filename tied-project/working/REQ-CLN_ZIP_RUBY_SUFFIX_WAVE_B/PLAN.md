@@ -113,3 +113,9 @@ flowchart TB
 22. **LIBRARY_LAYOUT split** — Sponsor sign-off outline: [evidence/library-layout-split-spec.md](evidence/library-layout-split-spec.md); behavioral vs `_RUBY` field targets locked.
 23. **`check-token-refs.sh`** — argv/exit contract: [evidence/check-token-refs-script-spec.md](evidence/check-token-refs-script-spec.md); optional until `grep-stale-tokens` slice.
 24. **Plan quiescence** — No open refine ambiguity; Jev/DAE adjuncts skipped (PLAN § Refine summary); **`@build-plan`** is next with `enroll-req-wave-b`.
+
+## Close-out (2026-12-03)
+
+- **REQ status:** Implemented (`tied_verify` @ `7d9e59c`)
+- **Commits:** `d440a2d` (feature), `7d9e59c` (SHA evidence)
+- **Adjuncts:** Jev/DAE skipped

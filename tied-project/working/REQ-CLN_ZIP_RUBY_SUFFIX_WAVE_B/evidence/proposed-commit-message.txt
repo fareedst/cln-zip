@@ -1,0 +1,4 @@
+chore: REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B close-out evidence
+
+Envelope, verification manifest, not-applicable receipt, git hygiene receipt.
+REQ status → Implemented via tied_verify @ 7d9e59c.

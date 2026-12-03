@@ -1,36 +1,69 @@
 {
   "artifacts": [
     {
-      "content_hash": "sha256:0fd17dbe8db9c0b5a8491036b88dd000ab30475c6baae08b7b58d9acbb553597",
-      "kind": "checklist_gate_receipt",
-      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/gates/pre_implementation-2026-12-03T19-56-30-782Z.json",
-      "phase": "pre_implementation",
+      "content_hash": "sha256:040d62d42819e94bd64fa6c916115d5c84f7826dbc74530b49bb4e12c6d4bb17",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/token-rename-manifest.md",
+      "phase": null,
       "proof_boundaries": [
-        "gate_decision_only"
+        "discovery_only"
       ],
-      "schema_version": "checklist-gate-receipt.v1",
+      "schema_version": null,
       "status": "present"
     },
     {
-      "content_hash": "sha256:277ea5c37c01ee437949f1651cc4ccf05232ffadc956a1ebcff0ef9281bb86d8",
-      "kind": "checklist_gate_receipt",
-      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/gates/pre_implementation-2026-12-03T19-44-40-762Z.json",
-      "phase": "pre_implementation",
+      "content_hash": "sha256:232d7241b37b448cabbb307961eab6228ce5216fbb034572ee0d94833896bff7",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/traceable-commit-evidence.md",
+      "phase": null,
       "proof_boundaries": [
-        "gate_decision_only"
+        "discovery_only"
       ],
-      "schema_version": "checklist-gate-receipt.v1",
+      "schema_version": null,
       "status": "present"
     },
     {
-      "content_hash": "sha256:7a7fe30f35fb1efbae53e0a2cef8b9f9bb15198da9f758a38ec606a8aed945b1",
-      "kind": "checklist_gate_receipt",
-      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/gates/pre_implementation-2026-12-03T19-44-31-495Z.json",
-      "phase": "pre_implementation",
+      "content_hash": "sha256:2c56b48cb76ab3d9559d1cfba2e2b0fe396d138d3e11363b3e6d642d9d09f745",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/req-enrollment-draft.yaml",
+      "phase": null,
       "proof_boundaries": [
-        "gate_decision_only"
+        "discovery_only"
       ],
-      "schema_version": "checklist-gate-receipt.v1",
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:3316a2481aee68ac1e9628cf331f2eedda0efe0dc5840184ae5fe3b3df6dfe87",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/library-layout-split-spec.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:50fe84fb0ee80377e7e923b2daa1542590a5df521d56f15ba0a02dd21fd2083d",
+      "kind": "request_evidence_envelope",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/request-evidence-envelope.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "request-evidence-envelope.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:71ef93709b8d22d790ea70aa01e79995a2fafd2e0d84cfa1d0d6b5805da92079",
+      "kind": "not_applicable_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/not-applicable-receipt.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "not-applicable-receipt.v1",
       "status": "present"
     },
     {
@@ -56,31 +89,9 @@
       "status": "present"
     },
     {
-      "content_hash": "sha256:c6ed87fc1e763813bf7933161c4f8aa7e6ce7c61e988f071c617e3548300e12b",
-      "kind": "checklist_gate_receipt",
-      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/gates/pre_implementation-2026-12-03T19-47-34-009Z.json",
-      "phase": "pre_implementation",
-      "proof_boundaries": [
-        "gate_decision_only"
-      ],
-      "schema_version": "checklist-gate-receipt.v1",
-      "status": "present"
-    },
-    {
-      "content_hash": "sha256:dc5063dc77405fcfa61d702ed99546bff9d70de19bf42813d3b6fb0802ca5fa4",
-      "kind": "checklist_gate_receipt",
-      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/gates/verification-2026-12-03T22-12-01-503Z.json",
-      "phase": "verification",
-      "proof_boundaries": [
-        "gate_decision_only"
-      ],
-      "schema_version": "checklist-gate-receipt.v1",
-      "status": "present"
-    },
-    {
-      "content_hash": "sha256:dd1edca02b91e8285f44f1f7811484d5980f5a17245df56bab06e6db0db65343",
+      "content_hash": "sha256:a7c6032ac475139137b2d4189ca8c1fb460cd385c42d11a60d79a00b6d200347",
       "kind": "unknown",
-      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/token-rename-manifest.md",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/check-token-refs-script-spec.md",
       "phase": null,
       "proof_boundaries": [
         "discovery_only"
@@ -89,9 +100,64 @@
       "status": "present"
     },
     {
-      "content_hash": "sha256:f89e5a5b4b5040b34ee99335a46ca8d310a8ead04c0e1b50d051ffd24889019c",
+      "content_hash": "sha256:a8b51d49fbd0e71fdb834f4f986745556afd06af92e3a5651f4ceccbd3ae9af5",
+      "kind": "verification_evidence_manifest",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/verification-evidence-manifest.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "verification-evidence-manifest.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:ae5142c8e822c87cc2c038842415da0795964eab818a8bc172290f353d0f5a2b",
       "kind": "unknown",
       "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:b99398714b4ec0899459784ed23c7078626a30334faf6ff2aa8528c6faa07a35",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/verify-spines-stdout.txt",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:dbd48820ff9cdb1f8d1a4880768d925ca674d3155cab0cf82cb8d4d055771137",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/leap-proposal-wave-b.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:e1007006253f2435ffbdba63ba3f874019bf70a5365ac57621111a7d0b13a905",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/composed-with-retarget-manifest.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:fdc626707b81841053242cd3dfc9fbfd0a6a046c2185321b8ff969bca888cf0e",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B/evidence/impact-discovery-notes.md",
       "phase": null,
       "proof_boundaries": [
         "discovery_only"
@@ -107,46 +173,18 @@
     "tracker_path": null
   },
   "envelope_meta": {
-    "generated_at": "2026-12-03T22:12:01.506Z",
-    "generator": "request_evidence_envelope_patch",
-    "revision": 5
+    "generated_at": "2026-12-03T22:27:51.190Z",
+    "generator": "request_evidence_envelope_build",
+    "revision": 1
   },
-  "gaps": [
-    {
-      "artifact_kind": "evidence_chain_profile",
-      "code": "expected_artifact_missing",
-      "detail": "Integrated depth expects evidence-chain-profile artifact",
-      "phase": null,
-      "severity": "error",
-      "source": "profile-cross-link"
-    }
-  ],
+  "gaps": [],
   "identity": {
-    "depth_tier": "integrated",
+    "depth_tier": "minimal",
     "gate_policy": "advisory",
     "methodology_snapshot_id": "4.3.0",
     "project_id": "b0755ab15bb01d0e",
     "request_token": "REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B"
   },
-  "runs": [
-    {
-      "generator": "persistGateDecisionReceipt",
-      "phase": "pre_implementation",
-      "run_id": "wave-b-pre-impl-2026-12-03",
-      "started_at": null
-    },
-    {
-      "generator": "persistGateDecisionReceipt",
-      "phase": "pre_implementation",
-      "run_id": "wave-b-pre-impl-2026-12-03-r2",
-      "started_at": null
-    },
-    {
-      "generator": "persistGateDecisionReceipt",
-      "phase": "pre_implementation",
-      "run_id": "wave-b-pre-impl-refine2-2026-12-03",
-      "started_at": null
-    }
-  ],
+  "runs": [],
   "schema_version": "request-evidence-envelope.v1"
 }

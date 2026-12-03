@@ -149,7 +149,7 @@ REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B:
     - id: "S-WB-04"
       metric: "tied_validate_consistency_project"
       text: "Project-scoped tied_validate_consistency passes for indexes and detail after rename (inherited methodology gaps documented if unchanged)"
-  status: "Planned"
+  status: "Implemented"
 REQ-CLN_ZIP_SAFE_REPLACE:
   category: "Non-Functional"
   description: "The rewritten archive is synced, reopened, and verified before an atomic rename replaces the original. Mode, owner, group, and mtime are preserved. The source is left untouched on failure."
