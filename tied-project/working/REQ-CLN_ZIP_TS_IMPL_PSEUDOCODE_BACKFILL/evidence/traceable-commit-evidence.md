@@ -28,6 +28,11 @@ Immature-client deferral: no new domain terms beyond existing multi-language glo
 
 N/A — no `tied_feedback` receipt this pass.
 
+## Commit
+
+- SHA: `5bab09e`
+- Message: `evidence/proposed-commit-message.txt` (header + body)
+
 ## Excluded drift
 
 `.claude/`, `notes/`, root `working/` not in REQ staging map.

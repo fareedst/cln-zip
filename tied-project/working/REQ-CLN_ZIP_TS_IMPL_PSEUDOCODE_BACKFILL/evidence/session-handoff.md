@@ -29,10 +29,11 @@ date: 2026-12-03
 
 - [x] **enroll-req** through **three-way-ts-tests**
 - [x] **verify-close** — gates, envelope, REQ → Implemented
+- [x] **traceable-commit** — `5bab09e`
 
 ### Changelog (this REQ)
 
-- 2026-12-03 **close-out:** verification + close_out gates allowed; envelope rebuilt (minimal); CHANGELOG entry; hygiene receipt; **traceable commit deferred** (staging map in `proposed-commit-message.txt`).
+- 2026-12-03 **close-out:** verification + close_out gates allowed; envelope ok; CHANGELOG + hygiene receipt; traceable commit **`5bab09e`**.
 - 2026-12-03 **build-plan:** pseudo-code sidecars + harness green.
 
 ## Completion signals
@@ -41,11 +42,11 @@ date: 2026-12-03
 | --- | --- |
 | Machine `close_out` | **done** — `gates/close_out-2026-12-04T00-21-35-929Z.json` |
 | Process contract | **done** — envelope `fail_on_error_gaps: true` → ok |
-| Ledger / commit | **pending** — sponsor: `git add` per proposed-commit-message + commit (no push unless asked) |
+| Ledger / commit | **done** — `5bab09e` |
 
 ## Do next
 
-Stage and commit per [`evidence/proposed-commit-message.txt`](evidence/proposed-commit-message.txt), or ask for a traceable commit in chat.
+Optional: `git push` when sponsor asks. Inherited `tied_validate_consistency` methodology gaps remain waived per PLAN.
 
 ## Constraints
 
