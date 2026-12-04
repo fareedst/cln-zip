@@ -3,6 +3,7 @@ IMPL-CLN_ZIP_ZIP_IO_TS:
     - "ARCH-CLN_ZIP_ZIP_IO_TS"
     - "REQ-CLN_ZIP_TS_SPINE"
   implementation_approach:
+    essence_pseudocode_path: "implementation-decisions/IMPL-CLN_ZIP_ZIP_IO_TS-pseudocode.md"
     summary: "zipio/rawcopy.ts via yauzl read and yazl stored/raw entry copy."
   metadata:
     last_updated:
@@ -14,7 +15,7 @@ IMPL-CLN_ZIP_ZIP_IO_TS:
     composed_with:
       - "IMPL-CLN_ZIP_PRUNER_PIPELINE_RUBY"
       - "IMPL-CLN_ZIP_ZIP_IO_GO"
-  status: "Planned"
+  status: "Active"
   traceability:
     architecture:
       - "ARCH-CLN_ZIP_ZIP_IO_TS"
@@ -22,5 +23,5 @@ IMPL-CLN_ZIP_ZIP_IO_TS:
       - "REQ-CLN_ZIP_SAFE_REPLACE"
       - "REQ-CLN_ZIP_TS_SPINE"
     tests:
-      - "ts/src/internal/clnzip/prune/pruner.test.ts"
-      - "ts/src/internal/clnzip/zipio/zipio.test.ts"
+      - "ts/src/internal/prune/pruner.test.ts"
+      - "ts/src/internal/zipio/zipio.test.ts"

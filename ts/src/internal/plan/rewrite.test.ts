@@ -4,6 +4,7 @@ import { mustNewClassifier } from "../classify/classifier.js";
 import { writeTestZip } from "../testutil/zip.js";
 import { buildWithClassifier } from "./rewrite.js";
 
+// [IMPL-CLN_ZIP_ARCHIVE_PROBE_TS] [ARCH-CLN_ZIP_ARCHIVE_PROBE_TS] [REQ-CLN_ZIP_HIDE_UNCHANGED] How: lstat source; readZipMetadata; classifier.prune per name; changed false when removed count zero.
 // metric: rewrite_plan_unchanged
 test("rewrite_plan_unchanged", async () => {
   const zipPath = await writeTestZip({ "keep.txt": "k" });

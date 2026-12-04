@@ -43,6 +43,7 @@ test("parse_cli_requires_zip_paths", () => {
   );
 });
 
+// [IMPL-CLN_ZIP_ARGV_PRESCAN_TS] [ARCH-CLN_ZIP_ARGV_PRESCAN_TS] [REQ-CLN_ZIP_MULTI_TARGET_OPTIONS] How: scan argv; plural flag consumes targets until next option or --.
 // metric: plural_exclude_dirs_expands_to_singular
 test("plural_exclude_dirs_expands_to_singular", () => {
   const { stdout, stderr } = buffers();

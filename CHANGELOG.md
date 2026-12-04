@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 — REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL close-out
+
+Brownfield LEAP: full `essence_pseudocode` sidecars for all twelve `IMPL-*_TS` tokens, `essence_pseudocode_path` wiring, repaired `traceability.tests` paths, and three-way block-lead comments in TS tests. Verification: `verify-spines.sh` + pseudocode gates (no runtime change).
+
 ## 2026-12-03 — REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B close-out
 
 Wave B `_RUBY` LEAP: 11 Ruby IMPL suffixed, `ARCH-CLN_ZIP_LIBRARY_LAYOUT` split, `composed_with` triads, `scripts/check-token-refs.sh`. Bundled with TypeScript tri-spine (`REQ-CLN_ZIP_TS_SPINE`) at `d440a2d`. Verification: `verify-spines` + stale-token gate.

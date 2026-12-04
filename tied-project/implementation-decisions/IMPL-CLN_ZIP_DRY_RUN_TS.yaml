@@ -3,17 +3,18 @@ IMPL-CLN_ZIP_DRY_RUN_TS:
     - "ARCH-CLN_ZIP_REPORTER_TS"
     - "REQ-CLN_ZIP_OUTPUT_MODES"
   implementation_approach:
+    essence_pseudocode_path: "implementation-decisions/IMPL-CLN_ZIP_DRY_RUN_TS-pseudocode.md"
     summary: "prune dry-run branch skips install."
   name: "TypeScript dry-run"
   related_decisions:
     composed_with:
       - "IMPL-CLN_ZIP_DRY_RUN_GO"
       - "IMPL-CLN_ZIP_DRY_RUN_RUBY"
-  status: "Planned"
+  status: "Active"
   traceability:
     architecture:
       - "ARCH-CLN_ZIP_REPORTER_TS"
     requirements:
       - "REQ-CLN_ZIP_OUTPUT_MODES"
     tests:
-      - "ts/src/internal/clnzip/prune/output_modes.test.ts"
+      - "ts/src/internal/prune/output_modes.test.ts"

@@ -3,17 +3,18 @@ IMPL-CLN_ZIP_GITIGNORE_ENGINE_TS:
     - "ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS"
     - "REQ-CLN_ZIP_GITIGNORE_RULES"
   implementation_approach:
-    summary: "gitignore/ruleset.ts loads and matches rules."
+    essence_pseudocode_path: "implementation-decisions/IMPL-CLN_ZIP_GITIGNORE_ENGINE_TS-pseudocode.md"
+    summary: "gitignore RuleSet load and ignored()."
   name: "TypeScript gitignore engine"
   related_decisions:
     composed_with:
       - "IMPL-CLN_ZIP_GITIGNORE_ENGINE_GO"
       - "IMPL-CLN_ZIP_GITIGNORE_ENGINE_RUBY"
-  status: "Planned"
+  status: "Active"
   traceability:
     architecture:
       - "ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS"
     requirements:
       - "REQ-CLN_ZIP_GITIGNORE_RULES"
     tests:
-      - "ts/src/internal/clnzip/gitignore/ruleset.test.ts"
+      - "ts/src/internal/gitignore/ruleset.test.ts"

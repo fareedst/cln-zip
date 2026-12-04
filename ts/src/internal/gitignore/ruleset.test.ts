@@ -19,6 +19,7 @@ function assertIgnored(
   assert.equal(got, want, entry);
 }
 
+// [IMPL-CLN_ZIP_GITIGNORE_ENGINE_TS] [ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS] [REQ-CLN_ZIP_GITIGNORE_RULES] How: pathsToCheck ladder; last matching rule wins negation.
 // metric: gitignore_escaped_comment_is_a_pattern
 test("gitignore_escaped_comment_is_a_pattern", () => {
   const rs = newRuleSet();

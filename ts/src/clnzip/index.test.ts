@@ -17,6 +17,7 @@ import {
   type EntryDecision,
 } from "./index.js";
 
+// [IMPL-CLN_ZIP_LIBRARY_LOAD_TS] [ARCH-CLN_ZIP_LIBRARY_LAYOUT_TS] [REQ-CLN_ZIP_LIBRARY_API] How: map PrunerConfig to internal newZipTreePruner; optional silentReporter.
 // metric: public_library_exports
 test("public_library_exports", () => {
   const _p: ZipTreePruner | null = null;
@@ -44,6 +45,7 @@ test("public_library_modules", async () => {
   assert.ok(decisions.length > 0);
 });
 
+// [IMPL-CLN_ZIP_PROCESS_HOOKS_TS] [ARCH-CLN_ZIP_PROCESS_HOOKS_TS] [REQ-CLN_ZIP_LIBRARY_API] How: ZipTreePruner emit calls optional onEvent with typed payload.
 // metric: hooks_receive_zip_result_without_reporter
 test("hooks_receive_zip_result_without_reporter", async (t) => {
   if (process.platform !== "darwin") {

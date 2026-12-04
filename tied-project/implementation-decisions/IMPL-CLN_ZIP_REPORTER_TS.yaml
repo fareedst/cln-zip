@@ -3,13 +3,14 @@ IMPL-CLN_ZIP_REPORTER_TS:
     - "ARCH-CLN_ZIP_REPORTER_TS"
     - "REQ-CLN_ZIP_OUTPUT_MODES"
   implementation_approach:
+    essence_pseudocode_path: "implementation-decisions/IMPL-CLN_ZIP_REPORTER_TS-pseudocode.md"
     summary: "report/reporter.ts formats text and JSONL output."
   name: "TypeScript reporter"
   related_decisions:
     composed_with:
       - "IMPL-CLN_ZIP_REPORTER_GO"
       - "IMPL-CLN_ZIP_REPORTER_RUBY"
-  status: "Planned"
+  status: "Active"
   traceability:
     architecture:
       - "ARCH-CLN_ZIP_REPORTER_TS"
@@ -17,4 +18,4 @@ IMPL-CLN_ZIP_REPORTER_TS:
       - "REQ-CLN_ZIP_HIDE_UNCHANGED"
       - "REQ-CLN_ZIP_OUTPUT_MODES"
     tests:
-      - "ts/src/internal/clnzip/prune/output_modes.test.ts"
+      - "ts/src/internal/prune/output_modes.test.ts"

@@ -157,6 +157,12 @@ REQ-CLN_ZIP_SAFE_REPLACE:
   name: "Verified atomic archive replacement"
   priority: "P1"
   status: "Planned"
+REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL:
+  category: "Process"
+  detail_file: "requirements/REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL.yaml"
+  name: "TypeScript IMPL pseudo-code backfill"
+  priority: "P2"
+  status: "Implemented"
 REQ-CLN_ZIP_TS_SPINE:
   category: "Functional"
   description: "Active Node.js/TypeScript spine under ts/ with Class A parity to Ruby product tests and Go witnesses."

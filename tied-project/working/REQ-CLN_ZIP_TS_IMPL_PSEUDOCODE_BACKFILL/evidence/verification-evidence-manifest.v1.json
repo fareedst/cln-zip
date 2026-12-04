@@ -1,0 +1,57 @@
+{
+  "schema_version": "verification-evidence-manifest.v1",
+  "run_id": "tspc-close-out-2026-12-03",
+  "commit": "pending-close-out",
+  "environment": {
+    "platform": "darwin"
+  },
+  "command_results": [
+    {
+      "id": "verify-spines",
+      "command": ["scripts/verify-spines.sh"],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed",
+      "stdout_ref": "tied-project/working/REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL/evidence/verify-spines-stdout.txt"
+    }
+  ],
+  "quality_rows": [
+    {
+      "id": "S-TSPC-03",
+      "attribute": "regression",
+      "applicability": "applicable",
+      "rationale": "No product behavior change; tri-spine harness",
+      "evidence_method": "command",
+      "result": "passed"
+    },
+    {
+      "id": "S-TSPC-02",
+      "attribute": "pseudocode_gates",
+      "applicability": "applicable",
+      "rationale": "All twelve IMPL-*_TS pseudocode_validate gate_mode true",
+      "evidence_method": "file",
+      "result": "passed",
+      "stdout_ref": "tied-project/working/REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL/evidence/pseudocode-gate-summary.md"
+    }
+  ],
+  "covered_tokens": [
+    "REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL",
+    "IMPL-CLN_ZIP_ARCHIVE_PROBE_TS",
+    "IMPL-CLN_ZIP_ARGV_PRESCAN_TS",
+    "IMPL-CLN_ZIP_COLOR_TS",
+    "IMPL-CLN_ZIP_DRY_RUN_TS",
+    "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_TS",
+    "IMPL-CLN_ZIP_GITIGNORE_ENGINE_TS",
+    "IMPL-CLN_ZIP_LIBRARY_LOAD_TS",
+    "IMPL-CLN_ZIP_MACOS_BOUNDARY_TS",
+    "IMPL-CLN_ZIP_PROCESS_HOOKS_TS",
+    "IMPL-CLN_ZIP_PRUNER_PIPELINE_TS",
+    "IMPL-CLN_ZIP_REPORTER_TS",
+    "IMPL-CLN_ZIP_ZIP_IO_TS"
+  ],
+  "proof_boundaries": [
+    "TIED pseudo-code and comment-only test edits",
+    "Inherited REQ-TIED_QMM consistency gap waived per PLAN",
+    "Pseudocode consistency parser quirks on two IMPLs documented"
+  ]
+}

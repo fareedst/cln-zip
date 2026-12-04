@@ -44,6 +44,7 @@ async function pruneWithGitignore(
   await pruner.pruneFiles([zipPath]);
 }
 
+// [IMPL-CLN_ZIP_PRUNER_PIPELINE_TS] [ARCH-CLN_ZIP_PRUNER_PIPELINE_TS] [REQ-CLN_ZIP_PRUNE_ENTRIES] How: dedupe realpaths; per file pruneFile; summary; throw if failures.
 // metric: exclude_dir_nested_path_matches_anywhere
 test(
   "metric_exclude_dir_nested_path_matches_anywhere",

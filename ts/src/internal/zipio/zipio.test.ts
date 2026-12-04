@@ -33,6 +33,7 @@ async function writePair(
   });
 }
 
+// [IMPL-CLN_ZIP_ZIP_IO_TS] [ARCH-CLN_ZIP_ZIP_IO_TS] [REQ-CLN_ZIP_SAFE_REPLACE] How: yauzl openRead; for each kept entry yazl addReadStream with same compressed size and CRC; no deflate recompression.
 test(
   "metric_validate_rewritten_archive",
   { skip: !darwin },

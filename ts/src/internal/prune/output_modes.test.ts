@@ -26,6 +26,7 @@ test("output_modes_darwin", async (t) => {
   if (process.platform !== "darwin") {
     t.skip("macOS pruner");
   }
+  // [IMPL-CLN_ZIP_DRY_RUN_TS] [ARCH-CLN_ZIP_REPORTER_TS] [REQ-CLN_ZIP_OUTPUT_MODES] How: after BUILD_REWRITE_PLAN when changed true and dryRun true report only without lock or staging.
   await t.test("dry_run_does_not_modify_archive", async () => {
     const dir = await mkdtemp(path.join(tmpdir(), "clnzip-out-"));
     const zipPath = path.join(dir, "sample.zip");

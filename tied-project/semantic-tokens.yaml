@@ -136,6 +136,9 @@ REQ-CLN_ZIP_LIBRARY_API:
 REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B:
   category: "requirement"
   description: "Wave B Ruby IMPL _RUBY suffix LEAP"
+REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL:
+  category: "requirement"
+  description: "LEAP TypeScript IMPL essence_pseudocode sidecars and three-way alignment"
 REQ-CLN_ZIP_TS_SPINE:
   category: "requirement"
   description: "TypeScript implementation spine with Ruby/Go parity"

@@ -1,0 +1,19 @@
+docs(tied): TS IMPL pseudo-code backfill (REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL)
+
+LEAP essence_pseudocode sidecars for all twelve IMPL-*_TS tokens, wire
+essence_pseudocode_path, repair traceability.tests paths, and three-way
+block-lead comments in TS tests. No product behavior change.
+
+REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL · S-TSPC-01..04
+Gates: verification + close_out allowed; envelope ok (minimal depth)
+
+Staging map:
+- tied-project/requirements.yaml + requirements/REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL.yaml
+- tied-project/semantic-tokens.yaml
+- tied-project/implementation-decisions/IMPL-CLN_ZIP_*_TS.yaml (12)
+- tied-project/implementation-decisions/IMPL-CLN_ZIP_*_TS-pseudocode.md (11 new)
+- ts/src/**/**.test.ts (block-lead comments)
+- tied-project/working/REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL/
+- CHANGELOG.md
+
+Upstream feedback capture: N/A (no MCP feedback receipt this pass).

@@ -3,13 +3,14 @@ IMPL-CLN_ZIP_PRUNER_PIPELINE_TS:
     - "ARCH-CLN_ZIP_PRUNER_PIPELINE_TS"
     - "REQ-CLN_ZIP_PRUNE_ENTRIES"
   implementation_approach:
-    summary: "prune/pruner.ts orchestrates per-archive rewrite."
+    essence_pseudocode_path: "implementation-decisions/IMPL-CLN_ZIP_PRUNER_PIPELINE_TS-pseudocode.md"
+    summary: "prune/pruner.ts ZipTreePruner pipeline."
   name: "TypeScript pruner pipeline"
   related_decisions:
     composed_with:
       - "IMPL-CLN_ZIP_PRUNER_PIPELINE_GO"
       - "IMPL-CLN_ZIP_PRUNER_PIPELINE_RUBY"
-  status: "Planned"
+  status: "Active"
   traceability:
     architecture:
       - "ARCH-CLN_ZIP_PRUNER_PIPELINE_TS"
@@ -17,4 +18,4 @@ IMPL-CLN_ZIP_PRUNER_PIPELINE_TS:
       - "REQ-CLN_ZIP_PRUNE_ENTRIES"
       - "REQ-CLN_ZIP_SAFE_REPLACE"
     tests:
-      - "ts/src/internal/clnzip/prune/pruner.test.ts"
+      - "ts/src/internal/prune/pruner.test.ts"

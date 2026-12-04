@@ -1,0 +1,95 @@
+CITDP-REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL:
+  change_definition:
+    current_behavior: "TypeScript spine code and tests are green; twelve IMPL-*_TS YAML records exist with summary only; one pseudo-code sidecar (ZIP_IO) is orphaned (no essence_pseudocode_path); CITDP TS spine listed Author TS pseudo-code before RED as unmet debt."
+    desired_behavior: "Every IMPL-*_TS has Grammar-Version v2 essence_pseudocode sidecar with token comments, wired path in detail YAML, pseudocode gates clean, three-way block-leads in cited tests; traceability.tests paths match disk; verify-spines still green."
+    non_goals:
+      - "Product behavior or API change"
+      - "Ruby or Go pseudo-code rewrites"
+      - "New REQ tokens per observable behavior"
+      - "npm publish"
+      - "Methodology edits under tied-bundle/"
+    success_criteria:
+      - "S-TSPC-01..04 per evidence/req-enrollment-draft.yaml"
+      - "impl-pseudocode-manifest.md twelve rows satisfied"
+      - "traceability-path-repair.md applied"
+      - "scripts/verify-spines.sh exits 0"
+    unchanged_behavior: "All observable CLI, library, prune, output semantics witnessed by existing tri-spine tests."
+    runtime_notes: "No runtime version changes."
+  completion_criteria:
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "Not yet run"
+  evidence:
+    command_seq:
+      - "scripts/verify-spines.sh"
+    manifest_reference: "~"
+    proof_boundaries:
+      - "Comment-only test/production edits for three-way"
+      - "TIED YAML and pseudo-code sidecars primary deliverable"
+      - "No new cross-language executable harness"
+  impact_analysis:
+    async_in_scope: true
+    modules_or_boundaries: "tied-project/implementation-decisions/*_TS*, tied-project/requirements/, ts/**/*.test.ts (comments), ts/src (comment block-leads only)"
+    impl_inventory_notes: "12 IMPL-*_TS; REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL new"
+    tied_tokens_affected: "All IMPL-CLN_ZIP_*_TS detail YAML; optional status promotion"
+    tied_tokens_new:
+      - "REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL"
+  leap_feedback:
+    divergences_from_analysis: "TS spine built code-first; this REQ reverses stack for TS IMPL layer only"
+    record_status: "draft"
+    tied_stack_updates_required:
+      - "Author missing TS sidecars LEAP from ts/src"
+      - "Repair stale traceability.tests paths"
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL"
+    recorded_at: "2026-12-03"
+    title: "TypeScript IMPL essence_pseudocode LEAP backfill"
+  risk_analysis:
+    abuse_cases:
+      - "Pseudo-code documents behavior tests do not cover"
+      - "Thin copy from Ruby without Node async semantics"
+      - "Wrong test path blocks three-way audit"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "Pseudo-code PRE/POST contradicts green ts test assertions"
+        - "essence_pseudocode_path missing while sidecar on disk"
+      depth_tier: "minimal"
+      depth_change_waiver: null
+      disconfirming_observations:
+        - "pseudocode_analyze gate_mode true fails after LEAP"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "tied-project/working/REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL/PLAN.md"
+        - "tied-project/working/REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL/evidence/impl-pseudocode-manifest.md"
+        - "tied-project/working/REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL/evidence/impact-discovery-notes.md"
+        - "tied-project/working/REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL/evidence/not-applicable-adversarial-pre-implementation.md"
+        - "tied-bundle/docs/multi-language-client-implementation.md"
+        - "tied-project/working/REQ-CLN_ZIP_TS_SPINE/citdp-draft.yaml"
+      falsification_questions:
+        - "Does any sidecar block lack a test block-lead where tests exist?"
+        - "Does verify-spines fail after comment-only edits?"
+      gate_policy: "advisory"
+      integrated_waiver: null
+      not_applicable_policy:
+        sub-adversarial-inquiry-pass: "Traceability-only; harness + pseudocode gates suffice at minimal depth"
+      prior_depth_tier: null
+      rationale: "Post-build LEAP; falsification via pseudocode_validate vs shipped code"
+      research_profile: "integrated-agent"
+    technical_risks:
+      - id: "stale-traceability-paths"
+        severity: "medium"
+        mitigation: "repair-ts-traceability-paths slice before three-way"
+      - id: "async-catalog-gaps"
+        severity: "low"
+        mitigation: "async_in_scope true; catalog in gate-pseudocode slice"

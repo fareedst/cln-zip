@@ -1,0 +1,30 @@
+REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL:
+  REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL:
+    category: "Process"
+    cross_references:
+      requirements:
+        - "REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B"
+        - "REQ-CLN_ZIP_TS_SPINE"
+        - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+    description: "LEAP full essence_pseudocode sidecars for all IMPL-CLN_ZIP_*_TS, wire paths, validate pseudo-code, three-way test block-leads; no product behavior change."
+    name: "TypeScript IMPL pseudo-code backfill"
+    priority: "P2"
+    related_requirements:
+      depends_on:
+        - "REQ-CLN_ZIP_RUBY_SUFFIX_WAVE_B"
+        - "REQ-CLN_ZIP_TS_SPINE"
+        - "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+    satisfaction_criteria:
+      - id: "S-TSPC-01"
+        metric: "ts_impl_sidecar_paths"
+        text: "Every IMPL-CLN_ZIP_*_TS detail has essence_pseudocode_path pointing at existing sidecar file"
+      - id: "S-TSPC-02"
+        metric: "ts_impl_pseudocode_gates"
+        text: "pseudocode_validate and pseudocode_analyze gate_mode true clean for all twelve TS IMPLs in manifest"
+      - id: "S-TSPC-03"
+        metric: "verify_spines_script"
+        text: "scripts/verify-spines.sh exits 0 after backfill"
+      - id: "S-TSPC-04"
+        metric: "ts_three_way_block_leads"
+        text: "Testable Active pseudo-code blocks have literal block-lead comments in cited traceability.tests files"
+    status: "Planned"

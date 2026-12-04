@@ -4,17 +4,18 @@ IMPL-CLN_ZIP_LIBRARY_LOAD_TS:
     - "REQ-CLN_ZIP_LIBRARY_API"
     - "REQ-CLN_ZIP_TS_SPINE"
   implementation_approach:
+    essence_pseudocode_path: "implementation-decisions/IMPL-CLN_ZIP_LIBRARY_LOAD_TS-pseudocode.md"
     summary: "ts/src/clnzip exports classifier, pruner, and hook types."
   name: "TypeScript library load"
   related_decisions:
     composed_with:
       - "IMPL-CLN_ZIP_LIBRARY_LOAD_GO"
       - "IMPL-CLN_ZIP_LIBRARY_LOAD_RUBY"
-  status: "Planned"
+  status: "Active"
   traceability:
     architecture:
       - "ARCH-CLN_ZIP_LIBRARY_LAYOUT_TS"
     requirements:
       - "REQ-CLN_ZIP_LIBRARY_API"
     tests:
-      - "ts/src/clnzip/clnzip.test.ts"
+      - "ts/src/clnzip/index.test.ts"

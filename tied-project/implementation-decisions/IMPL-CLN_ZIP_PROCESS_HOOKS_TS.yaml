@@ -3,17 +3,18 @@ IMPL-CLN_ZIP_PROCESS_HOOKS_TS:
     - "ARCH-CLN_ZIP_PROCESS_HOOKS_TS"
     - "REQ-CLN_ZIP_LIBRARY_API"
   implementation_approach:
-    summary: "clnzip and prune/events.ts deliver hook events."
+    essence_pseudocode_path: "implementation-decisions/IMPL-CLN_ZIP_PROCESS_HOOKS_TS-pseudocode.md"
+    summary: "onEvent ProcessEvent hooks on library pruner."
   name: "TypeScript process hooks"
   related_decisions:
     composed_with:
       - "IMPL-CLN_ZIP_PROCESS_HOOKS_GO"
       - "IMPL-CLN_ZIP_PROCESS_HOOKS_RUBY"
-  status: "Planned"
+  status: "Active"
   traceability:
     architecture:
       - "ARCH-CLN_ZIP_PROCESS_HOOKS_TS"
     requirements:
       - "REQ-CLN_ZIP_LIBRARY_API"
     tests:
-      - "ts/src/clnzip/clnzip.test.ts"
+      - "ts/src/clnzip/index.test.ts"

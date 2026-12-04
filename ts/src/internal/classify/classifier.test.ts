@@ -12,6 +12,7 @@ function buildGitignore(...lines: string[]) {
   return rs;
 }
 
+// [IMPL-CLN_ZIP_ENTRY_CLASSIFIER_TS] [ARCH-CLN_ZIP_ARCHIVE_PROBE_TS] [REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS] How: manual exclude-dirs subsequence, exclude-files suffix, then gitignore evaluator.
 // metric: classifier_dir_nested_anywhere
 test("classifier_dir_nested_anywhere", () => {
   const c = mustNewClassifier(["b/c"], [], null);

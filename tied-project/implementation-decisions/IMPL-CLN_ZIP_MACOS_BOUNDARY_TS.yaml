@@ -2,17 +2,18 @@ IMPL-CLN_ZIP_MACOS_BOUNDARY_TS:
   cross_references:
     - "ARCH-CLN_ZIP_MACOS_BOUNDARY_TS"
   implementation_approach:
-    summary: "platform/runtime.ts, install.ts, lock.ts with fs-ext."
+    essence_pseudocode_path: "implementation-decisions/IMPL-CLN_ZIP_MACOS_BOUNDARY_TS-pseudocode.md"
+    summary: "platform/lock.ts exclusive flock and writability."
   name: "TypeScript macOS boundary"
   related_decisions:
     composed_with:
       - "IMPL-CLN_ZIP_MACOS_BOUNDARY_GO"
       - "IMPL-CLN_ZIP_MACOS_BOUNDARY_RUBY"
-  status: "Planned"
+  status: "Active"
   traceability:
     architecture:
       - "ARCH-CLN_ZIP_MACOS_BOUNDARY_TS"
     requirements:
       - "REQ-CLN_ZIP_SAFE_REPLACE"
     tests:
-      - "ts/src/internal/clnzip/prune/pruner.test.ts"
+      - "ts/src/internal/prune/pruner.test.ts"
