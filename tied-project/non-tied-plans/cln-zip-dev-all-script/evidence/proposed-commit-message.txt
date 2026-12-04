@@ -1,0 +1,15 @@
+chore: add dev-all.sh tri-spine build, test, and clean harness
+
+scripts/dev-all.sh wraps Ruby syntax check, Go/TS builds, verify-spines
+for test, and artifact cleanup. Document in README; ignore local Go binary.
+
+Staging map:
+  scripts/dev-all.sh
+  .gitignore
+  README.md
+  tied-project/non-tied-plans/cln-zip-dev-all-script/
+
+Excluded (unrelated drift):
+  .claude/
+  notes/
+  working/
