@@ -38,7 +38,7 @@ plan_phase: close-out-ready
 | 2026-12-03 | non-tied-refine | Disk PLAN; locked section order, title, Go merge, TS Requirements gap, deferred overview sync |
 | 2026-12-03 | non-tied-refine | Pass 2: REQ links via methodology doc (no client YAML); TS `npm ci`; `plan_phase: build-ready` |
 | 2026-12-03 | non-tied-build | README updated; D-01–D-07 passed; verify-spines exit 0 |
-| 2026-12-03 | non-tied-close | Traceable commit _(SHA pending)_ |
+| 2026-12-03 | non-tied-close | Traceable commit `8e91f92` |
 
 ## Finished this session
 
@@ -58,8 +58,9 @@ plan_phase: close-out-ready
 
 ## Do next
 
-Close complete after traceable commit _(SHA below)_ (not pushed).
+Close complete. **`8e91f92`** on `main` (not pushed).
 
 ## Commit
 
+- SHA: `8e91f92` — README, `.gitignore`, `readme-multi-language-experiment/` plan folder
 - Evidence: `evidence/traceable-commit-evidence.md`, `evidence/proposed-commit-message.txt`

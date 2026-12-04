@@ -30,4 +30,4 @@ D-01–D-07 per `test-strategy.md` (recorded in session-handoff); `./scripts/ver
 
 ## Commit SHA
 
-_(filled after commit)_
+`8e91f92` — docs: README multi-language experiment section and plan evidence
