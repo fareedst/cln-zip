@@ -1,0 +1,14 @@
+docs: README multi-language experiment section and plan evidence
+
+Add tri-spine narrative (Ruby, Go, TypeScript), patterns table, two Mermaid
+figures, and updated Requirements/Tests. Ignore notes/ for local operator snippets.
+
+Staging map:
+  README.md
+  .gitignore
+  tied-project/non-tied-plans/readme-multi-language-experiment/
+  tied-project/non-tied-plans/cln-zip-dev-all-script/evidence/session-handoff.md
+
+Excluded:
+  .claude/
+  working/

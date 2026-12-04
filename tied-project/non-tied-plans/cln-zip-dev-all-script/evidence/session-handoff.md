@@ -3,7 +3,7 @@
 handoff_kind: session  
 request_token: PLAN-CLN_ZIP_DEV_ALL_SCRIPT  
 date: 2026-12-03  
-prompt_type: non-tied-build  
+prompt_type: non-tied-close  
 plan_phase: close-out-ready
 
 ## Plan spine
@@ -33,6 +33,7 @@ plan_phase: close-out-ready
 | 2026-12-03 | non-tied-plan | Initial harness plan (Cursor plan file) |
 | 2026-12-03 | non-tied-refine | Disk PLAN; sponsor locked `dev-all.sh` + artifacts-only clean |
 | 2026-12-03 | non-tied-build | Implemented script, README, gitignore; S-01–S-06 green |
+| 2026-12-03 | non-tied-close | Commits `e3e3c22`, `30b18dd`; workspace scoped clean |
 
 ## Finished this session
 

@@ -14,5 +14,6 @@ AGENTS.md
 # END TIED INSTALL MANAGED
 /go/bin/
 /go/cln-zip-go
-/ts/node_modules/
+/notes/
 /ts/dist/
+/ts/node_modules/

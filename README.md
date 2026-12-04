@@ -2,12 +2,111 @@
 
 Remove matching directory trees and files from ZIP archives **in place** on **macOS**. Uses manual glob excludes and optional gitignore rules; keeps surviving entries as raw compressed data and replaces each archive only after verification.
 
+## Multi-language experiment
+
+**Fact:** One pruning product on macOS is implemented as three native **implementation spines**—Ruby, Go, and TypeScript—not three separate tools. The default operator entry point is `ruby cln-zip.rb`; Go and TypeScript ship **active parity spines** (compiled and Node binaries) that mirror the same behavior.
+
+**Observation:** This repository is a worked example of TIED multi-language client posture ([REQ-TIED_MULTI_LANGUAGE_CLIENT](tied-bundle/docs/multi-language-client-implementation.md)). Patterns and ownership rules are described in [Multi-language client implementation](tied-bundle/docs/multi-language-client-implementation.md); canonical terms live in the [multi-language-implementation glossary](tied-project/vocab/multi-language-implementation.md).
+
+**Verified result:** From the repo root, `./scripts/verify-spines.sh` runs Ruby minitest, then `go test ./...` under `go/`, then `npm test` under `ts/`, and fails fast on the first spine that breaks.
+
+### Patterns developing
+
+| Pattern | Takeaway |
+| --- | --- |
+| One intent stack | One requirement token per observable behavior; no duplicate REQ per language |
+| Behavioral ARCH | Spine-neutral contracts (CLI, I/O, pruning invariants); no `_RUBY` / `_GO` / `_TS` suffix on those tokens |
+| Implementation spine | Per language: layout ARCH → `IMPL-*_{LANG}` → that language’s tests and code |
+| Wave B (`_RUBY`) | Brownfield Ruby IMPL tokens use a `_RUBY` suffix for symmetry with Go/TS—traceability only, not behavior change |
+| Parity Class A | Each active spine witnesses shared criteria in its own test suite |
+| Parity Class C | Shared byte fixtures under [`testdata/archives/`](testdata/archives/) for cross-spine ZIP I/O checks |
+| Harness independence | No single mixed-language test binary; parity via Class A metrics, Class C fixtures, and `verify-spines` |
+| Multi-target CLI (disambiguation) | Plural argv options such as `--exclude-dirs` are **CLI multi-target**, not “polyglot repo”—see [glossary](tied-project/vocab/multi-language-implementation.md) |
+
+**Fig A — shared intent, parallel spines.** Every spine hangs from the same behavioral requirements and spine-neutral architecture decisions; each spine owns its layout IMPL tokens and tests.
+
+```mermaid
+flowchart TB
+  subgraph shared [LanguageIndependent]
+    REQ[REQ_behavior]
+    BehARCH[ARCH_behavioral]
+  end
+  subgraph rubySpine [Ruby_spine]
+    IR[IMPL_RUBY]
+    TR[minitest]
+  end
+  subgraph goSpine [Go_spine]
+    IG[IMPL_GO]
+    TG[go_test]
+  end
+  subgraph tsSpine [TS_spine]
+    IT[IMPL_TS]
+    TT[node_test]
+  end
+  REQ --> BehARCH
+  BehARCH --> IR --> TR
+  BehARCH --> IG --> TG
+  BehARCH --> IT --> TT
+```
+
+**Fig B — tri-spine verification.** `scripts/dev-all.sh test` execs the same gate as `scripts/verify-spines.sh`: Ruby tests, then Go, then TypeScript.
+
+```mermaid
+flowchart LR
+  devAll[dev-all.sh_test]
+  verify[verify-spines.sh]
+  rubyTests[Ruby_test_rb]
+  goTests[go_test]
+  tsTests[npm_test]
+  devAll --> verify
+  verify --> rubyTests --> goTests --> tsTests
+```
+
+### Spines at a glance
+
+| Spine | Roots | CLI / library |
+| --- | --- | --- |
+| Ruby (primary) | `lib/cln_zip/`, `cln-zip.rb` | `ruby cln-zip.rb …` |
+| Go | [`go/`](go/) | `cln-zip-go` after build |
+| TypeScript | [`ts/`](ts/) | `cln-zip-ts` after build |
+
+Ruby (default CLI):
+
+```bash
+ruby cln-zip.rb --exclude-dir node_modules sample.zip
+```
+
+Go binary and embedder ([`go/clnzip`](go/clnzip)):
+
+```bash
+cd go && go build -o cln-zip-go ./cmd/clnzip
+./cln-zip-go --exclude-dir node_modules sample.zip
+```
+
+TypeScript binary and embedder ([`ts/src/clnzip`](ts/src/clnzip)):
+
+```bash
+cd ts && npm ci && npm run build
+npx cln-zip-ts --exclude-dir node_modules ../sample.zip
+```
+
+Shared **Class C** ZIP fixtures: [`testdata/archives/`](testdata/archives/).
+
+### Still in motion
+
+**Observation:** TIED IMPL pseudo-code sidecars for some spines may still deepen over time; see [CHANGELOG.md](CHANGELOG.md). That is methodology traceability, not a promise of CLI churn.
+
+**Fact:** The macOS-only boundary applies to all spines; rewrite and locking tests in Go and TypeScript are darwin-gated where the runtime requires it.
+
+Deeper reading: [Project overview](docs/PROJECT_OVERVIEW.md) (modules and runtime path), [multi-language client implementation](tied-bundle/docs/multi-language-client-implementation.md), [glossary](tied-project/vocab/multi-language-implementation.md).
+
 ## Requirements
 
 - macOS
 - Ruby **3.3+** (`.ruby-version` is **3.3.3**; use [rbenv](https://github.com/rbenv/rbenv) or equivalent)
 - Gems: **`rubyzip`** (must support `count_entries`, `write_buffer`, `copy_raw_entry`) and **`minitest`** (for the test suite)
-- Go **1.22+** (optional **Go implementation spine** under [`go/`](go/); module `github.com/fareedst/cln-zip/go`)
+- Go **1.22+** for the Go implementation spine under [`go/`](go/) (module `github.com/fareedst/cln-zip/go`)
+- Node **20+** for the TypeScript implementation spine under [`ts/`](ts/)
 
 ```bash
 gem install rubyzip minitest
@@ -15,7 +114,7 @@ gem install rubyzip minitest
 
 ## Library (`lib/cln_zip`)
 
-Embed classification and in-place pruning without the CLI:
+Embed classification and in-place pruning without the CLI (Ruby spine):
 
 ```ruby
 require_relative "lib/cln_zip"
@@ -31,18 +130,7 @@ ClnZip::ZipTreePruner.new(
 ).prune_files(["dist/app.zip"]) { |e| events << e }
 ```
 
-Top-level aliases (`ZipTreePruner`, `parse_cli`, …) remain available via `require_relative "cln-zip"` or `cln-zip.rb`.
-
-### Go spine (parity implementation)
-
-The Go CLI and embedder API mirror the Ruby behavior for operators who prefer a compiled binary:
-
-```bash
-cd go && go build -o cln-zip-go ./cmd/clnzip
-./cln-zip-go --exclude-dir node_modules sample.zip
-```
-
-Embed from package [`go/clnzip`](go/clnzip) (`import "github.com/fareedst/cln-zip/go/clnzip"`). Shared **Class C** ZIP fixtures live under [`testdata/archives/`](testdata/archives/).
+Top-level aliases (`ZipTreePruner`, `parse_cli`, …) remain available via `require_relative "cln-zip"` or `cln-zip.rb`. Go and TypeScript embedder APIs are listed under [Multi-language experiment](#multi-language-experiment).
 
 ## Usage
 
@@ -81,6 +169,8 @@ ln -s "$PWD/cln-zip.rb" ~/.local/bin/cln-zip
 
 ## Tests
 
+Why three suites? Each **implementation spine** runs its own tests; cross-spine confidence comes from the harness below, not one mixed binary. See [Multi-language experiment](#multi-language-experiment).
+
 From the repository root:
 
 ```bash
@@ -115,7 +205,7 @@ scripts/dev-all.sh clean   # ts/dist, Go binary, etc. (not node_modules)
 
 ## TIED and agents
 
-This repository is a TIED client. Contributors and coding agents follow [AGENTS.md](AGENTS.md).
+This repository is a TIED client. Contributors and coding agents follow [AGENTS.md](AGENTS.md). Polyglot naming and harness terms: [multi-language-implementation glossary](tied-project/vocab/multi-language-implementation.md).
 
 ## Project overview
 
