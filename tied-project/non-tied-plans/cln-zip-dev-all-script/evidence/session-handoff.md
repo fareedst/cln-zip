@@ -4,7 +4,7 @@ handoff_kind: session
 request_token: PLAN-CLN_ZIP_DEV_ALL_SCRIPT  
 date: 2026-12-03  
 prompt_type: non-tied-build  
-plan_phase: post-build
+plan_phase: close-out-ready
 
 ## Plan spine
 
@@ -42,7 +42,12 @@ plan_phase: post-build
 
 ## Do next
 
-`@non-tied-close` — scoped commit when sponsor requests.
+Close complete. **`e3e3c22`** on `main` (not pushed).
+
+## Commit
+
+- SHA: `e3e3c22` — `scripts/dev-all.sh`, README, `.gitignore`, plan folder
+- Evidence: `evidence/traceable-commit-evidence.md`, `evidence/proposed-commit-message.txt`
 
 ## Repeatable verification
 
