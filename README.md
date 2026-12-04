@@ -103,6 +103,16 @@ scripts/verify-spines.sh
 
 `scripts/verify-both.sh` delegates to `verify-spines.sh` for backward compatibility.
 
+### Developer harness
+
+Build, test, and remove local compile artifacts for all three spines:
+
+```bash
+scripts/dev-all.sh build
+scripts/dev-all.sh test    # same as scripts/verify-spines.sh
+scripts/dev-all.sh clean   # ts/dist, Go binary, etc. (not node_modules)
+```
+
 ## TIED and agents
 
 This repository is a TIED client. Contributors and coding agents follow [AGENTS.md](AGENTS.md).
