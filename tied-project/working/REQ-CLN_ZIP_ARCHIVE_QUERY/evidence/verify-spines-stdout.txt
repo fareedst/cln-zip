@@ -1,0 +1,227 @@
+=== ruby test/archive_query_test.rb ===
+Run options: --seed 38718
+
+# Running:
+
+......................
+
+Finished in 1.469662s, 14.9694 runs/s, 47.6300 assertions/s.
+
+22 runs, 70 assertions, 0 failures, 0 errors, 0 skips
+EXIT:0
+=== ruby test/help_examples_test.rb ===
+Run options: --seed 50538
+
+# Running:
+
+.
+
+Finished in 0.216656s, 4.6156 runs/s, 78.4654 assertions/s.
+
+1 runs, 17 assertions, 0 failures, 0 errors, 0 skips
+EXIT:0
+=== ./scripts/verify-spines.sh ===
+Run options: --seed 41599
+
+# Running:
+
+...../var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/d20261211-4637-zvxyf7/sample.zip: removed 1, kept 1
+../var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/d20261211-4637-13long/sample.zip: removed 1, kept 1
+.................
+
+Finished in 0.114587s, 209.4478 runs/s, 471.2576 assertions/s.
+
+24 runs, 54 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 46911
+
+# Running:
+
+.......
+
+Finished in 0.014148s, 494.7696 runs/s, 3109.9802 assertions/s.
+
+7 runs, 44 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 6202
+
+# Running:
+
+.......
+
+Finished in 0.019442s, 360.0453 runs/s, 977.2657 assertions/s.
+
+7 runs, 19 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 34146
+
+# Running:
+
+........
+
+Finished in 0.009801s, 816.2432 runs/s, 1428.4257 assertions/s.
+
+8 runs, 14 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 49065
+
+# Running:
+
+..
+
+Finished in 0.000341s, 5865.1028 runs/s, 17595.3083 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 34376
+
+# Running:
+
+...
+
+Finished in 0.001416s, 2118.6441 runs/s, 4237.2881 assertions/s.
+
+3 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 23850
+
+# Running:
+
+..
+
+Finished in 0.001767s, 1131.8619 runs/s, 3395.5857 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 29201
+
+# Running:
+
+..
+
+Finished in 0.008310s, 240.6739 runs/s, 722.0217 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 22658
+
+# Running:
+
+.
+
+Finished in 0.015557s, 64.2797 runs/s, 128.5595 assertions/s.
+
+1 runs, 2 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 63886
+
+# Running:
+
+......................
+
+Finished in 1.411510s, 15.5861 runs/s, 49.5923 assertions/s.
+
+22 runs, 70 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 35869
+
+# Running:
+
+.
+
+Finished in 0.220040s, 4.5446 runs/s, 77.2587 assertions/s.
+
+1 runs, 17 assertions, 0 failures, 0 errors, 0 skips
+ok  	github.com/fareedst/cln-zip/go/clnzip	(cached)
+?   	github.com/fareedst/cln-zip/go/cmd/clnzip	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/classify	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/cli	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/errors	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/fixtures	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/gitignore	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/plan	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/platform	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/prune	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/report	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/selection	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/zipio	(cached)
+
+> @fareedst/cln-zip-ts@0.0.0 test
+> tsx --test $(find src -name '*.test.ts' | tr '\n' ' ')
+
+✔ public_library_exports (0.308042ms)
+✔ public_library_modules (4.650667ms)
+✔ hooks_receive_zip_result_without_reporter (27.266041ms)
+✔ hooks_entry_removed_dry_run (4.037542ms)
+✔ classifier_dir_nested_anywhere (1.265416ms)
+✔ classifier_dir_root_anchor (0.127625ms)
+✔ entry_decision_data_define (4.710625ms)
+✔ exclude_dir_nested_path_matches_anywhere (0.190083ms)
+✔ exclude_dir_nested_path_root_anchor (0.100583ms)
+✔ exclude_file_nested_path_matches_anywhere (0.09825ms)
+✔ exclude_file_nested_path_root_anchor (0.063ms)
+✔ invalid_exclude_patterns_are_rejected (0.215208ms)
+✔ nested_exclude_patterns_are_accepted (0.081667ms)
+✔ gitignore_merges_with_manual_excludes (0.342459ms)
+✔ parse_cli_requires_excludes (1.066875ms)
+✔ parse_cli_requires_zip_paths (0.241875ms)
+✔ plural_exclude_dirs_expands_to_singular (0.147292ms)
+✔ plural_group_ends_at_next_option (0.085917ms)
+✔ zips_option_collects_archives (0.355333ms)
+✔ plural_option_without_targets_raises (0.121209ms)
+✔ equals_form_is_rejected (0.068458ms)
+✔ bare_double_dash_ends_plural_group (0.05725ms)
+✔ parse_cli_show_unchanged_flag (0.097417ms)
+✔ color_tty_gating (0.137791ms)
+✔ help_color (1.517541ms)
+✔ gitignore_files_plural_loads_each_file (3.158ms)
+✔ plural_options_end_to_end_prune (26.458958ms)
+▶ help-spec embed
+  ✔ matches repo fixture bytes (8.675542ms)
+  ✔ lists ci example ids in --examples catalog (0.896291ms)
+✔ help-spec embed (10.200125ms)
+▶ class_c_fixture_parity
+  ✔ mixed-entries-exclude-node-modules (31.101041ms)
+  ✔ nested-dir-prune-raw-bytes (19.447083ms)
+✔ class_c_fixture_parity (52.908625ms)
+✔ gitignore_escaped_comment_is_a_pattern (0.7055ms)
+✔ gitignore_map_files (0.170542ms)
+✔ gitignore_directory_rule (0.084166ms)
+✔ gitignore_root_anchored_directory (0.983667ms)
+✔ gitignore_negation (0.139458ms)
+✔ gitignore_negation_cannot_reinclude_under_excluded_directory (0.15975ms)
+✔ gitignore_double_star_pattern (0.07825ms)
+✔ rewrite_plan_unchanged (5.40475ms)
+✔ rewrite_plan_changed (1.920125ms)
+▶ output_modes_darwin
+  ✔ dry_run_does_not_modify_archive (7.170792ms)
+  ✔ dry_run_matches_real_run (23.775459ms)
+  ✔ jsonl_events_parse (3.688541ms)
+  ✔ default_hides_unchanged_stdout (3.468917ms)
+  ✔ jsonl_omits_hidden_zip_result (19.391291ms)
+✔ output_modes_darwin (58.459792ms)
+✔ metric_exclude_dir_nested_path_matches_anywhere (35.416791ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-KzSDNd/sample.zip: removed 1, kept 2
+✔ metric_exclude_dir_nested_path_root_anchor (19.262041ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-cIBkQ4/sample.zip: removed 2, kept 2
+✔ metric_exclude_dir_removes_matching_components (11.923083ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-jULnNm/sample.zip: removed 2, kept 2
+✔ metric_exclude_dir_glob_removes_matching_components (10.904667ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-z6Xaka/sample.zip: removed 2, kept 2
+✔ metric_exclude_file_glob_removes_matching_leaf_files_only (11.034709ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-CsBQPN/sample.zip: removed 2, kept 2
+✔ metric_exclude_file_removes_leaf_files_only (11.032709ms)
+✔ metric_unchanged_archive_reports_without_rewrite (0.6785ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-j7piSm/sample.zip: removed 1, kept 2
+✔ metric_gitignore_map_files (11.247166ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-Jay4Bw/sample.zip: removed 1, kept 1
+✔ metric_gitignore_directory_rule (10.97725ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-rQuvHD/sample.zip: removed 1, kept 2
+✔ metric_gitignore_negation (9.895833ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-aF3eMT/sample.zip: removed 1, kept 1
+✔ metric_build_pruned_archive (11.035459ms)
+▶ archive query vectors
+  ✔ matches fixtures/selection/vectors.json (11.7505ms)
+✔ archive query vectors (12.891417ms)
+✔ metric_validate_rewritten_archive (8.920708ms)
+✔ ts_scaffold_package_contract (0.391709ms)
+✔ ts_import_firewall_dirs (0.128583ms)
+ℹ tests 62
+ℹ suites 2
+ℹ pass 62
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 316.132375
+EXIT:0

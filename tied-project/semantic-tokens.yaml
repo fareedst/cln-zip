@@ -25,6 +25,12 @@ ARCH-CLN_ZIP_PRUNER_PIPELINE_TS:
 ARCH-CLN_ZIP_REPORTER_TS:
   category: "architecture"
   description: "TypeScript reporter layout"
+ARCH-CLN_ZIP_SELECTION_ENGINE:
+  category: "architecture"
+  description: "Selection engine match contract"
+ARCH-CLN_ZIP_SELECTION_PIPELINE:
+  category: "architecture"
+  description: "Selection pipeline stages"
 ARCH-CLN_ZIP_ZIP_IO_TS:
   category: "architecture"
   description: "TypeScript raw ZIP I/O"
@@ -43,6 +49,15 @@ IMPL-CLN_ZIP_ARGV_PRESCAN_RUBY:
 IMPL-CLN_ZIP_ARGV_PRESCAN_TS:
   category: "implementation"
   description: "TypeScript argv prescan"
+IMPL-CLN_ZIP_CLI_HELP_GO:
+  category: "implementation"
+  description: "Go CLI help embed"
+IMPL-CLN_ZIP_CLI_HELP_RUBY:
+  category: "implementation"
+  description: "Ruby CLI help from help-spec"
+IMPL-CLN_ZIP_CLI_HELP_TS:
+  category: "implementation"
+  description: "TypeScript CLI help"
 IMPL-CLN_ZIP_COLOR_GO:
   category: "implementation"
   description: "repair erroneous Wave B substring rename"
@@ -124,9 +139,30 @@ IMPL-CLN_ZIP_REPORTER_RUBY:
 IMPL-CLN_ZIP_REPORTER_TS:
   category: "implementation"
   description: "TypeScript reporter"
+IMPL-CLN_ZIP_SELECTION_ENGINE_GO:
+  category: "implementation"
+  description: "Go selection engine"
+IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY:
+  category: "implementation"
+  description: "Ruby selection engine"
+IMPL-CLN_ZIP_SELECTION_ENGINE_TS:
+  category: "implementation"
+  description: "TypeScript selection engine"
+IMPL-CLN_ZIP_SELECTION_PIPELINE_GO:
+  category: "implementation"
+  description: "Go selection pipeline"
+IMPL-CLN_ZIP_SELECTION_PIPELINE_RUBY:
+  category: "implementation"
+  description: "Ruby selection pipeline"
+IMPL-CLN_ZIP_SELECTION_PIPELINE_TS:
+  category: "implementation"
+  description: "TypeScript selection pipeline"
 IMPL-CLN_ZIP_ZIP_IO_TS:
   category: "implementation"
   description: "TypeScript raw ZIP copy"
+REQ-CLN_ZIP_ARCHIVE_QUERY:
+  category: "requirement"
+  description: "Archive query selection pipeline and CLI"
 REQ-CLN_ZIP_GO_SPINE:
   category: "requirement"
   description: "Go implementation spine with Ruby parity"

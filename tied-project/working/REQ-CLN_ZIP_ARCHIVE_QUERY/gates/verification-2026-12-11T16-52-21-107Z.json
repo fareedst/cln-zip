@@ -1,0 +1,34 @@
+{
+  "allowed": false,
+  "depth": "integrated",
+  "diagnostics": [
+    "finding_unresolved",
+    "missing_typed_evidence:composition-integration:command_evidence",
+    "missing_typed_evidence:sync-tied-stack:reviewer_disposition",
+    "missing_typed_evidence:unit-test-red:command_evidence",
+    "pending_required_step:verification-gate",
+    "warn_not_success"
+  ],
+  "gate_result": {
+    "allowed": false,
+    "blocking": true,
+    "depth": "integrated",
+    "diagnostics": [
+      "finding_unresolved",
+      "missing_typed_evidence:composition-integration:command_evidence",
+      "missing_typed_evidence:sync-tied-stack:reviewer_disposition",
+      "missing_typed_evidence:unit-test-red:command_evidence",
+      "pending_required_step:verification-gate",
+      "warn_not_success"
+    ],
+    "ok": false,
+    "phase": "verification"
+  },
+  "input_hashes": {
+    "citdp_hash": "sha256:ed97fbbf6b03809ca22f74b1271fdb4e90fba1577738d86cec34e2076dd93710",
+    "tracker_hash": "sha256:751e1ffffea0e62b3b13bb6f92d380121979ea5ccb70b46b04b465c358fc1b6c"
+  },
+  "phase": "verification",
+  "schema_version": "checklist-gate-receipt.v1",
+  "timestamp": "2026-12-11T16:52:21.107Z"
+}

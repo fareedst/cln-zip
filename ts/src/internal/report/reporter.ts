@@ -66,19 +66,47 @@ export class Reporter {
     this.stdout.write(paint(text, green, this.color) + "\n");
   }
 
-  removed(zip: string, entry: string): void {
+  removed(zip: string, entry: string, ruleId = ""): void {
     if (this.jsonl) {
-      this.emit({
+      const ev: Record<string, unknown> = {
         event: "entry_removed",
         zip,
         entry,
         dry_run: this.dryRun,
-      });
+      };
+      if (ruleId) ev.rule_id = ruleId;
+      this.emit(ev);
       return;
     }
     if (this.dryRun) {
-      this.stdout.write(`  ${entry}\n`);
+      const line = ruleId ? `  ${entry} ${ruleId}\n` : `  ${entry}\n`;
+      this.stdout.write(line);
     }
+  }
+
+  matched(
+    zip: string,
+    entry: string,
+    ruleId: string,
+    listMode: boolean,
+  ): void {
+    if (this.jsonl) {
+      const ev: Record<string, unknown> = {
+        event: "entry_matched",
+        zip,
+        entry,
+        dry_run: this.dryRun,
+      };
+      if (ruleId && !listMode) ev.rule_id = ruleId;
+      this.emit(ev);
+      return;
+    }
+    if (listMode) {
+      this.stdout.write(`${entry}\n`);
+      return;
+    }
+    const line = ruleId ? `${entry} ${ruleId}\n` : `${entry}\n`;
+    this.stdout.write(line);
   }
 
   warning(zip: string, message: string): void {

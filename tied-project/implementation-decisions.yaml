@@ -31,6 +31,18 @@ IMPL-CLN_ZIP_ARGV_PRESCAN_TS:
   detail_file: "implementation-decisions/IMPL-CLN_ZIP_ARGV_PRESCAN_TS.yaml"
   name: "TypeScript argv prescan"
   status: "Planned"
+IMPL-CLN_ZIP_CLI_HELP_GO:
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_CLI_HELP_GO.yaml"
+  name: "Go CLI help embed"
+  status: "Active"
+IMPL-CLN_ZIP_CLI_HELP_RUBY:
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_CLI_HELP_RUBY.yaml"
+  name: "Ruby CLI help from help-spec"
+  status: "Active"
+IMPL-CLN_ZIP_CLI_HELP_TS:
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_CLI_HELP_TS.yaml"
+  name: "TypeScript CLI help"
+  status: "Active"
 IMPL-CLN_ZIP_COLOR_GO:
   detail_file: "implementation-decisions/IMPL-CLN_ZIP_COLOR_GO.yaml"
   name: "Go color palette"
@@ -164,6 +176,30 @@ IMPL-CLN_ZIP_REPORTER_TS:
   detail_file: "implementation-decisions/IMPL-CLN_ZIP_REPORTER_TS.yaml"
   name: "TypeScript reporter"
   status: "Planned"
+IMPL-CLN_ZIP_SELECTION_ENGINE_GO:
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_SELECTION_ENGINE_GO.yaml"
+  name: "Go selection engine"
+  status: "Active"
+IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY:
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY.yaml"
+  name: "Ruby selection engine"
+  status: "Active"
+IMPL-CLN_ZIP_SELECTION_ENGINE_TS:
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_SELECTION_ENGINE_TS.yaml"
+  name: "TypeScript selection engine"
+  status: "Active"
+IMPL-CLN_ZIP_SELECTION_PIPELINE_GO:
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_SELECTION_PIPELINE_GO.yaml"
+  name: "Go selection pipeline"
+  status: "Active"
+IMPL-CLN_ZIP_SELECTION_PIPELINE_RUBY:
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_SELECTION_PIPELINE_RUBY.yaml"
+  name: "Ruby selection pipeline"
+  status: "Active"
+IMPL-CLN_ZIP_SELECTION_PIPELINE_TS:
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_SELECTION_PIPELINE_TS.yaml"
+  name: "TypeScript selection pipeline"
+  status: "Active"
 IMPL-CLN_ZIP_ZIP_IO_GO:
   detail_file: "implementation-decisions/IMPL-CLN_ZIP_ZIP_IO_GO.yaml"
   name: "Go raw ZIP copy"

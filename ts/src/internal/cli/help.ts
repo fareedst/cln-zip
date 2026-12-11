@@ -3,6 +3,11 @@ import type { Writable } from "node:stream";
 import path from "node:path";
 import { colorEnabled } from "../report/reporter.js";
 import { helpPaintFlags, paintBold } from "../report/color.js";
+import {
+  loadHelpSpec,
+  writeExamplesCatalog,
+  writeShortHelp,
+} from "./helpspec.ts";
 import type { TerminalWriter } from "../report/reporter.js";
 
 function helpBody(): string {
@@ -35,12 +40,38 @@ Plural options (targets until next option or --):
 `;
 }
 
+export function writeExamplesHelp(w: Writable): void {
+  const spec = loadHelpSpec();
+  writeExamplesCatalog((s) => w.write(s), spec);
+}
+
 export function writeHelp(
   w: Writable,
   jsonl: boolean,
   noColor: boolean,
 ): void {
   const color = colorEnabled(w, noColor) && !jsonl;
+  try {
+    const spec = loadHelpSpec();
+    let text = "";
+    writeShortHelp((s) => {
+      text += s;
+    }, spec);
+    if (!color) {
+      w.write(text);
+      return;
+    }
+    for (const line of text.split("\n")) {
+      if (line.length >= 6 && line.startsWith("usage:")) {
+        w.write(paintBold(line) + "\n");
+      } else {
+        w.write(helpPaintFlags(line) + "\n");
+      }
+    }
+    return;
+  } catch {
+    /* fall through */
+  }
   const text = helpBody();
   if (!color) {
     w.write(text);

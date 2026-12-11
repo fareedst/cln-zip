@@ -31,11 +31,13 @@
 - **LEAP:** behavioral drift → REQ / behavioral ARCH first; language-only → language IMPL.
 - **CITDP:** one working folder per feature; test strategy lists each spine.
 - **Mode B:** per-language `test_path` ([adversarial-inquiry-client-checklist.md](../../docs/adversarial-inquiry-client-checklist.md)).
+- **ARCH KC6:** optional six-letter kind+coupling suffix in ARCH token names — [arch-token-classification-proposal.md](arch-token-classification-proposal.md).
 
 ## Alphabetical index
 
 | Term | Section |
 | --- | --- |
+| ARCH KC6 | Relations |
 | behavioral ARCH | Preferred terms vs synonyms |
 | implementation spine | Preferred terms vs synonyms |
 | language suffix | Preferred terms vs synonyms |

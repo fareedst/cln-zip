@@ -29,6 +29,13 @@ export type CliConfig = {
   stderr: Writable;
   stdin: string | null;
   help: boolean;
+  examples: boolean;
+  list: boolean;
+  find: boolean;
+  explain: boolean;
+  excludePaths: string[];
+  keepPaths: string[];
+  invertMatch: boolean;
 };
 
 export function parseArgv(
@@ -65,12 +72,19 @@ export function parseArgv(
     stderr,
     stdin,
     help: false,
+    examples: false,
+    list: false,
+    find: false,
+    explain: false,
+    excludePaths: [],
+    keepPaths: [],
+    invertMatch: false,
   };
 
   const zipPositional = parseSingularFlags(remaining, cfg);
   cfg.zipPaths.push(...zipPositional, ...groups.zips);
 
-  if (cfg.help) {
+  if (cfg.help || cfg.examples) {
     return cfg;
   }
 
@@ -89,9 +103,11 @@ export function parseArgv(
   }
 
   const hasManual =
-    cfg.excludeDirs.length > 0 || cfg.excludeFiles.length > 0;
+    cfg.excludeDirs.length > 0 ||
+    cfg.excludeFiles.length > 0 ||
+    cfg.excludePaths.length > 0;
   const hasGit = cfg.gitignore !== null && !cfg.gitignore.empty();
-  if (!hasManual && !hasGit) {
+  if (!cfg.list && !hasManual && !hasGit) {
     throw new UsageError("at least one exclude rule is required");
   }
   if (cfg.zipPaths.length === 0) {
@@ -143,6 +159,33 @@ function parseSingularFlags(argv: string[], cfg: CliConfig): string[] {
         i++;
         break;
       }
+      case "--list":
+        cfg.list = true;
+        break;
+      case "--find":
+        cfg.find = true;
+        break;
+      case "--explain":
+        cfg.explain = true;
+        break;
+      case "--exclude-path": {
+        const v = needValue(i, tok);
+        cfg.excludePaths.push(v);
+        i++;
+        break;
+      }
+      case "--keep-path": {
+        const v = needValue(i, tok);
+        cfg.keepPaths.push(v);
+        i++;
+        break;
+      }
+      case "--invert-match":
+        cfg.invertMatch = true;
+        break;
+      case "--examples":
+        cfg.examples = true;
+        break;
       case "--dry-run":
         cfg.dryRun = true;
         break;

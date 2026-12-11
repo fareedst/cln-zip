@@ -1,0 +1,17 @@
+{
+  "blocking": false,
+  "diagnostics": [],
+  "policy": "advisory",
+  "proofBoundary": "human_decision",
+  "schemaVersion": "adversarial-inquiry-gate.v1",
+  "scope": [
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-01",
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-02",
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-03",
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-04",
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-05",
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-11"
+  ],
+  "status": "warn",
+  "verdict": "UNRELIABLE"
+}

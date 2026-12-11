@@ -1,0 +1,15 @@
+Run options: --seed 11784
+
+# Running:
+
+F
+
+Finished in 0.041905s, 23.8635 runs/s, 95.4540 assertions/s.
+
+  1) Failure:
+HelpExamplesTest#test_help_includes_ci_example_ids [test/help_examples_test.rb:33]:
+SC-AQ-08 --examples lists ex-list-catalog.
+Expected "" to include # encoding: UTF-8
+"ex-list-catalog".
+
+1 runs, 4 assertions, 1 failures, 0 errors, 0 skips

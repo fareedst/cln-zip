@@ -1,0 +1,638 @@
+{
+  "canonicalMutation": false,
+  "findings": [
+    {
+      "direction": "A",
+      "evidenceRefs": [
+        "minitest-14-assert"
+      ],
+      "id": "72f92f3a1740cd9b",
+      "kind": "reliability",
+      "message": "Evidence describes behavior not represented in the specification.",
+      "proofBoundary": "semantic_fidelity",
+      "source": {
+        "column": 5,
+        "line": 14,
+        "location": "test/entry_classifier_test.rb:14"
+      },
+      "statementId": "minitest-14-assert"
+    },
+    {
+      "direction": "A",
+      "evidenceRefs": [
+        "minitest-15-refute"
+      ],
+      "id": "e4f603583ce3b39b",
+      "kind": "reliability",
+      "message": "Evidence describes behavior not represented in the specification.",
+      "proofBoundary": "semantic_fidelity",
+      "source": {
+        "column": 5,
+        "line": 15,
+        "location": "test/entry_classifier_test.rb:15"
+      },
+      "statementId": "minitest-15-refute"
+    },
+    {
+      "direction": "A",
+      "evidenceRefs": [
+        "minitest-20-refute"
+      ],
+      "id": "b9a85c545911d82d",
+      "kind": "reliability",
+      "message": "Evidence describes behavior not represented in the specification.",
+      "proofBoundary": "semantic_fidelity",
+      "source": {
+        "column": 5,
+        "line": 20,
+        "location": "test/entry_classifier_test.rb:20"
+      },
+      "statementId": "minitest-20-refute"
+    },
+    {
+      "direction": "A",
+      "evidenceRefs": [
+        "minitest-21-assert"
+      ],
+      "id": "e18bba38ccd03e51",
+      "kind": "reliability",
+      "message": "Evidence describes behavior not represented in the specification.",
+      "proofBoundary": "semantic_fidelity",
+      "source": {
+        "column": 5,
+        "line": 21,
+        "location": "test/entry_classifier_test.rb:21"
+      },
+      "statementId": "minitest-21-assert"
+    },
+    {
+      "direction": "A",
+      "evidenceRefs": [
+        "minitest-36-assert_equal"
+      ],
+      "id": "a3de12b36e1228ca",
+      "kind": "reliability",
+      "message": "Evidence describes behavior not represented in the specification.",
+      "proofBoundary": "semantic_fidelity",
+      "source": {
+        "column": 7,
+        "line": 36,
+        "location": "test/entry_classifier_test.rb:36"
+      },
+      "statementId": "minitest-36-assert_equal"
+    },
+    {
+      "direction": "A",
+      "id": "01ea9c702b4d2397",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-35"
+    },
+    {
+      "direction": "A",
+      "id": "02399096fd86fcde",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-24"
+    },
+    {
+      "direction": "A",
+      "id": "025461a2370ff26f",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-4"
+    },
+    {
+      "direction": "A",
+      "id": "12b19c44d2e3c3a7",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-9"
+    },
+    {
+      "direction": "A",
+      "id": "1517914f5fc54be2",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-14"
+    },
+    {
+      "direction": "A",
+      "id": "163f57f61aa3933c",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-31"
+    },
+    {
+      "direction": "A",
+      "id": "1b3ceb0904955f7f",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-7"
+    },
+    {
+      "direction": "A",
+      "id": "238c9ed493477c4d",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-29"
+    },
+    {
+      "direction": "A",
+      "id": "284219d731b8a40b",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-10"
+    },
+    {
+      "direction": "A",
+      "id": "28ea5ae4ab595b34",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-15"
+    },
+    {
+      "direction": "A",
+      "id": "2fdf7f5fcc9b1cf9",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-17"
+    },
+    {
+      "direction": "A",
+      "id": "377b19f4d89ddf0a",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-32"
+    },
+    {
+      "direction": "A",
+      "id": "3b9812d39e6b27c9",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-38"
+    },
+    {
+      "direction": "A",
+      "id": "3e27807b783da464",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-41"
+    },
+    {
+      "direction": "A",
+      "id": "43a9fd43f629f456",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-34"
+    },
+    {
+      "direction": "A",
+      "id": "4b1325811468c1ee",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-3"
+    },
+    {
+      "direction": "A",
+      "id": "4b7034e3d6674791",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-45"
+    },
+    {
+      "direction": "A",
+      "id": "7119de87fbb6b547",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-2"
+    },
+    {
+      "direction": "A",
+      "id": "71a3a691369541c7",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-50"
+    },
+    {
+      "direction": "A",
+      "id": "765e6cbccb47ed83",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-22"
+    },
+    {
+      "direction": "A",
+      "id": "79828824c061a604",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-21"
+    },
+    {
+      "direction": "A",
+      "id": "7b22fbf061724e25",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-11"
+    },
+    {
+      "direction": "A",
+      "id": "7d74f2c099b0686f",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-6"
+    },
+    {
+      "direction": "A",
+      "id": "7fbdf477704de584",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-1"
+    },
+    {
+      "direction": "A",
+      "id": "8ca4eb99a79e65fa",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-8"
+    },
+    {
+      "direction": "A",
+      "id": "90072a92284a2c67",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-19"
+    },
+    {
+      "direction": "A",
+      "id": "91c9fbf60ba6ea61",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-44"
+    },
+    {
+      "direction": "A",
+      "id": "98f31c7bf7dc73a4",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-18"
+    },
+    {
+      "direction": "A",
+      "id": "9b5ce1a653908f0e",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-25"
+    },
+    {
+      "direction": "A",
+      "id": "9d9b943d8dd9c33b",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-40"
+    },
+    {
+      "direction": "A",
+      "id": "9f636510bb265b66",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-28"
+    },
+    {
+      "direction": "A",
+      "id": "a4f597309d32d9c5",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-51"
+    },
+    {
+      "direction": "A",
+      "id": "a7033a2022c7786e",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-43"
+    },
+    {
+      "direction": "A",
+      "id": "ad2161badf3f8ffa",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-48"
+    },
+    {
+      "direction": "A",
+      "id": "ae4d584924408a72",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-39"
+    },
+    {
+      "direction": "A",
+      "id": "aeee07e32f994a92",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-16"
+    },
+    {
+      "direction": "A",
+      "id": "b5752700fb044f35",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-20"
+    },
+    {
+      "direction": "A",
+      "id": "bc2978fcd232943e",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-30"
+    },
+    {
+      "direction": "A",
+      "id": "c3c322444e63e3a4",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-42"
+    },
+    {
+      "direction": "A",
+      "id": "c3dc67dc66245544",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-27"
+    },
+    {
+      "direction": "A",
+      "id": "c8c5147d309b7c2c",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-26"
+    },
+    {
+      "direction": "A",
+      "id": "c92107f0ef9e6455",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-46"
+    },
+    {
+      "direction": "A",
+      "id": "c95341b9a6299ce4",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-23"
+    },
+    {
+      "direction": "A",
+      "id": "cb989b12f32e0601",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-33"
+    },
+    {
+      "direction": "A",
+      "id": "d2829c95f306371a",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-37"
+    },
+    {
+      "direction": "A",
+      "id": "dd7ed816e3acf7a0",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-13"
+    },
+    {
+      "direction": "A",
+      "id": "ef48e6d365889ed9",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-5"
+    },
+    {
+      "direction": "A",
+      "id": "f051b7071527f956",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-49"
+    },
+    {
+      "direction": "A",
+      "id": "f28bb3e1c7a05d17",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-36"
+    },
+    {
+      "direction": "A",
+      "id": "f668b0c34aca1de4",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-47"
+    },
+    {
+      "direction": "A",
+      "id": "fece939d7ab9366b",
+      "kind": "completeness",
+      "message": "Specification statement has no corresponding evidence.",
+      "proofBoundary": "semantic_fidelity",
+      "statementId": "statement-12"
+    }
+  ],
+  "graph": {
+    "edges": [
+      {
+        "from": "constraint:constraint-REQ-CLN_ZIP_ARCHIVE_QUERY",
+        "kind": "constraint_block",
+        "to": "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY#COMPILE_RULES#99f0bfc593aadf71"
+      },
+      {
+        "from": "constraint:constraint-REQ-CLN_ZIP_ARCHIVE_QUERY",
+        "kind": "constraint_block",
+        "to": "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY#ENTRY_CLASSIFIER_PRUNE#7b484b3aa26907fc"
+      },
+      {
+        "from": "constraint:constraint-REQ-CLN_ZIP_ARCHIVE_QUERY",
+        "kind": "constraint_block",
+        "to": "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY#EVALUATE_PRUNE_SET#ecdccbebafe1e495"
+      },
+      {
+        "from": "constraint:constraint-REQ-CLN_ZIP_ARCHIVE_QUERY",
+        "kind": "constraint_block",
+        "to": "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY#EXPLAIN_ENTRY#4c03d714a8ed5378"
+      },
+      {
+        "from": "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY#COMPILE_RULES#99f0bfc593aadf71",
+        "kind": "block_evidence",
+        "to": "evidence:production-locus"
+      },
+      {
+        "from": "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY#COMPILE_RULES#99f0bfc593aadf71",
+        "kind": "block_evidence",
+        "to": "evidence:test-locus"
+      },
+      {
+        "from": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-01",
+        "kind": "criterion_constraint",
+        "to": "constraint:constraint-REQ-CLN_ZIP_ARCHIVE_QUERY"
+      },
+      {
+        "from": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-02",
+        "kind": "criterion_constraint",
+        "to": "constraint:constraint-REQ-CLN_ZIP_ARCHIVE_QUERY"
+      },
+      {
+        "from": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-03",
+        "kind": "criterion_constraint",
+        "to": "constraint:constraint-REQ-CLN_ZIP_ARCHIVE_QUERY"
+      },
+      {
+        "from": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-04",
+        "kind": "criterion_constraint",
+        "to": "constraint:constraint-REQ-CLN_ZIP_ARCHIVE_QUERY"
+      },
+      {
+        "from": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-05",
+        "kind": "criterion_constraint",
+        "to": "constraint:constraint-REQ-CLN_ZIP_ARCHIVE_QUERY"
+      },
+      {
+        "from": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-11",
+        "kind": "criterion_constraint",
+        "to": "constraint:constraint-REQ-CLN_ZIP_ARCHIVE_QUERY"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "constraint:constraint-REQ-CLN_ZIP_ARCHIVE_QUERY",
+        "kind": "constraint"
+      },
+      {
+        "id": "evidence:production-locus",
+        "kind": "evidence",
+        "revision": "4f7dac8aa1ce8134"
+      },
+      {
+        "id": "evidence:test-locus",
+        "kind": "evidence",
+        "revision": "4f7dac8aa1ce8134"
+      },
+      {
+        "id": "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY#COMPILE_RULES#99f0bfc593aadf71",
+        "kind": "block",
+        "revision": "6b8147ab84dda775"
+      },
+      {
+        "id": "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY#ENTRY_CLASSIFIER_PRUNE#7b484b3aa26907fc",
+        "kind": "block",
+        "revision": "33ab42b9baab72a5"
+      },
+      {
+        "id": "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY#EVALUATE_PRUNE_SET#ecdccbebafe1e495",
+        "kind": "block",
+        "revision": "76c72b14cb91e97b"
+      },
+      {
+        "id": "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY#EXPLAIN_ENTRY#4c03d714a8ed5378",
+        "kind": "block",
+        "revision": "fa7dba02fb3e8375"
+      },
+      {
+        "id": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-01",
+        "kind": "criterion",
+        "revision": "ff089943885194bb"
+      },
+      {
+        "id": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-02",
+        "kind": "criterion",
+        "revision": "58c1816afd311a1e"
+      },
+      {
+        "id": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-03",
+        "kind": "criterion",
+        "revision": "1c511ec4f89946b6"
+      },
+      {
+        "id": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-04",
+        "kind": "criterion",
+        "revision": "027fd444c03cf56a"
+      },
+      {
+        "id": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-05",
+        "kind": "criterion",
+        "revision": "875518a94943b283"
+      },
+      {
+        "id": "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-11",
+        "kind": "criterion",
+        "revision": "fbd56681cf478b86"
+      }
+    ],
+    "projectId": "/Users/fareed/Documents/dev/ruby/cln-zip"
+  },
+  "projectId": "/Users/fareed/Documents/dev/ruby/cln-zip",
+  "proofBoundaries": [
+    "semantic_fidelity"
+  ],
+  "readOnly": true,
+  "schemaVersion": "adversarial-inquiry-report.v1",
+  "scope": [
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-01",
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-02",
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-03",
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-04",
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-05",
+    "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-11"
+  ]
+}

@@ -8,7 +8,11 @@ Remove matching directory trees and files from ZIP archives **in place** on **ma
 
 **Observation:** This repository is a worked example of TIED multi-language client posture ([REQ-TIED_MULTI_LANGUAGE_CLIENT](tied-bundle/docs/multi-language-client-implementation.md)). Patterns and ownership rules are described in [Multi-language client implementation](tied-bundle/docs/multi-language-client-implementation.md); canonical terms live in the [multi-language-implementation glossary](tied-project/vocab/multi-language-implementation.md).
 
-**Verified result:** From the repo root, `./scripts/verify-spines.sh` runs Ruby minitest, then `go test ./...` under `go/`, then `npm test` under `ts/`, and fails fast on the first spine that breaks.
+**Verified result:** From the repo root, `./scripts/verify-spines.sh` runs Ruby minitest (including `test/archive_query_test.rb` and `test/help_examples_test.rb`), then `go test ./...` under `go/`, then `npm test` under `ts/`, and fails fast on the first spine that breaks.
+
+### Archive query inspect modes
+
+List or preview a prune set before rewriting: `--list` (all stored paths, no exclude rules required), `--find` (prune set), `--dry-run` (same set with removal-style reporting). Shared `--help` / `--examples` text comes from [`fixtures/cli/help-spec.yaml`](fixtures/cli/help-spec.yaml) (Go and TypeScript embed copies under their `cli/` packages; staleness tests enforce sync). Cross-spine selection parity uses [`fixtures/selection/vectors.json`](fixtures/selection/vectors.json).
 
 ### Patterns developing
 

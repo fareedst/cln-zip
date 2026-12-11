@@ -14,7 +14,11 @@ The refreshable TIED vocabulary catalog is [`../../tied-bundle/vocab/domain-refe
 
 | Priority | Document | Scope |
 |----------|----------|-------|
-| — | Add client-owned glossary files here | Product-specific concepts |
+| 1 | [archive-query.md](archive-query.md) | Selection pipeline, find/list, protect, help-spec, attribute filter, safety envelope |
+| 1 | [arch-token-classification-proposal.md](arch-token-classification-proposal.md) | ARCH KC6 mnemonic suffix, kind/coupling encoding, polyglot behavioral vs layout |
+| 1 | [library-api.md](library-api.md) | Library embedder API |
+| 1 | [multi-language-implementation.md](multi-language-implementation.md) | Polyglot spines, parity classes |
+| 1 | [output-modes.md](output-modes.md) | Reporter, JSONL, dry-run |
 
 ## Ownership
 

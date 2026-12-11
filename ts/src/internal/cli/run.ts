@@ -2,7 +2,9 @@
 import { isPruneError } from "../prune/pruner.js";
 import { colorEnabled, newReporter } from "../report/reporter.js";
 import { newZipTreePruner } from "../prune/pruner.js";
-import { writeHelp } from "./help.js";
+import { writeExamplesHelp, writeHelp } from "./help.js";
+import { parseArgv as parseSelectionArgv } from "../selection/options.ts";
+import { runInspect, usesSelectionPipeline } from "../selection/pipeline.ts";
 import { MissingArgError, UsageError } from "./errors.js";
 import { parseArgv } from "./parse.js";
 
@@ -19,6 +21,10 @@ export async function run(argv: string[]): Promise<number> {
     process.stderr.write(`${(err as Error).message}\n`);
     return 2;
   }
+  if (cfg.examples) {
+    writeExamplesHelp(cfg.stdout);
+    return 0;
+  }
   if (cfg.help) {
     writeHelp(cfg.stdout, cfg.jsonl, cfg.noColor);
     return 0;
@@ -32,6 +38,12 @@ export async function run(argv: string[]): Promise<number> {
     color,
     cfg.dryRun,
   );
+
+  if (usesSelectionPipeline(cfg)) {
+    const selArgv = buildSelectionArgv(cfg);
+    const opts = parseSelectionArgv(selArgv);
+    return await runInspect(cfg.zipPaths, opts, cfg.gitignore, rep);
+  }
 
   let pruner;
   try {
@@ -62,4 +74,26 @@ export async function run(argv: string[]): Promise<number> {
     return 1;
   }
   return 0;
+}
+
+function buildSelectionArgv(cfg: Awaited<ReturnType<typeof parseArgv>>): string[] {
+  const argv: string[] = [];
+  if (cfg.list) argv.push("--list");
+  if (cfg.find) argv.push("--find");
+  if (cfg.dryRun) argv.push("--dry-run");
+  if (cfg.explain) argv.push("--explain");
+  if (cfg.invertMatch) argv.push("--invert-match");
+  for (const d of cfg.excludeDirs) {
+    argv.push("--exclude-dir", d);
+  }
+  for (const f of cfg.excludeFiles) {
+    argv.push("--exclude-file", f);
+  }
+  for (const p of cfg.excludePaths) {
+    argv.push("--exclude-path", p);
+  }
+  for (const p of cfg.keepPaths) {
+    argv.push("--keep-path", p);
+  }
+  return argv;
 }

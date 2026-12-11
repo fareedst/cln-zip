@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — REQ-CLN_ZIP_ARCHIVE_QUERY close-out
+
+Composable archive query pipeline (discover → select → protect → inspect → execute → verify) with list/find/dry-run/write modes, keep/path/attribute rules, explainable rule ids, shared help-spec, and tri-spine selection engines. Verification: `ruby test/archive_query_test.rb`, help examples, `./scripts/verify-spines.sh`; close_out gate allowed with advisory inquiry findings.
+
 ## 2026-12-03 — REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL close-out
 
 Brownfield LEAP: full `essence_pseudocode` sidecars for all twelve `IMPL-*_TS` tokens, `essence_pseudocode_path` wiring, repaired `traceability.tests` paths, and three-way block-lead comments in TS tests. Verification: `verify-spines.sh` + pseudocode gates (no runtime change).

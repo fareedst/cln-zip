@@ -12,6 +12,12 @@ require_relative "cln_zip/gitignore"
 require_relative "cln_zip/entry_signature"
 require_relative "cln_zip/rewrite_plan"
 require_relative "cln_zip/pruner"
+require_relative "cln_zip/config_loader"
+require_relative "cln_zip/help_spec"
+require_relative "cln_zip/selection/path_match"
+require_relative "cln_zip/selection/parse"
+require_relative "cln_zip/selection/engine"
+require_relative "cln_zip/selection/pipeline"
 require_relative "cln_zip/cli"
 
 ZipTreePruner = ClnZip::ZipTreePruner

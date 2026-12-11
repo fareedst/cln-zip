@@ -1,0 +1,53 @@
+{
+  "provenance": {
+    "adapter": "ruby-minitest",
+    "adapterDiagnostics": [
+      "unsupported_adapter"
+    ],
+    "blockScope": [
+      "COMPILE_RULES",
+      "ENTRY_CLASSIFIER_PRUNE",
+      "EVALUATE_PRUNE_SET",
+      "EXPLAIN_ENTRY"
+    ],
+    "command": "tied_adversarial_inquiry_run",
+    "evidence_locus_profile": "test_only",
+    "manifest": {
+      "ignoreRules": [],
+      "languages": [
+        "ruby"
+      ],
+      "projectRoot": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "testClassifiers": [
+        "minitest"
+      ],
+      "tiedBasePath": "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project",
+      "version": "mode-b-fixture"
+    },
+    "mode": "project",
+    "phase": "verification",
+    "primaryBlock": "COMPILE_RULES",
+    "production_completeness": "not_applicable_test_only",
+    "proofBoundaries": [
+      "semantic_fidelity",
+      "traceability_structure"
+    ],
+    "request_token": "REQ-CLN_ZIP_ARCHIVE_QUERY",
+    "run_id": "run-aq-verify-2026-12-11",
+    "scopeMode": "criterion",
+    "sourceRevisions": {
+      "architecture": "864d71ba4aa88097",
+      "architectureDetail": "92492b6adef41aee",
+      "implementation": "08c0bf14d9e9ee6c",
+      "implementationDetail": "1dff38023f94bf61",
+      "implementationPseudocode": "560ade33e6b1c8bb",
+      "production": "942b2844f00c5669",
+      "requirementDetail": "d2ac2d48b35ea9bf",
+      "requirements": "2a6056c6eaa39a59",
+      "semanticTokens": "b9cb4e6670891da7",
+      "test": "3aa49e8aa016f7d8"
+    },
+    "tool_version": "1.0.2"
+  },
+  "schemaVersion": "adversarial-inquiry-provenance.v1"
+}

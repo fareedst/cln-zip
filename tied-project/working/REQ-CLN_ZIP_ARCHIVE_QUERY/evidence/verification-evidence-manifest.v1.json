@@ -1,0 +1,91 @@
+{
+  "command_results": [
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/quality-manifest/citdp-evidence-1.stderr.txt",
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/quality-manifest/citdp-evidence-1.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "./scripts/verify-spines.sh",
+        "bash"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "duration_ms": 167,
+      "exit_code": 1,
+      "id": "citdp-evidence-1",
+      "result": "failed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/quality-manifest/citdp-evidence-2.stderr.txt",
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/quality-manifest/citdp-evidence-2.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "ruby test/archive_query_test.rb"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "duration_ms": 164,
+      "exit_code": 1,
+      "id": "citdp-evidence-2",
+      "result": "failed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/quality-manifest/citdp-evidence-3.stderr.txt",
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/quality-manifest/citdp-evidence-3.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "ruby test/help_examples_test.rb"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "duration_ms": 203,
+      "exit_code": 1,
+      "id": "citdp-evidence-3",
+      "result": "failed"
+    }
+  ],
+  "commit": "c02cc57f0206d72636a3a5050feeafa29576ecfd",
+  "covered_tokens": [
+    "ARCH-CLN_ZIP_PRUNER_PIPELINE",
+    "ARCH-CLN_ZIP_REPORTER",
+    "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_GO",
+    "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY",
+    "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_TS",
+    "REQ-CLN_ZIP_CLI_CONTRACT",
+    "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS",
+    "REQ-CLN_ZIP_LIBRARY_API",
+    "REQ-CLN_ZIP_OUTPUT_MODES"
+  ],
+  "environment": {
+    "project_root": "/Users/fareed/Documents/dev/ruby/cln-zip"
+  },
+  "execution_runner": {
+    "entry": "/Users/fareed/Documents/dev/chatgpt/stdd/mcp-server/dist/cli/isolated-verification-runner.js",
+    "mode": "isolated_subprocess"
+  },
+  "human_decisions": {
+    "references": [],
+    "stored_separately": true
+  },
+  "proof_boundaries": [
+    "Cross-spine parity via vectors.json not live sponsor backup paths",
+    "Help example runner uses fixtures under fixtures/archives only"
+  ],
+  "quality_rows": [
+    {
+      "applicability": "applicable",
+      "attribute": "baseline-functional",
+      "evidence_method": "command",
+      "id": "baseline-functional",
+      "rationale": "CITDP quality profile matrix",
+      "result": "pending"
+    }
+  ],
+  "run_id": "run-aq-close-out-2026-12-11",
+  "schema_version": "verification-evidence-manifest.v1"
+}

@@ -168,7 +168,7 @@ func (p *ZipTreePruner) pruneFile(sourcePath, displayPath string) error {
 func (p *ZipTreePruner) reportRewrite(displayPath string, rewrite *plan.Result) {
 	if rewrite.Changed {
 		for _, name := range rewrite.RemovedNames {
-			p.reporter.Removed(displayPath, name)
+			p.reporter.Removed(displayPath, name, "")
 			p.emit(ProcessEvent{
 				Type:    "entry_removed",
 				Zip:     displayPath,

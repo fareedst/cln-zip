@@ -1,0 +1,43 @@
+REQ-CLN_ZIP_ARCHIVE_QUERY:
+  category: "Functional"
+  description: "Evolve cln-zip into a composable archive query and transformation tool. Search and inspection work without removal; removal uses the same prune set as find and dry-run. Normative behavior in tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/PLAN.md."
+  name: "Archive query selection pipeline and CLI"
+  priority: "P1"
+  satisfaction_criteria:
+    - id: "SC-AQ-01"
+      metric: "test_list_without_excludes"
+      text: "--list without exclude rules prints all entry paths"
+    - id: "SC-AQ-02"
+      metric: "test_find_and_dry_run_same_prune_set"
+      text: "--find and --dry-run select identical prune sets"
+    - id: "SC-AQ-03"
+      metric: "test_keep_path_overrides_exclude"
+      text: "--keep-path blocks removal under excluded ancestors"
+    - id: "SC-AQ-04"
+      metric: "test_exclude_path_doublestar"
+      text: "--exclude-path with ** matches cross-component paths"
+    - id: "SC-AQ-05"
+      metric: "test_explain_rule_hit"
+      text: "--explain prints winning rule id per prune-set entry"
+    - id: "SC-AQ-11"
+      metric: "verify_spines_script"
+      text: "verify-spines green with new suites"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER"
+      - "ARCH-CLN_ZIP_SELECTION_ENGINE"
+      - "ARCH-CLN_ZIP_SELECTION_PIPELINE"
+    implementation:
+      - "IMPL-CLN_ZIP_SELECTION_ENGINE_GO"
+      - "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY"
+      - "IMPL-CLN_ZIP_SELECTION_ENGINE_TS"
+      - "IMPL-CLN_ZIP_SELECTION_PIPELINE_GO"
+      - "IMPL-CLN_ZIP_SELECTION_PIPELINE_RUBY"
+      - "IMPL-CLN_ZIP_SELECTION_PIPELINE_TS"
+    tests:
+      - "test/archive_query_test.rb"
+      - "test/help_examples_test.rb"
+  validation_criteria:
+    - coverage: "SC-AQ-01..20 per test-strategy.md and verify-spines"
+      method: "Unit and composition tests"

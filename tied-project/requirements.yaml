@@ -1,3 +1,18 @@
+REQ-CLN_ZIP_ARCHIVE_QUERY:
+  category: "Functional"
+  description: "Composable discover-select-protect-inspect-execute-verify pipeline with list/find/dry-run/write modes, keep and path rules, attribute filters, explainable rule ids, safety envelope, shared help-spec, and tri-spine parity."
+  detail_file: "requirements/REQ-CLN_ZIP_ARCHIVE_QUERY.yaml"
+  name: "Archive query selection pipeline and CLI"
+  priority: "P1"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_REPORTER"
+      - "ARCH-CLN_ZIP_SELECTION_ENGINE"
+      - "ARCH-CLN_ZIP_SELECTION_PIPELINE"
+    implementation:
+      - "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY"
+      - "IMPL-CLN_ZIP_SELECTION_PIPELINE_RUBY"
 REQ-CLN_ZIP_CLI_CONTRACT:
   category: "Functional"
   description: "At least one exclude rule and one ZIP path are required. Failures are isolated per file. Exit codes are 0 success, 1 prune failure, 2 usage error, 130 on INT, and 143 on TERM."

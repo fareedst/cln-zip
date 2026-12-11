@@ -10,6 +10,13 @@ import (
 	"github.com/fareedst/cln-zip/go/internal/clnzip/report"
 )
 
+func (c *Config) UsesSelectionPipeline() bool {
+	if c.List || c.Find || c.Explain || c.DryRun {
+		return true
+	}
+	return len(c.ExcludePaths) > 0 || len(c.KeepPaths) > 0 || c.InvertMatch
+}
+
 // Config is the parsed CLI invocation.
 type Config struct {
 	ExcludeDirs    []string
@@ -27,6 +34,13 @@ type Config struct {
 	Stderr         io.Writer
 	Stdin          io.Reader
 	Help           bool
+	Examples       bool
+	List           bool
+	Find           bool
+	Explain        bool
+	ExcludePaths   []string
+	KeepPaths      []string
+	InvertMatch    bool
 }
 
 // ParseArgv parses argv like the Ruby CLI (prescan + flags).
@@ -67,7 +81,7 @@ func ParseArgv(argv []string, stdin io.Reader, stdout, stderr io.Writer) (*Confi
 	}
 	cfg.ZipPaths = append(zipPositional, groups.Zips...)
 
-	if cfg.Help {
+	if cfg.Help || cfg.Examples {
 		return cfg, nil
 	}
 
@@ -88,9 +102,9 @@ func ParseArgv(argv []string, stdin io.Reader, stdout, stderr io.Writer) (*Confi
 		cfg.Gitignore = rules
 	}
 
-	hasManual := len(cfg.ExcludeDirs) > 0 || len(cfg.ExcludeFiles) > 0
+	hasManual := len(cfg.ExcludeDirs) > 0 || len(cfg.ExcludeFiles) > 0 || len(cfg.ExcludePaths) > 0
 	hasGit := cfg.Gitignore != nil && !cfg.Gitignore.Empty()
-	if !hasManual && !hasGit {
+	if !cfg.List && !hasManual && !hasGit {
 		return nil, &UsageError{Msg: "at least one exclude rule is required"}
 	}
 	if len(cfg.ZipPaths) == 0 {
@@ -143,6 +157,28 @@ func parseSingularFlags(argv []string, cfg *Config) ([]string, error) {
 			}
 			cfg.ExcludeFiles = append(cfg.ExcludeFiles, v)
 			i++
+		case "--list":
+			cfg.List = true
+		case "--find":
+			cfg.Find = true
+		case "--explain":
+			cfg.Explain = true
+		case "--exclude-path":
+			v, err := needValue(i, tok)
+			if err != nil {
+				return nil, err
+			}
+			cfg.ExcludePaths = append(cfg.ExcludePaths, v)
+			i++
+		case "--keep-path":
+			v, err := needValue(i, tok)
+			if err != nil {
+				return nil, err
+			}
+			cfg.KeepPaths = append(cfg.KeepPaths, v)
+			i++
+		case "--invert-match":
+			cfg.InvertMatch = true
 		case "--dry-run":
 			cfg.DryRun = true
 		case "--jsonl":
@@ -151,6 +187,8 @@ func parseSingularFlags(argv []string, cfg *Config) ([]string, error) {
 			cfg.NoColor = true
 		case "--show-unchanged":
 			cfg.ShowUnchanged = true
+		case "--examples":
+			cfg.Examples = true
 		case "-h", "--help":
 			cfg.Help = true
 		default:

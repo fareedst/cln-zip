@@ -1,0 +1,25 @@
+ARCH-CLN_ZIP_SELECTION_ENGINE:
+  cross_references:
+    - "REQ-CLN_ZIP_ARCHIVE_QUERY"
+    - "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"
+  decision: "SelectionEngine compiles rules with stable ids, evaluates prune set with protect, invert, attributes, and gitignore composition; EntryClassifier remains a facade."
+  implementation_approach:
+    details:
+      - "Attribute filters AND pattern or gitignore hit"
+      - "Path globs with ** on exclude-path and keep-path only"
+    summary: "Rule compile order and winning-rule explain semantics frozen in PLAN and vectors.json."
+  name: "Selection engine match contract"
+  rationale:
+    taxonomy_kc6: "BHCDOM"
+    why: "Shared match contract across CLI and embedders."
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY"
+      - "IMPL-CLN_ZIP_SELECTION_ENGINE_GO"
+      - "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY"
+      - "IMPL-CLN_ZIP_SELECTION_ENGINE_TS"
+    requirements:
+      - "REQ-CLN_ZIP_ARCHIVE_QUERY"
+      - "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"
+      - "REQ-CLN_ZIP_LIBRARY_API"

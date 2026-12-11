@@ -1,0 +1,7 @@
+Error: $HOME must be set to run brew.
+Error: $HOME must be set to run brew.
+mkdir: /.rbenv: Read-only file system
+mkdir: /.rbenv: Read-only file system
+/System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/lib/ruby/2.6.0/rubygems/core_ext/kernel_require.rb:54:in `require': cannot load such file -- zip (LoadError)
+	from /System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/lib/ruby/2.6.0/rubygems/core_ext/kernel_require.rb:54:in `require'
+	from test/cln_zip_test.rb:9:in `<main>'

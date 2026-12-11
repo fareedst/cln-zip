@@ -143,6 +143,19 @@ ARCH-CLN_ZIP_REPORTER_TS:
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_REPORTER_TS.yaml"
   name: "TypeScript reporter layout"
   status: "Planned"
+ARCH-CLN_ZIP_SELECTION_ENGINE:
+  cross_references:
+    - "REQ-CLN_ZIP_ARCHIVE_QUERY"
+    - "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_SELECTION_ENGINE.yaml"
+  name: "Selection engine match contract"
+  status: "Planned"
+ARCH-CLN_ZIP_SELECTION_PIPELINE:
+  cross_references:
+    - "REQ-CLN_ZIP_ARCHIVE_QUERY"
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_SELECTION_PIPELINE.yaml"
+  name: "Selection pipeline stages"
+  status: "Planned"
 ARCH-CLN_ZIP_ZIP_IO_GO:
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_ZIP_IO_GO.yaml"
   name: "Go raw ZIP I/O"

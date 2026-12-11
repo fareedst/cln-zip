@@ -19,9 +19,11 @@ Use [`../../tied-bundle/vocab/routing.md`](../../tied-bundle/vocab/routing.md) f
 | Pri | File | Keywords / When to read |
 |-----|------|------------------------|
 | — | Add client-owned glossary files here | Product-specific concepts, UI, storage, or runtime behavior |
+| 1 | [archive-query.md](archive-query.md) | archive query, find, list, selection, protect, keep-path, exclude-path, explain, apply, help-spec, prune set, match-all, invert-match, attribute filter, safety envelope, stdin consumer |
 | 1 | [output-modes.md](output-modes.md) | dry run, --dry-run, reporter, JSONL, --jsonl, color, NO_COLOR, palette |
 | 1 | [library-api.md](library-api.md) | library, embedder, EntryClassifier, RewritePlan, process hook, ClnZip, lib/cln_zip |
 | 1 | [multi-language-implementation.md](multi-language-implementation.md) | polyglot, Go spine, TypeScript spine, Node, implementation spine, parity class, _GO, _TS, _RUBY, verify-spines, multi-language |
+| 2 | [arch-token-classification-proposal.md](arch-token-classification-proposal.md) | ARCH taxonomy, KC6, behavioral ARCH, LAYGEN, BHCPRS, kind coupling, arch name encoding, classify ARCH |
 
 ## Ownership
 

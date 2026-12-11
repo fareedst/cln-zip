@@ -1,0 +1,60 @@
+# [REQ-CLN_ZIP_ARCHIVE_QUERY] Shared help and --examples catalog (parity class C).
+version: 1
+sections:
+  - id: usage
+    title: "USAGE"
+    body: |
+      cln-zip [OPTIONS] FILE.zip [FILE.zip ...]
+      Inspect or prune ZIP entries with composable selection rules.
+  - id: pattern_semantics
+    title: "PATTERN SEMANTICS"
+    body: |
+      Leading / anchors to the ZIP root. --exclude-path and --keep-path allow ** globs.
+examples:
+  - id: ex-list-catalog
+    category: "List and find"
+    summary: "List every stored entry without exclude rules"
+    argv:
+      - "--list"
+      - "{repo}/fixtures/archives/query/catalog.zip"
+    ci: true
+  - id: ex-find-drop
+    category: "List and find"
+    summary: "Preview removals under drop/ with --find"
+    argv:
+      - "--find"
+      - "--exclude-dir"
+      - "drop"
+      - "{repo}/fixtures/archives/query/catalog.zip"
+    ci: true
+  - id: ex-dry-run-jsonl
+    category: "Output"
+    summary: "Dry-run JSONL keeps entry_removed events"
+    argv:
+      - "--dry-run"
+      - "--jsonl"
+      - "--exclude-dir"
+      - "drop"
+      - "{repo}/fixtures/archives/query/catalog.zip"
+    ci: true
+  - id: ex-keep-path
+    category: "Protect"
+    summary: "Keep one path under an excluded subtree"
+    argv:
+      - "--find"
+      - "--exclude-dir"
+      - "drop"
+      - "--keep-path"
+      - "drop/a.txt"
+      - "{repo}/fixtures/archives/query/catalog.zip"
+    ci: false
+  - id: ex-explain
+    category: "Inspection"
+    summary: "Show winning rule id on find output"
+    argv:
+      - "--find"
+      - "--explain"
+      - "--exclude-dir"
+      - "drop"
+      - "{repo}/fixtures/archives/query/catalog.zip"
+    ci: false

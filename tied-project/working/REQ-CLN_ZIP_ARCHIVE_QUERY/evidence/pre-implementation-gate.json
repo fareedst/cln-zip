@@ -1,0 +1,13 @@
+{
+  "phase": "pre_implementation",
+  "allowed": true,
+  "blocking": false,
+  "ok": true,
+  "depth": "integrated",
+  "recorded_at": "2026-12-11",
+  "source": "tied_checklist_gate_validate",
+  "prompt_type": "build-plan",
+  "run_id": "run-aq-pre-impl-2026-12-11",
+  "activation": "tied_checklist_activation_collect + gate validate (receipt.tool tied_adversarial_inquiry_run)",
+  "diagnostics": []
+}

@@ -1,0 +1,197 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:3615e89934798605585ebe588879a51f0fa9eb62ff5b1ff70044af9ac994f118",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/impact-discovery-notes.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:42b1b3462239032e17af3b308a383ce7afdc7340fe330f20732e6eb7e8e3975a",
+      "kind": "evidence_chain_profile",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/evidence-chain-profile.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:49d675d65f4f76bae0a01e6abbde280da320bd1b1a50c341061e2f1b3239f7ab",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/csr-phase-pass.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:528d8360da753df8be75e1beb470ac21bae1363c6726a296f8997dd695db4d08",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/closeout-run-close-out-gates.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:58d9abdc0a4e074ae425ef68b5bd8fb82bc3358b560942a3eca86ef446d6096d",
+      "kind": "verification_evidence_manifest",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/verification-evidence-manifest.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "verification-evidence-manifest.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:5e819d1b693b690dd145f318feb661a56b4b8f971c60f2aad652852d957991f3",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_ARCHIVE_QUERY/gates/close_out-2026-12-11T16-57-55-220Z.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:6e3d056095a14f98df61ea1150dc3f047ddc462ed34d42fba1a726c679708413",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/risk-assessment.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:7298327ca731cedc94cf78cf9d6e545a69d4d9269ec895b70b4a9e68998a544b",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/proposed-commit-message.txt",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:7964f15a1ae5d604eb37e3e377f332685bd1e74e3cca45fea28064fa49af04ca",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_ARCHIVE_QUERY/gates/close_out-2026-12-11T16-57-08-787Z.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:94cd83eebf98fb8d3c4e5f85ca67736d658fa7ce44374ba649714a0d3c86d51e",
+      "kind": "request_evidence_envelope",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/request-evidence-envelope.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "request-evidence-envelope.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:94ef912e247aecdbcae6e0b443435ae93bfbb46c20f50b34ae8d264b551f7e1e",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/impl-pseudocode-manifest.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:a005f07b9d7c9fa958e31753bb3b7f74c1e21cb251ff4d97ac100ae0c99c6456",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/pre-implementation-gate.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:b01e5470a3772af40c3c4a9886ff84b56d09e567464d3359b5f954459f4ebd9c",
+      "kind": "citdp_record",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/CITDP-REQ-CLN_ZIP_ARCHIVE_QUERY.yaml",
+      "phase": null,
+      "proof_boundaries": [
+        "citdp_snapshot_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:c0e4ed1121aa622d2d1ad01cc7a1d3a8d580c93e0906b0aa1acd968693f8843b",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:c951c1a3f5a41b6fe8e4d75a1f88fa13d958d2c4edcde1f2d288c7fe6cdacdb3",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/verify-spines-stdout.txt",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/CITDP-REQ-CLN_ZIP_ARCHIVE_QUERY.yaml",
+    "evidence_chain_profile_path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/evidence-chain-profile.v1.json",
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-12-11T16:57:55.221Z",
+    "generator": "request_evidence_envelope_patch",
+    "revision": 2
+  },
+  "gaps": [],
+  "identity": {
+    "depth_tier": "integrated",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "b0755ab15bb01d0e",
+    "request_token": "REQ-CLN_ZIP_ARCHIVE_QUERY"
+  },
+  "runs": [
+    {
+      "generator": "persistGateDecisionReceipt",
+      "phase": "close_out",
+      "run_id": "run-aq-close-out-2026-12-11",
+      "started_at": null
+    }
+  ],
+  "schema_version": "request-evidence-envelope.v1"
+}

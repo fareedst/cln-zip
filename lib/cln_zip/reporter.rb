@@ -32,12 +32,32 @@ module ClnZip
       @stdout.puts(Palette.paint(text, Palette::GREEN, @color))
     end
 
-    def removed(zip, entry)
+    def removed(zip, entry, rule_id: nil)
       if @jsonl
-        emit(event: "entry_removed", zip: zip, entry: entry, dry_run: @dry_run)
+        payload = { event: "entry_removed", zip: zip, entry: entry, dry_run: @dry_run }
+        payload[:rule_id] = rule_id if rule_id
+        emit(payload)
       elsif @dry_run
-        @stdout.puts("  #{entry}")
+        line = rule_id ? "  #{entry} #{rule_id}" : "  #{entry}"
+        @stdout.puts(line)
       end
+    end
+
+    def matched(zip, entry, find_mode:, rule_id: nil, list_mode: false)
+      if @jsonl
+        payload = { event: "entry_matched", zip: zip, entry: entry, dry_run: @dry_run }
+        payload[:rule_id] = rule_id if rule_id && !list_mode
+        emit(payload)
+      elsif find_mode
+        line = rule_id ? "#{entry} #{rule_id}" : entry.to_s
+        @stdout.puts(line)
+      elsif list_mode
+        @stdout.puts(entry)
+      end
+    end
+
+    def csv_row(columns)
+      @stdout.puts(columns.join(","))
     end
 
     def warning(zip, message)

@@ -1,0 +1,120 @@
+DIAGNOSTIC: envelope patch failed for tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/verification-evidence-manifest.v1.json: envelope_revision_conflict
+{
+  "phase": "close_out",
+  "depth_tier": "integrated",
+  "activation_collect": {
+    "skipped": false,
+    "reason": "collect",
+    "run_id": "run-aq-close-out-2026-12-11"
+  },
+  "reconcile": {
+    "ok": true,
+    "report": {
+      "request_token": "REQ-CLN_ZIP_ARCHIVE_QUERY",
+      "findings": [
+        {
+          "code": "gate_without_current_evidence",
+          "detail": {
+            "gate_receipt": "/Users/fareed/Documents/dev/ruby/cln-zip/tied-bundle/working/REQ-CLN_ZIP_ARCHIVE_QUERY/gates/close_out-2026-12-11T16-57-08-787Z.json",
+            "stored_tracker_hash": "sha256:f9b47f547a3c7a41bda86f4b5c1171f685f3f0280dc083608909ade3b8aad635",
+            "current_tracker_hash": "sha256:b03be86e9c5682e82fcc05df1b76a9b2a28b847ab0a051b9c26577f377ad915b",
+            "stored_citdp_hash": "sha256:58611c189ba9c14e4b08c251d557db04addc9bd77a5b962a875c8f2110d3a6b3",
+            "current_citdp_hash": "sha256:0b0b86e8312244b41ab157186da22f2bf04d391fae090897c0b32e6e0093ef38"
+          }
+        },
+        {
+          "code": "gate_without_current_evidence",
+          "detail": {
+            "gate_receipt": "/Users/fareed/Documents/dev/ruby/cln-zip/tied-bundle/working/REQ-CLN_ZIP_ARCHIVE_QUERY/gates/close_out-2026-12-11T16-57-55-220Z.json",
+            "stored_tracker_hash": "sha256:ed4af670b4da94da10f26c3d80d1f7df7ac420f25aee9c68da5e69d47fe41ae5",
+            "current_tracker_hash": "sha256:b03be86e9c5682e82fcc05df1b76a9b2a28b847ab0a051b9c26577f377ad915b",
+            "stored_citdp_hash": "sha256:58611c189ba9c14e4b08c251d557db04addc9bd77a5b962a875c8f2110d3a6b3",
+            "current_citdp_hash": "sha256:0b0b86e8312244b41ab157186da22f2bf04d391fae090897c0b32e6e0093ef38"
+          }
+        }
+      ],
+      "ledger_rows": 26,
+      "read_only": true,
+      "process_grade": {
+        "score": 88,
+        "band": "B",
+        "dimensions": [
+          {
+            "name": "tracker_integrity",
+            "score": 100,
+            "weight": 0.3,
+            "gap_codes": []
+          },
+          {
+            "name": "verification_manifest",
+            "score": 100,
+            "weight": 0.25,
+            "gap_codes": []
+          },
+          {
+            "name": "hash_alignment",
+            "score": 40,
+            "weight": 0.2,
+            "gap_codes": [
+              "evidence_stale"
+            ]
+          },
+          {
+            "name": "ledger_correlation",
+            "score": 100,
+            "weight": 0.15,
+            "gap_codes": []
+          },
+          {
+            "name": "typed_evidence_refs",
+            "score": 100,
+            "weight": 0.1
+          }
+        ],
+        "gap_codes": [
+          "evidence_stale"
+        ]
+      }
+    }
+  },
+  "quality_manifest": {
+    "ok": true,
+    "manifest_path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/verification-evidence-manifest.v1.json",
+    "schema_version": "verification-evidence-manifest.v1"
+  },
+  "evidence_chain_profile": {
+    "ok": false,
+    "skipped": true,
+    "reason": "no_psa_reports"
+  },
+  "merged_decision": {
+    "allowed": true,
+    "gate_allowed": true,
+    "envelope_ok": true,
+    "blocking": false
+  },
+  "gate": {
+    "allowed": true,
+    "blocking": false,
+    "diagnostics": [
+      "warn_not_success",
+      "finding_unresolved"
+    ],
+    "evidence_hydrated": true,
+    "hydration_diagnostics": [
+      "hydration_envelope_gaps_missing"
+    ]
+  },
+  "gate_receipt_persist": {
+    "ok": true,
+    "path": "/Users/fareed/Documents/dev/ruby/cln-zip/tied-bundle/working/REQ-CLN_ZIP_ARCHIVE_QUERY/gates/close_out-2026-12-11T16-57-55-220Z.json",
+    "hash": "sha256:5e819d1b693b690dd145f318feb661a56b4b8f971c60f2aad652852d957991f3"
+  },
+  "envelope": {
+    "ok": true,
+    "path": "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/request-evidence-envelope.v1.json",
+    "blocking_gap_count": 0,
+    "advisory_gap_count": 0,
+    "diagnostics": []
+  }
+}

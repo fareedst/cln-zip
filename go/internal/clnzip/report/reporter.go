@@ -76,18 +76,52 @@ func (r *Reporter) Result(zip string, removed, kept int, changed bool) {
 }
 
 // Removed reports one pruned entry (dry-run text list or JSONL).
-func (r *Reporter) Removed(zip, entry string) {
+func (r *Reporter) Removed(zip, entry, ruleID string) {
 	if r.jsonl {
-		_ = r.emit(map[string]any{
+		ev := map[string]any{
 			"event":   "entry_removed",
 			"zip":     zip,
 			"entry":   entry,
 			"dry_run": r.dryRun,
-		})
+		}
+		if ruleID != "" {
+			ev["rule_id"] = ruleID
+		}
+		_ = r.emit(ev)
 		return
 	}
 	if r.dryRun {
-		_, _ = fmt.Fprintf(r.stdout, "  %s\n", entry)
+		if ruleID != "" {
+			_, _ = fmt.Fprintf(r.stdout, "  %s %s\n", entry, ruleID)
+		} else {
+			_, _ = fmt.Fprintf(r.stdout, "  %s\n", entry)
+		}
+	}
+}
+
+// Matched reports find/list inspection lines or JSONL entry_matched.
+func (r *Reporter) Matched(zip, entry, ruleID string, listMode bool) {
+	if r.jsonl {
+		ev := map[string]any{
+			"event":   "entry_matched",
+			"zip":     zip,
+			"entry":   entry,
+			"dry_run": r.dryRun,
+		}
+		if ruleID != "" && !listMode {
+			ev["rule_id"] = ruleID
+		}
+		_ = r.emit(ev)
+		return
+	}
+	if listMode {
+		_, _ = fmt.Fprintln(r.stdout, entry)
+		return
+	}
+	if ruleID != "" {
+		_, _ = fmt.Fprintf(r.stdout, "%s %s\n", entry, ruleID)
+	} else {
+		_, _ = fmt.Fprintln(r.stdout, entry)
 	}
 }
 

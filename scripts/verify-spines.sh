@@ -11,5 +11,7 @@ ruby test/entry_classifier_test.rb
 ruby test/rewrite_plan_test.rb
 ruby test/process_hooks_test.rb
 ruby test/class_c_fixtures_test.rb
+ruby test/archive_query_test.rb
+ruby test/help_examples_test.rb
 (cd go && go test ./...)
 (cd ts && npm test)

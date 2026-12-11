@@ -1,0 +1,21 @@
+ARCH-CLN_ZIP_SELECTION_PIPELINE:
+  cross_references:
+    - "REQ-CLN_ZIP_ARCHIVE_QUERY"
+  decision: "Single SelectionPipeline.evaluate path implements discover, select, protect, inspect, execute, and verify stages; preview and execute share the same prune set."
+  implementation_approach:
+    details:
+      - "Discover resolves ZIP paths and enumerates central directory entries"
+      - "Inspect never mutates; execute runs only when write mode authorized"
+    summary: "Stage orchestration delegates matching to SelectionEngine and output to Reporter."
+  name: "Selection pipeline stages"
+  rationale:
+    taxonomy_kc6: "BHDCTL"
+    why: "Separates read-only inspection from mutation and centralizes batch control."
+  status: "Planned"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_SELECTION_PIPELINE_GO"
+      - "IMPL-CLN_ZIP_SELECTION_PIPELINE_RUBY"
+      - "IMPL-CLN_ZIP_SELECTION_PIPELINE_TS"
+    requirements:
+      - "REQ-CLN_ZIP_ARCHIVE_QUERY"

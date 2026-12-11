@@ -1,0 +1,150 @@
+CITDP-REQ-CLN_ZIP_ARCHIVE_QUERY:
+  change_definition:
+    current_behavior: "CLI requires at least one exclude rule; --dry-run previews removals only; help lacks use-case examples; selection is EntryClassifier prune? with dir subsequence and file suffix; no keep rules, path globs, attribute filters, or inspection modes beyond dry-run/jsonl."
+    desired_behavior: "Six-stage discover-select-protect-inspect-execute-verify pipeline with the sponsor flag matrix restored in PLAN.md (pattern, inspection, safety, input, JSONL split); search useful without removal; explainable rules; shared help-spec examples; tri-spine parity; library SelectionEngine with EntryClassifier facade."
+    non_goals:
+      - "Default require --apply for all writes (future major)"
+      - "Remote config URLs"
+      - "Non-macOS backup metadata parity"
+      - "Rewriting HIDE_UNCHANGED semantics beyond shared read-only paths"
+    success_criteria:
+      - "SC-AQ-01..20 in PLAN.md satisfied via tests on all spines"
+      - "fixtures/cli/help-spec.yaml examples runnable in CI subset"
+      - "scripts/verify-spines.sh passes"
+    unchanged_behavior: "Exclude-dir/file anchor semantics for component patterns; plural argv groups (--exclude-dirs, --exclude-files, --gitignore-files, --zips); gitignore loading and case sensitivity; per-file batch continue unless --fail-fast; REQ-CLN_ZIP_OUTPUT_MODES dry-run/jsonl/color; REQ-CLN_ZIP_HIDE_UNCHANGED default silence and --show-unchanged; exit codes except opt-in --fail-on-no-match; safe replace pipeline when writing; CLI exclude requirement waived only for --list"
+  completion_criteria:
+    activation:
+      artifact_hashes:
+        evidence-provenance.json: "b0919bc36b3ea96a7e03fdbf113b11c0ac8972b791c8b403f25c70347e8f7c6b"
+        finding-ledger.jsonl: "ece6955b8891bbe9aaf028ddd0118f4e7f6503bf940985a0c2b488da782d31d8"
+        gate-result.json: "f1c4b5be0cd92df8a8bf0fb57aaa7422bf4b3ab086f56eab76463baf5f6bd99f"
+        obligation-report.json: "aaa3b32937658c9d63df4624f9974b290a3f4fd635ae799ba7592826ae3c2f46"
+      phase: "close_out"
+      project_id: "/Users/fareed/Documents/dev/ruby/cln-zip"
+      request_token: "REQ-CLN_ZIP_ARCHIVE_QUERY"
+      run_id: "run-aq-close-out-2026-12-11"
+      scope:
+        - "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-01"
+        - "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-02"
+        - "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-03"
+        - "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-04"
+        - "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-05"
+        - "REQ-CLN_ZIP_ARCHIVE_QUERY#SC-AQ-11"
+      scope_hash: "8b3962a2ec6fc86e42157a06a8978413707c2aaff137bcae577bfb9e100a551a"
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "run-aq-verify-2026-12-11 advisory UNRELIABLE (unsupported_adapter); product tests green"
+  evidence:
+    command_seq:
+      - "./scripts/verify-spines.sh"
+      - "ruby test/archive_query_test.rb"
+      - "ruby test/help_examples_test.rb"
+    manifest_reference: "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/verification-evidence-manifest.v1.json"
+    profile_reference: "baseline-functional"
+    proof_boundaries:
+      - "Help example runner uses fixtures under fixtures/archives only"
+      - "Cross-spine parity via vectors.json not live sponsor backup paths"
+  impact_analysis:
+    impl_inventory_notes: "New selection engine; extend reporter, argv prescan, pruner per spine; help embed"
+    modules_or_boundaries: "lib/cln_zip/, go/internal/clnzip/, ts/src/internal/ — cli, classify/selection, prune, report"
+    tied_tokens_affected:
+      - "ARCH-CLN_ZIP_PRUNER_PIPELINE"
+      - "ARCH-CLN_ZIP_REPORTER"
+      - "REQ-CLN_ZIP_CLI_CONTRACT"
+      - "REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS"
+      - "REQ-CLN_ZIP_LIBRARY_API"
+      - "REQ-CLN_ZIP_OUTPUT_MODES"
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_RUBY"
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_GO"
+      - "IMPL-CLN_ZIP_ENTRY_CLASSIFIER_TS"
+    tied_tokens_new:
+      - "ARCH-CLN_ZIP_SELECTION_ENGINE"
+      - "ARCH-CLN_ZIP_SELECTION_PIPELINE"
+      - "REQ-CLN_ZIP_ARCHIVE_QUERY"
+      - "IMPL-CLN_ZIP_SELECTION_ENGINE_RUBY"
+      - "IMPL-CLN_ZIP_SELECTION_ENGINE_GO"
+      - "IMPL-CLN_ZIP_SELECTION_ENGINE_TS"
+      - "IMPL-CLN_ZIP_SELECTION_PIPELINE_RUBY"
+      - "IMPL-CLN_ZIP_SELECTION_PIPELINE_GO"
+      - "IMPL-CLN_ZIP_SELECTION_PIPELINE_TS"
+      - "IMPL-CLN_ZIP_CLI_HELP_RUBY"
+      - "IMPL-CLN_ZIP_CLI_HELP_GO"
+      - "IMPL-CLN_ZIP_CLI_HELP_TS"
+  leap_feedback:
+    divergences_from_analysis: "none yet"
+    record_status: "draft"
+    tied_stack_updates_required:
+      - "Author REQ ARCH IMPL pseudo-code before RED"
+      - "RECORD archive-query.md vocab"
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_ARCHIVE_QUERY"
+    recorded_at: "2026-12-11"
+    title: "Archive query selection pipeline and CLI"
+  risk_analysis:
+    abuse_cases:
+      - "Over-broad --exclude-path deletes wanted entries; mitigated by dry-run/find and max-remove limits"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      close_out_inquiry_waiver: null
+      counterexamples:
+        - "find and dry-run must enumerate identical prune sets"
+        - "keep-path must override exclude-dir on same entry"
+        - "list without rules must not require excludes"
+        - "apply plus dry-run must fail closed at parse"
+        - "gitignore-stdin plus zips-stdin must reject"
+        - "JSONL dry-run must still emit entry_removed for compat"
+        - "find JSONL emits entry_matched and does not require entry_removed"
+        - "attribute filter does not remove a directory by size alone"
+        - "max-remove blocks write and still allows find to list"
+        - "config URL is a usage error"
+        - "explain shows first matching exclude rule in compile order when multiple match"
+        - "list plus explain omits rule_id on entry lines"
+        - "rule ids use frozen source strings from vectors.json meta"
+      depth_change_waiver: null
+      depth_tier: "integrated"
+      disconfirming_observations:
+        - "Three-language glob implementations may diverge without vectors.json"
+      eligibility_triggers_matched:
+        - "external_input"
+        - "cross_language_parity"
+      evidence_references:
+        - "lib/cln_zip/exclude.rb"
+        - "tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/PLAN.md"
+        - "fixtures/selection/vectors.json"
+      falsification_questions:
+        - "Can find and write disagree on selected entries with same argv?"
+        - "Does protect run after invert-match?"
+        - "Does hide-unchanged suppress find output incorrectly?"
+        - "Do rule ids diverge across Ruby, Go, and TS for the same vector?"
+        - "Does --list emit rule_id when --explain is set?"
+      gate_policy: "advisory"
+      integrated_waiver: null
+      prior_depth_tier: null
+      rationale: "Full CLI matrix and tri-spine external argv"
+      research_profile: "integrated-agent"
+      strict_eligibility_prerequisites: []
+    residual_risk:
+      expiry: "2027-12-31"
+      owner: "Fareed Stevenson"
+      summary: "ZIP entry mtime and duplicate path edge cases; matcher parity maintenance"
+    risks:
+      - "Large single REQ scope"
+      - "Help embed drift between spines"
+    scenarios:
+      - "list all entries jsonl"
+      - "find with explain git-mode"
+      - "apply backup output-dir bulk"
+  tdd_sequence:
+    summary: "Fixtures and TIED first; RED archive_query per spine; composition verify-spines"
+  test_strategy:
+    matrix_notes: "See working/REQ-CLN_ZIP_ARCHIVE_QUERY/test-strategy.md"
+    summary: "SC-AQ-01..20 plus parity class C vectors and help example runner"
