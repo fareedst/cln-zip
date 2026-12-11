@@ -1,7 +1,7 @@
 # PLAN: CLI grammar and operator reference catalog
 
-plan_phase: post-build  
-**prompt_type:** build-plan  
+plan_phase: close-out-complete  
+**prompt_type:** close-out  
 **REQ token:** `REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG`  
 **Working root:** `tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/`  
 **Linked Cursor plan:** `.cursor/plans/cli_grammar_catalog_doc_6ba44dbd.plan.md`

@@ -19,7 +19,7 @@ date: 2026-12-11
 - Envelope: `evidence/request-evidence-envelope.v1.json`
 - close_out runner: `evidence/closeout-run-close-out-gates.json`
 - Hygiene: `evidence/git-hygiene-receipt-2026-12-11.md`
-- Commit: `d8baa445bfbd1dde7e4c05052e79f8e108c64634`
+- Commit: `5d436b13f376730bb348c4e6304ad16e8487640c`
 
 ## Plan execution steps
 
@@ -27,7 +27,7 @@ date: 2026-12-11
 
 - [x] **tied-records** / **red-drift** / **author-doc** / **cross-links** / **green-validate** (build-plan)
 - [x] **close-out-gates** — envelope `blocking_gap_count=0`; merged_decision allowed
-- [x] **traceable-commit** — `d8baa44`
+- [x] **traceable-commit** — `5d436b1`
 
 ### Optional
 
@@ -37,7 +37,7 @@ date: 2026-12-11
 
 | date | prompt_type | summary |
 | --- | --- | --- |
-| 2026-12-11 | close-out | N/A receipt backfill; unified gates; hygiene preview; CHANGELOG; commit `d8baa44` |
+| 2026-12-11 | close-out | N/A receipt backfill; unified gates; hygiene preview; CHANGELOG; commit `5d436b1` |
 | 2026-12-11 | build-plan | Doc, drift test, TIED mint, verification + tied_verify |
 | 2026-12-11 | refine-plan | PLAN + SC-CGC design |
 

@@ -1,0 +1,101 @@
+entries:
+  - capture_schema_version: "feedback-event.v1"
+    context:
+      capture:
+        delivery:
+          attempted_at: "2026-12-04T16:21:38.849Z"
+          idempotency_key: "mlc-dogfood-fb-c01-2026-12"
+        entry_type_omitted: false
+        evidence:
+          redaction: "not_required"
+          refs: []
+        observation:
+          title: "MLC-DOGFOOD FB-C01: Guide staleness"
+        schema_version: "feedback-event.v1"
+    created_at: "2026-12-04T16:21:38.849Z"
+    description: "Store multi-language guide worked example still said Go is planned while cln-zip runs tri-spine (Ruby+Go+TS). Update tied-bundle/docs/multi-language-client-implementation.md worked example. Evidence: cln-zip/README.md, store guide worked example section."
+    id: "fb-mx96y9b5-3pbjlp"
+    idempotency_key: "mlc-dogfood-fb-c01-2026-12"
+    privacy_tier: "operator_local"
+    title: "MLC-DOGFOOD FB-C01: Guide staleness"
+    type: "methodology_improvement"
+  - capture_schema_version: "feedback-event.v1"
+    context:
+      capture:
+        delivery:
+          attempted_at: "2026-12-04T16:21:45.606Z"
+          idempotency_key: "mlc-dogfood-fb-c03-2026-12"
+        entry_type_omitted: false
+        evidence:
+          redaction: "not_required"
+          refs: []
+        observation:
+          title: "MLC-DOGFOOD FB-C03: Metric parity"
+        schema_version: "feedback-event.v1"
+    created_at: "2026-12-04T16:21:45.606Z"
+    description: "Go and TypeScript spines use // metric: aligned with Ruby test_* names. Add guide section metric-aligned witnesses."
+    id: "fb-mx96yeiu-nijpbo"
+    idempotency_key: "mlc-dogfood-fb-c03-2026-12"
+    privacy_tier: "operator_local"
+    title: "MLC-DOGFOOD FB-C03: Metric parity"
+    type: "methodology_improvement"
+  - capture_schema_version: "feedback-event.v1"
+    context:
+      capture:
+        delivery:
+          attempted_at: "2026-12-04T16:21:45.657Z"
+          idempotency_key: "mlc-dogfood-fb-c02-2026-12"
+        entry_type_omitted: false
+        evidence:
+          redaction: "not_required"
+          refs: []
+        observation:
+          title: "MLC-DOGFOOD FB-C02: Harness and Class C"
+        schema_version: "feedback-event.v1"
+    created_at: "2026-12-04T16:21:45.657Z"
+    description: "Pilot uses scripts/verify-spines.sh and testdata/archives/ for tri-spine fail-fast harness and Class C fixtures. Document in guide and multi-language-test-strategy template."
+    id: "fb-mx96yeka-t3ur33"
+    idempotency_key: "mlc-dogfood-fb-c02-2026-12"
+    privacy_tier: "operator_local"
+    title: "MLC-DOGFOOD FB-C02: Harness and Class C"
+    type: "methodology_improvement"
+  - capture_schema_version: "feedback-event.v1"
+    context:
+      capture:
+        delivery:
+          attempted_at: "2026-12-04T16:21:45.667Z"
+          idempotency_key: "mlc-dogfood-fb-c04-2026-12"
+        entry_type_omitted: false
+        evidence:
+          redaction: "not_required"
+          refs: []
+        observation:
+          title: "MLC-DOGFOOD FB-C04: Wave A backfill"
+        schema_version: "feedback-event.v1"
+    created_at: "2026-12-04T16:21:45.667Z"
+    description: "TS spine blocked until Go ARCH/IMPL enrolled in TIED indexes (not comments-only). Add impact-discovery A4 and guide anti-patterns."
+    id: "fb-mx96yekj-n11h7e"
+    idempotency_key: "mlc-dogfood-fb-c04-2026-12"
+    privacy_tier: "operator_local"
+    title: "MLC-DOGFOOD FB-C04: Wave A backfill"
+    type: "methodology_improvement"
+  - capture_schema_version: "feedback-event.v1"
+    context:
+      capture:
+        delivery:
+          attempted_at: "2026-12-04T16:21:45.689Z"
+          idempotency_key: "mlc-dogfood-fb-c05-2026-12"
+        entry_type_omitted: false
+        evidence:
+          redaction: "not_required"
+          refs: []
+        observation:
+          title: "MLC-DOGFOOD FB-C05: Brownfield pseudo-code"
+        schema_version: "feedback-event.v1"
+    created_at: "2026-12-04T16:21:45.689Z"
+    description: "REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL shows per-spine Track C backfill without product RED. Add pseudocode-writing Track C polyglot pointer."
+    id: "fb-mx96yel5-198hjq"
+    idempotency_key: "mlc-dogfood-fb-c05-2026-12"
+    privacy_tier: "operator_local"
+    title: "MLC-DOGFOOD FB-C05: Brownfield pseudo-code"
+    type: "methodology_improvement"

@@ -11,7 +11,7 @@ plan_phase: close-out-complete
 
 ## Status
 
-**Close-out complete.** Unified `close_out` gate allowed; envelope blocking gaps = 0; traceable commit executed in this pass.
+**Close-out complete.** Unified `close_out` gate allowed; envelope blocking gaps = 0; traceable commit `40b5c9c` (`40b5c9cf6fe29b9fc6d35371d15444d748405933`).
 
 ## Plan execution steps
 

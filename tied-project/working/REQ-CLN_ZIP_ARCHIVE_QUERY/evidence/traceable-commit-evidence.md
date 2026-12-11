@@ -1,7 +1,8 @@
 # Traceable commit evidence — REQ-CLN_ZIP_ARCHIVE_QUERY
 
 **Date:** 2026-12-11  
-**prompt_type:** close-out
+**prompt_type:** close-out  
+**Commit:** `40b5c9cf6fe29b9fc6d35371d15444d748405933` (`40b5c9c`)
 
 ## VALIDATE (Touchpoint 3)
 
