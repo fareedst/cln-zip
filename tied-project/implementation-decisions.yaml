@@ -43,6 +43,11 @@ IMPL-CLN_ZIP_CLI_HELP_TS:
   detail_file: "implementation-decisions/IMPL-CLN_ZIP_CLI_HELP_TS.yaml"
   name: "TypeScript CLI help"
   status: "Active"
+IMPL-CLN_ZIP_CLI_REFERENCE_DOC:
+  description: "test/cli_reference_doc_test.rb parses shipped flags from cli.rb and asserts doc structure; maintains docs/cln-zip-cli-reference.md."
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_CLI_REFERENCE_DOC.yaml"
+  name: "CLI reference doc and drift test"
+  status: "Active"
 IMPL-CLN_ZIP_COLOR_GO:
   detail_file: "implementation-decisions/IMPL-CLN_ZIP_COLOR_GO.yaml"
   name: "Go color palette"

@@ -1,0 +1,63 @@
+{
+  "run_id": "run-cgc-verify-2026-12-11",
+  "commit": "5e0c29a51ff65806680f612814a1687427706f38",
+  "environment": {
+    "os": "darwin",
+    "ruby": "3.3",
+    "HOME": "/Users/fareed",
+    "PATH": "/Users/fareed/.dotnet:/Users/fareed/.bun/bin:/Users/fareed/.antigravity/antigravity/bin:/Users/fareed/.codeium/windsurf/bin:/Library/TeX/texbin:/usr/local/opt/postgresql@11/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/Users/fareed/go/bin"
+  },
+  "commands": [
+    {
+      "id": "citdp-evidence-1",
+      "argv": ["ruby", "test/cli_reference_doc_test.rb"],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "artifact_dir": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/quality-manifest"
+    },
+    {
+      "id": "citdp-evidence-2",
+      "argv": ["bash", "-lc", "./scripts/verify-spines.sh"],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "artifact_dir": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/quality-manifest",
+      "environment": {
+        "HOME": "/Users/fareed",
+        "PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/Users/fareed/go/bin",
+        "GOMODCACHE": "/Users/fareed/go/pkg/mod",
+        "GOPATH": "/Users/fareed/go"
+      }
+    }
+  ],
+  "quality_rows": [
+    {
+      "id": "SC-CGC-drift",
+      "attribute": "cli_reference_doc_drift",
+      "applicability": "applicable",
+      "rationale": "Static drift gate SC-CGC-01..07",
+      "evidence_method": "ruby test/cli_reference_doc_test.rb",
+      "result": "pending",
+      "command_or_test": "citdp-evidence-1"
+    },
+    {
+      "id": "SC-CGC-spines",
+      "attribute": "tri_spine_regression",
+      "applicability": "applicable",
+      "rationale": "No product change; harness must stay green",
+      "evidence_method": "./scripts/verify-spines.sh",
+      "result": "pending",
+      "command_or_test": "citdp-evidence-2"
+    }
+  ],
+  "covered_tokens": [
+    "REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG",
+    "IMPL-CLN_ZIP_CLI_REFERENCE_DOC"
+  ],
+  "proof_boundaries": [
+    "Drift test static only",
+    "verify-spines unchanged product contract"
+  ],
+  "envelope_patch": {
+    "request_token": "REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG",
+    "project_root": "/Users/fareed/Documents/dev/ruby/cln-zip",
+    "manifest_relative_path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/verification-evidence-manifest.v1.json"
+  }
+}

@@ -20,6 +20,13 @@ REQ-CLN_ZIP_CLI_CONTRACT:
   name: "Command-line contract"
   priority: "P2"
   status: "Planned"
+REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG:
+  category: "Functional"
+  description: "Committed docs/cln-zip-cli-reference.md: human CLI grammar, mode lattice, grouped shipped flags, composition and JSONL/exit semantics, vector-backed task recipes, Appendix A for PLAN-only flags, and Ruby drift test against lib/cln_zip/cli.rb OptionParser. No product argv changes."
+  detail_file: "requirements/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG.yaml"
+  name: "CLI grammar operator reference catalog"
+  priority: "P1"
+  status: "Implemented"
 REQ-CLN_ZIP_DEV_ALL_RUN:
   category: "Functional"
   description: "scripts/dev-all.sh run executes one cln-zip argv across Ruby, Go, and TypeScript spines with labeled output; empty argv shows help; mutating argv refused unless --allow-mutate."

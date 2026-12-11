@@ -1,0 +1,68 @@
+Run options: --seed 62060
+
+# Running:
+
+EEEEEEEE
+
+Finished in 0.000878s, 9111.6172 runs/s, 6833.7129 assertions/s.
+
+  1) Error:
+CliReferenceDocTest#test_doc_explains_help_and_examples_relationship:
+NoMethodError: undefined method `assert_path_exists' for #<CliReferenceDocTest:0x0000007a773ef610>
+Did you mean?  assert_raises
+    test/cli_reference_doc_test.rb:54:in `doc_text'
+    test/cli_reference_doc_test.rb:139:in `test_doc_explains_help_and_examples_relationship'
+
+  2) Error:
+CliReferenceDocTest#test_vector_ids_in_doc_exist_in_vectors_json:
+NoMethodError: undefined method `assert_path_exists' for #<CliReferenceDocTest:0x0000007a773ef070>
+Did you mean?  assert_raises
+    test/cli_reference_doc_test.rb:54:in `doc_text'
+    test/cli_reference_doc_test.rb:129:in `test_vector_ids_in_doc_exist_in_vectors_json'
+
+  3) Error:
+CliReferenceDocTest#test_mode_lattice_covers_modes_and_list_waiver:
+NoMethodError: undefined method `assert_path_exists' for #<CliReferenceDocTest:0x0000007a773eecb0>
+Did you mean?  assert_raises
+    test/cli_reference_doc_test.rb:54:in `doc_text'
+    test/cli_reference_doc_test.rb:94:in `test_mode_lattice_covers_modes_and_list_waiver'
+
+  4) Error:
+CliReferenceDocTest#test_shipped_opts_on_flags_appear_in_flag_reference:
+NoMethodError: undefined method `assert_path_exists' for #<CliReferenceDocTest:0x0000007a773ee8f0>
+Did you mean?  assert_raises
+    test/cli_reference_doc_test.rb:54:in `doc_text'
+    test/cli_reference_doc_test.rb:78:in `test_shipped_opts_on_flags_appear_in_flag_reference'
+
+  5) Error:
+CliReferenceDocTest#test_plural_prescan_flags_documented:
+NoMethodError: undefined method `assert_path_exists' for #<CliReferenceDocTest:0x0000007a773ec938>
+Did you mean?  assert_raises
+    test/cli_reference_doc_test.rb:54:in `doc_text'
+    test/cli_reference_doc_test.rb:87:in `block in test_plural_prescan_flags_documented'
+    test/cli_reference_doc_test.rb:86:in `each'
+    test/cli_reference_doc_test.rb:86:in `test_plural_prescan_flags_documented'
+
+  6) Error:
+CliReferenceDocTest#test_recipe_groups_present:
+NoMethodError: undefined method `assert_path_exists' for #<CliReferenceDocTest:0x0000007a773ec578>
+Did you mean?  assert_raises
+    test/cli_reference_doc_test.rb:54:in `doc_text'
+    test/cli_reference_doc_test.rb:104:in `block in test_recipe_groups_present'
+    test/cli_reference_doc_test.rb:103:in `each'
+    test/cli_reference_doc_test.rb:103:in `test_recipe_groups_present'
+
+  7) Error:
+CliReferenceDocTest#test_appendix_a_framing_and_not_shipped_in_section_six:
+NoMethodError: undefined method `assert_path_exists' for #<CliReferenceDocTest:0x0000007a773ec1b8>
+Did you mean?  assert_raises
+    test/cli_reference_doc_test.rb:54:in `doc_text'
+    test/cli_reference_doc_test.rb:112:in `test_appendix_a_framing_and_not_shipped_in_section_six'
+
+  8) Error:
+CliReferenceDocTest#test_hub_links_resolve:
+NoMethodError: undefined method `assert_path_exists' for #<CliReferenceDocTest:0x0000007a77403d90>
+Did you mean?  assert_raises
+    test/cli_reference_doc_test.rb:124:in `test_hub_links_resolve'
+
+8 runs, 6 assertions, 0 failures, 8 errors, 0 skips

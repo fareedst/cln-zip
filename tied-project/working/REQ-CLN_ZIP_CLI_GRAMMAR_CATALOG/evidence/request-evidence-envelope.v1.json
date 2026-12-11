@@ -1,0 +1,175 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:091d48f01ddd331392736ebfa87b54684444b684b82c9fe8421d9010d11247b1",
+      "kind": "verification_evidence_manifest",
+      "path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/verification-evidence-manifest.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "verification-evidence-manifest.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:093b019bf3448710e4623bc920d10b1df630fdcde5bbeb568457b980c95e0d1b",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/not-applicable-adversarial-pre-implementation.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:13b87bea85f40be6603637d328103de6b26fb01a52e1ced0677f2aa7fa2c5ab6",
+      "kind": "request_evidence_envelope",
+      "path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/request-evidence-envelope.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "request-evidence-envelope.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:182e70c480cd9012266c0539a5ff5390c6fb9730705a94e052a8b1c571e92ee6",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/closeout-run-close-out-gates.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:3cee985c1e24297d6f8604e476a305f961530e54983937301d23839aff2ded35",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/tied-verify-args.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:63184448c24ae5d57b4d1026f35bb420c27dfb8326c62b6a004f1ce6c88273a4",
+      "kind": "not_applicable_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/not-applicable-receipt.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "not-applicable-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:7d4638704c765bbdf2c3a4625169a947b1ebe35ccbed725ae008a3f7b3dca212",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/citdp-write-args.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:7ffe6b8bb9625d328e80ed7de6b033befab7200166a5a8b6275a09383bf071cc",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/gates/close_out-2026-12-11T18-05-35-384Z.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:9c0055e1e4ead6c9866eacd879a6e6a4eeb4a9ac5d9532b15be89a8a2242e3a1",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/manifest-build-args.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:ac7a414a73104e927b70dcb2a64d27f5352c218789e056b989fea73ebb417e6d",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:bcd2a2d72564a84faab42d5e0f7d98cf1a2d318f64da90e4f56fe9c0c6dc9517",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/verify-spines-stdout.txt",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:c30f28fa133aa284a8c35061db3f5711a12eaa9fb071e01741a1a784caa9425d",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/gates/close_out-2026-12-11T18-05-07-996Z.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:c7f3ee08ef56cc1a215ecf9fa2dd6e16bcb77d6889860d60cd605e69e84e3d76",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/quality-collect-args.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": null,
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-12-11T18:05:35.385Z",
+    "generator": "request_evidence_envelope_patch",
+    "revision": 2
+  },
+  "gaps": [],
+  "identity": {
+    "depth_tier": "minimal",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "b0755ab15bb01d0e",
+    "request_token": "REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG"
+  },
+  "runs": [
+    {
+      "generator": "persistGateDecisionReceipt",
+      "phase": "close_out",
+      "run_id": "run-cgc-close-out-2026-12-11b",
+      "started_at": null
+    }
+  ],
+  "schema_version": "request-evidence-envelope.v1"
+}

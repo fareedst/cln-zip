@@ -4,6 +4,9 @@ ARCH-CLN_ZIP_ARCHIVE_PROBE_TS:
 ARCH-CLN_ZIP_ARGV_PRESCAN_TS:
   category: "architecture"
   description: "TypeScript argv prescan layout"
+ARCH-CLN_ZIP_CLI_OPERATOR_REFERENCE:
+  category: "architecture"
+  description: "Human CLI operator reference doc seam"
 ARCH-CLN_ZIP_DEV_ALL_RUN:
   category: "architecture"
   description: "dev-all run harness fan-out contract"
@@ -64,6 +67,9 @@ IMPL-CLN_ZIP_CLI_HELP_RUBY:
 IMPL-CLN_ZIP_CLI_HELP_TS:
   category: "implementation"
   description: "TypeScript CLI help"
+IMPL-CLN_ZIP_CLI_REFERENCE_DOC:
+  category: "implementation"
+  description: "CLI reference markdown and drift test"
 IMPL-CLN_ZIP_COLOR_GO:
   category: "implementation"
   description: "repair erroneous Wave B substring rename"
@@ -172,6 +178,9 @@ IMPL-CLN_ZIP_ZIP_IO_TS:
 REQ-CLN_ZIP_ARCHIVE_QUERY:
   category: "requirement"
   description: "Archive query selection pipeline and CLI"
+REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG:
+  category: "requirement"
+  description: "CLI grammar operator reference doc and drift gate"
 REQ-CLN_ZIP_DEV_ALL_RUN:
   category: "requirement"
   description: "dev-all run tri-spine CLI fan-out"

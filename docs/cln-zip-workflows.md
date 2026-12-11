@@ -30,6 +30,7 @@ This hub lists **operator and batch workflows** inferred from static product sou
 
 ## Related links
 
+- [CLI operator reference](cln-zip-cli-reference.md) — grammar, flags, and task recipes
 - [Project overview](PROJECT_OVERVIEW.md)
 - [README](../README.md) — install and daily commands
 - Machine evidence: `tied-project/working/REQ-CLN_ZIP_*/` (plans, envelopes)

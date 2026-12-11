@@ -12,7 +12,7 @@ Remove matching directory trees and files from ZIP archives **in place** on **ma
 
 ### Archive query inspect modes
 
-List or preview a prune set before rewriting: `--list` (all stored paths, no exclude rules required), `--find` (prune set), `--dry-run` (same set with removal-style reporting). Shared `--help` / `--examples` text comes from [`fixtures/cli/help-spec.yaml`](fixtures/cli/help-spec.yaml) (Go and TypeScript embed copies under their `cli/` packages; staleness tests enforce sync). Cross-spine selection parity uses [`fixtures/selection/vectors.json`](fixtures/selection/vectors.json).
+List or preview a prune set before rewriting: `--list` (all stored paths, no exclude rules required), `--find` (prune set), `--dry-run` (same set with removal-style reporting). Shared `--help` / `--examples` text comes from [`fixtures/cli/help-spec.yaml`](fixtures/cli/help-spec.yaml) (Go and TypeScript embed copies under their `cli/` packages; staleness tests enforce sync). Cross-spine selection parity uses [`fixtures/selection/vectors.json`](fixtures/selection/vectors.json). For grammar, grouped flags, and copy-paste recipes, see the [CLI operator reference](docs/cln-zip-cli-reference.md).
 
 ### Patterns developing
 

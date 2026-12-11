@@ -1,0 +1,25 @@
+ARCH-CLN_ZIP_CLI_OPERATOR_REFERENCE:
+  ARCH-CLN_ZIP_CLI_OPERATOR_REFERENCE:
+    cross_references:
+      - "REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG"
+    decision: "Human CLI guide lives at docs/cln-zip-cli-reference.md. Shipped flag inventory authority remains Ruby build_option_parser plus plural prescan groups. Semantic rules (mode lattice, apply, JSONL events) cite archive-query PLAN and REQ-CLN_ZIP_CLI_CONTRACT. Tri-spine argv parity is evidenced by fixtures/selection/vectors.json runner, not duplicated per spine in prose."
+    description: "Documentation seam between runtime help and operator grammar catalog."
+    implementation_approach:
+      details:
+        - "Declared vs Derived vs Appendix A labeling"
+        - "No expansion of help-spec example count"
+      summary: "Static doc + drift test; cross-link hub docs."
+    name: "CLI operator reference doc seam"
+    rationale:
+      context: "After full --help catalog shipped, operators still need grammar, composition, and worked argv in one place."
+      drivers:
+        - "Discoverability"
+        - "Drift prevention vs cli.rb"
+    status: "Active"
+    traceability:
+      implementation:
+        - "IMPL-CLN_ZIP_CLI_REFERENCE_DOC"
+      requirements:
+        - "REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG"
+      tests:
+        - "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/test-strategy.md"

@@ -248,6 +248,7 @@ Optional: confirm TIED MCP base path points at this repo’s `tied-project/` (re
 | `tied-project/working/REQ-CLN_ZIP_*` | Per-feature plans and evidence |
 | `tied-project/non-tied-plans/cln-zip-project-overview/` | This overview authoring plan |
 | `docs/cln-zip-workflows.md` | Operator and batch workflow hub |
+| `docs/cln-zip-cli-reference.md` | CLI grammar catalog, flags, recipes (`REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG`) |
 | `docs/cln-zip-library-api.md` | Embedder library API: load order, hooks, inner vs outer (`source_static`) |
 
 **Glossary:** See [`tied-project/vocab/output-modes.md`](../tied-project/vocab/output-modes.md).

@@ -15,6 +15,7 @@
 | **apply** | Explicit authorization for mutation when safety options are used; optional for legacy in-place write. |
 | **help-spec** | `fixtures/cli/help-spec.yaml` — shared **`--examples`** catalog and short section text (parity class C). Not the source of `--help`. |
 | **full help catalog** | Complete `--help` options list aligned to Ruby `OptionParser` (archive-query + legacy flags) on all spines ([REQ-CLN_ZIP_HELP_FULL_CATALOG](../working/REQ-CLN_ZIP_HELP_FULL_CATALOG/PLAN.md)). |
+| **CLI operator reference** | `docs/cln-zip-cli-reference.md` — human grammar, mode lattice, grouped shipped flags, recipes, drift test ([REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG](../requirements/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG.yaml)). |
 | **rule hit** | Explain output tying an entry to a specific rule id (`--explain`). |
 | **rule id** | Stable string `{source}:{ordinal}` on compiled rules (sources frozen in `fixtures/selection/vectors.json` meta). Winning rule id is the first matching exclude rule in compile order before protect. |
 | **winning rule** | The exclude rule id reported by `--explain` for a prune-set entry; not used on `--list` output. |

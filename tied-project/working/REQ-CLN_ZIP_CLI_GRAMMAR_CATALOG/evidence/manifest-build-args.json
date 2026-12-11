@@ -1,0 +1,61 @@
+{
+  "run_id": "run-cgc-verify-2026-12-11",
+  "commit": "5e0c29a51ff65806680f612814a1687427706f38",
+  "environment": {
+    "project_root": "/Users/fareed/Documents/dev/ruby/cln-zip",
+    "os": "darwin"
+  },
+  "command_results": [
+    {
+      "id": "citdp-evidence-1",
+      "command": ["ruby", "test/cli_reference_doc_test.rb"],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed",
+      "duration_ms": 50,
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/quality-manifest/citdp-evidence-1.stdout.txt",
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/quality-manifest/citdp-evidence-1.stderr.txt"
+      ]
+    },
+    {
+      "id": "citdp-evidence-2",
+      "command": ["bash", "./scripts/verify-spines.sh"],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed",
+      "duration_ms": 12000,
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/evidence/verify-spines-stdout.txt"
+      ]
+    }
+  ],
+  "quality_rows": [
+    {
+      "id": "SC-CGC-drift",
+      "attribute": "cli_reference_doc_drift",
+      "applicability": "applicable",
+      "rationale": "SC-CGC-01..07 static drift gate",
+      "evidence_method": "command",
+      "command_or_test": "citdp-evidence-1",
+      "result": "passed"
+    },
+    {
+      "id": "SC-CGC-spines",
+      "attribute": "tri_spine_regression",
+      "applicability": "applicable",
+      "rationale": "Docs-only; harness regression check",
+      "evidence_method": "command",
+      "command_or_test": "citdp-evidence-2",
+      "result": "passed"
+    }
+  ],
+  "covered_tokens": [
+    "REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG",
+    "IMPL-CLN_ZIP_CLI_REFERENCE_DOC"
+  ],
+  "proof_boundaries": [
+    "Drift test static only",
+    "verify-spines operator shell (not isolated runner)"
+  ]
+}

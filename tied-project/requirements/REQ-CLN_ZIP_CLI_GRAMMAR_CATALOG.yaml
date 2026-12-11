@@ -1,0 +1,47 @@
+REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG:
+  REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG:
+    category: "Functional"
+    description: "Committed docs/cln-zip-cli-reference.md: human CLI grammar, mode lattice, grouped shipped flags, composition and JSONL/exit semantics, vector-backed task recipes, Appendix A for PLAN-only flags, and Ruby drift test against lib/cln_zip/cli.rb OptionParser. No product argv changes."
+    implementation_approach:
+      details:
+        - "Flag inventory from build_option_parser + MULTI_TARGET_OPTIONS"
+        - "Semantics from archive-query PLAN and help-spec blurbs"
+      summary: "Drift test + markdown doc + hub cross-links; vocab RECORD."
+    name: "CLI grammar operator reference catalog"
+    priority: "P1"
+    satisfaction_criteria:
+      - id: "SC-CGC-01"
+        metric: "shipped_flags_in_doc"
+        text: "Every opts.on long flag in cli.rb appears in doc flag reference"
+      - id: "SC-CGC-01b"
+        metric: "plural_prescan_in_doc"
+        text: "Plural prescan flags documented"
+      - id: "SC-CGC-02"
+        metric: "mode_lattice"
+        text: "Mode lattice includes list/find/count/dry-run/write and list exclude waiver"
+      - id: "SC-CGC-03"
+        metric: "recipe_coverage"
+        text: "Recipes cover major task groups with vector or recipe ids"
+      - id: "SC-CGC-04"
+        metric: "appendix_a_framing"
+        text: "Appendix A PLAN-only flags not implied as shipped"
+      - id: "SC-CGC-05"
+        metric: "hub_links"
+        text: "README and PROJECT_OVERVIEW link to cli reference"
+      - id: "SC-CGC-06"
+        metric: "vector_ids_valid"
+        text: "vector ids in doc exist in vectors.json"
+      - id: "SC-CGC-07"
+        metric: "help_relationship"
+        text: "Doc explains relationship to --help and --examples"
+    status: "Draft"
+    traceability:
+      architecture:
+        - "ARCH-CLN_ZIP_CLI_OPERATOR_REFERENCE"
+      implementation:
+        - "IMPL-CLN_ZIP_CLI_REFERENCE_DOC"
+      tests:
+        - "tied-project/working/REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG/test-strategy.md"
+    validation_criteria:
+      - coverage: "SC-CGC-01..07"
+        method: "ruby test/cli_reference_doc_test.rb"

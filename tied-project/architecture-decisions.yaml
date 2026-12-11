@@ -38,6 +38,11 @@ ARCH-CLN_ZIP_ARGV_PRESCAN_TS:
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_ARGV_PRESCAN_TS.yaml"
   name: "TypeScript argv prescan layout"
   status: "Planned"
+ARCH-CLN_ZIP_CLI_OPERATOR_REFERENCE:
+  description: "docs/cln-zip-cli-reference.md is the single human operator CLI authority for grammar and recipes; defers shipped flag names to Ruby OptionParser; runtime --help/--examples remain quick reference per REQ-CLN_ZIP_HELP_FULL_CATALOG."
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_CLI_OPERATOR_REFERENCE.yaml"
+  name: "CLI operator reference doc seam"
+  status: "Active"
 ARCH-CLN_ZIP_DEV_ALL_RUN:
   description: "Behavioral contract for scripts/dev-all.sh run: labeled tri-spine CLI fan-out, empty→help, mutate refuse unless --allow-mutate."
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_DEV_ALL_RUN.yaml"

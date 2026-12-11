@@ -1,0 +1,11 @@
+docs(cli): add operator CLI grammar reference catalog
+
+Deliver docs/cln-zip-cli-reference.md and test/cli_reference_doc_test.rb
+drift gate (REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG). Mint TIED REQ/ARCH/IMPL,
+CITDP, and working-folder evidence. Link from README and doc hubs.
+
+REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG
+ARCH-CLN_ZIP_CLI_OPERATOR_REFERENCE
+IMPL-CLN_ZIP_CLI_REFERENCE_DOC
+
+Close-out: gate allowed; envelope blocking_gaps=0; verify-spines green.

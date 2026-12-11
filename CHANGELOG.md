@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG close-out
+
+Operator CLI grammar catalog at `docs/cln-zip-cli-reference.md` (mode lattice, grouped shipped flags, vector-backed recipes, Appendix A for PLAN-only flags) with drift gate `test/cli_reference_doc_test.rb` (SC-CGC-01..07). Hub links from README, project overview, and workflows. Verification: drift test + `./scripts/verify-spines.sh`; `tied_verify` promoted REQ/IMPL; close_out gate allowed; envelope blocking gaps = 0.
+
 ## 2026-12-11 — REQ-CLN_ZIP_HELP_FULL_CATALOG close-out
 
 `--help` on Ruby, Go, and TypeScript emits the full OptionParser-aligned flag catalog; `--examples` stays on shared help-spec. TypeScript `npm run build` copies `help-spec.yaml` into `dist/`. Companion: `REQ-CLN_ZIP_DEV_ALL_RUN` (`scripts/dev-all.sh run` tri-spine CLI fan-out with mutate gate). Verification: help token checks S-01..S-06, `./scripts/verify-spines.sh`; close_out gate allowed; envelope blocking gaps = 0.
