@@ -1,7 +1,7 @@
 # PLAN: Full `--help` flag catalog (tri-spine)
 
-plan_phase: post-build  
-**prompt_type:** build-plan (executed)  
+plan_phase: close-out-complete  
+**prompt_type:** close-out (executed)  
 **REQ token:** `REQ-CLN_ZIP_HELP_FULL_CATALOG`  
 **Working root:** `tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/`  
 **Linked Cursor plan:** `.cursor/plans/full_help_flag_catalog_86dd537b.plan.md`
