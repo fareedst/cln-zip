@@ -1,0 +1,18 @@
+ARCH-CLN_ZIP_DEV_ALL_RUN:
+  cross_references:
+    - "REQ-CLN_ZIP_DEV_ALL_RUN"
+  decision: "Harness-level fan-out lives in scripts/dev-all.sh run. Product CLIs are unchanged. Safe argv is help/examples or inspect flags list/find/dry-run/explain/count; otherwise require --allow-mutate. Spines run Ruby then Go then TypeScript with stderr banners and aggregated exits."
+  implementation_approach:
+    details:
+      - "Empty product argv becomes --help"
+      - "Missing go/cln-zip-go or ts dist cli exits 2 with build hint"
+    summary: "Parse harness flags before optional --; check artifacts; invoke fixed entry points; never fail-fast mid-fan-out."
+  name: "dev-all run harness fan-out"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_DEV_ALL_RUN"
+    requirements:
+      - "REQ-CLN_ZIP_DEV_ALL_RUN"
+    tests:
+      - "tied-project/working/REQ-CLN_ZIP_DEV_ALL_RUN/test-strategy.md"

@@ -1,0 +1,29 @@
+# prove HELP_FULL_CATALOG 2026-12-11T17:36:02Z
+
+## S-01 Ruby
+S-01 PASS
+
+## build Go+TS
+
+> @fareedst/cln-zip-ts@0.0.0 build
+> tsc -b && mkdir -p dist/internal/cli && cp src/internal/cli/help-spec.yaml dist/internal/cli/help-spec.yaml
+
+
+## S-02 Go
+S-02 PASS
+
+## S-03 TS
+help-spec.yaml in dist PASS
+S-03 PASS
+
+## S-04 examples
+ok /tmp/ex-ruby.txt
+ok /tmp/ex-go.txt
+ok /tmp/ex-ts.txt
+S-04 done
+
+## S-06 harness
+/tmp/dev-all-help.out:6
+/tmp/dev-all-help.err:0
+1
+S-06 PASS

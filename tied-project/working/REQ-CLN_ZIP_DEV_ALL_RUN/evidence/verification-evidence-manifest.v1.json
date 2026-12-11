@@ -1,0 +1,54 @@
+{
+  "schema_version": "verification-evidence-manifest.v1",
+  "run_id": "run-dev-all-run-verify-2026-12-11",
+  "commit": null,
+  "environment": {
+    "platform": "darwin"
+  },
+  "command_results": [
+    {
+      "id": "prove-s01-s08",
+      "command": ["bash", "-c", "see prove-s01-s08.txt"],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed",
+      "stdout_ref": "tied-project/working/REQ-CLN_ZIP_DEV_ALL_RUN/evidence/prove-s01-s08.txt"
+    },
+    {
+      "id": "dev-all-test",
+      "command": ["./scripts/dev-all.sh", "test"],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "exit_code": 0,
+      "result": "passed",
+      "stdout_ref": "tied-project/working/REQ-CLN_ZIP_DEV_ALL_RUN/evidence/prove-s08-test.txt"
+    }
+  ],
+  "quality_rows": [
+    {
+      "id": "S-03",
+      "attribute": "functional",
+      "applicability": "applicable",
+      "rationale": "Empty run help fan-out",
+      "evidence_method": "command",
+      "result": "passed"
+    },
+    {
+      "id": "S-05",
+      "attribute": "security",
+      "applicability": "applicable",
+      "rationale": "Mutate refuse without --allow-mutate",
+      "evidence_method": "command",
+      "result": "passed"
+    }
+  ],
+  "covered_tokens": [
+    "REQ-CLN_ZIP_DEV_ALL_RUN",
+    "ARCH-CLN_ZIP_DEV_ALL_RUN",
+    "IMPL-CLN_ZIP_DEV_ALL_RUN"
+  ],
+  "proof_boundaries": [
+    "Harness-only scripts/dev-all.sh run; no product CLI parser changes",
+    "Manual shell checks S-01..S-08 plus verify-spines via dev-all test"
+  ],
+  "gate_receipt_ref": "tied-project/working/REQ-CLN_ZIP_DEV_ALL_RUN/gates/verification-2026-12-11T17-24-20-154Z.json"
+}

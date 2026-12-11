@@ -1,0 +1,24 @@
+IMPL-CLN_ZIP_DEV_ALL_RUN:
+  code_locations:
+    - "scripts/dev-all.sh"
+  cross_references:
+    - "ARCH-CLN_ZIP_DEV_ALL_RUN"
+    - "REQ-CLN_ZIP_DEV_ALL_RUN"
+  implementation_approach:
+    summary: "cmd_run parses --allow-mutate, refuses mutating argv unless allowed, maps empty to --help, invokes ruby/go/ts entry points with stderr banners, aggregates exits."
+  metadata:
+    last_updated:
+      author: "build-plan"
+      date: "2026-12-11"
+      reason: "Initial cmd_run mutate gate and fan-out essence"
+  name: "dev-all.sh cmd_run fan-out"
+  status: "Active"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_DEV_ALL_RUN"
+    code_locations:
+      - "scripts/dev-all.sh"
+    requirements:
+      - "REQ-CLN_ZIP_DEV_ALL_RUN"
+    tests:
+      - "tied-project/working/REQ-CLN_ZIP_DEV_ALL_RUN/test-strategy.md"

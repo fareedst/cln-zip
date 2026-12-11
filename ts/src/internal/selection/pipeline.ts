@@ -1,9 +1,9 @@
 // [IMPL-CLN_ZIP_SELECTION_PIPELINE_TS] [REQ-CLN_ZIP_ARCHIVE_QUERY]
 
-import type { Reporter } from "../report/reporter.ts";
-import type { RuleSet } from "../gitignore/ruleset.ts";
-import { SelectionEngine } from "./engine.ts";
-import type { SelectionOptions } from "./options.ts";
+import type { Reporter } from "../report/reporter.js";
+import type { RuleSet } from "../gitignore/ruleset.js";
+import { SelectionEngine } from "./engine.js";
+import type { SelectionOptions } from "./options.js";
 
 export async function runInspect(
   zipPaths: string[],

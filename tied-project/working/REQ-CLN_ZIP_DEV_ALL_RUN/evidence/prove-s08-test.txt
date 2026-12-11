@@ -1,0 +1,204 @@
+DEBUG: dev-all test — exec verify-spines.sh
+Run options: --seed 15231
+
+# Running:
+
+.........../var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/d20261211-33618-3la0f9/sample.zip: removed 1, kept 1
+........../var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/d20261211-33618-1fjhvi/sample.zip: removed 1, kept 1
+...
+
+Finished in 0.113995s, 210.5355 runs/s, 473.7050 assertions/s.
+
+24 runs, 54 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 58815
+
+# Running:
+
+.......
+
+Finished in 0.012245s, 571.6619 runs/s, 3593.3034 assertions/s.
+
+7 runs, 44 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 60297
+
+# Running:
+
+.......
+
+Finished in 0.018092s, 386.9113 runs/s, 1050.1879 assertions/s.
+
+7 runs, 19 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 45140
+
+# Running:
+
+........
+
+Finished in 0.009929s, 805.7206 runs/s, 1410.0111 assertions/s.
+
+8 runs, 14 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 49281
+
+# Running:
+
+..
+
+Finished in 0.000331s, 6042.2960 runs/s, 18126.8881 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 58761
+
+# Running:
+
+...
+
+Finished in 0.001277s, 2349.2561 runs/s, 4698.5121 assertions/s.
+
+3 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 14978
+
+# Running:
+
+..
+
+Finished in 0.001932s, 1035.1967 runs/s, 3105.5901 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 20224
+
+# Running:
+
+..
+
+Finished in 0.008438s, 237.0230 runs/s, 711.0690 assertions/s.
+
+2 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 7725
+
+# Running:
+
+.
+
+Finished in 0.015335s, 65.2103 runs/s, 130.4206 assertions/s.
+
+1 runs, 2 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 50224
+
+# Running:
+
+......................
+
+Finished in 1.440032s, 15.2774 runs/s, 48.6100 assertions/s.
+
+22 runs, 70 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 26450
+
+# Running:
+
+.
+
+Finished in 0.230447s, 4.3394 runs/s, 73.7697 assertions/s.
+
+1 runs, 17 assertions, 0 failures, 0 errors, 0 skips
+ok  	github.com/fareedst/cln-zip/go/clnzip	(cached)
+?   	github.com/fareedst/cln-zip/go/cmd/clnzip	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/classify	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/cli	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/errors	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/fixtures	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/gitignore	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/plan	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/platform	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/prune	(cached)
+?   	github.com/fareedst/cln-zip/go/internal/clnzip/report	[no test files]
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/selection	(cached)
+ok  	github.com/fareedst/cln-zip/go/internal/clnzip/zipio	(cached)
+
+> @fareedst/cln-zip-ts@0.0.0 test
+> tsx --test $(find src -name '*.test.ts' | tr '\n' ' ')
+
+✔ public_library_exports (0.369583ms)
+✔ public_library_modules (4.558125ms)
+✔ hooks_receive_zip_result_without_reporter (30.408417ms)
+✔ hooks_entry_removed_dry_run (4.81925ms)
+✔ classifier_dir_nested_anywhere (1.235125ms)
+✔ classifier_dir_root_anchor (0.11825ms)
+✔ entry_decision_data_define (6.48725ms)
+✔ exclude_dir_nested_path_matches_anywhere (0.172625ms)
+✔ exclude_dir_nested_path_root_anchor (0.083458ms)
+✔ exclude_file_nested_path_matches_anywhere (0.092709ms)
+✔ exclude_file_nested_path_root_anchor (0.062583ms)
+✔ invalid_exclude_patterns_are_rejected (0.121167ms)
+✔ nested_exclude_patterns_are_accepted (0.080583ms)
+✔ gitignore_merges_with_manual_excludes (0.341875ms)
+✔ parse_cli_requires_excludes (0.894542ms)
+✔ parse_cli_requires_zip_paths (0.170833ms)
+✔ plural_exclude_dirs_expands_to_singular (0.10675ms)
+✔ plural_group_ends_at_next_option (0.075ms)
+✔ zips_option_collects_archives (0.335292ms)
+✔ plural_option_without_targets_raises (0.101584ms)
+✔ equals_form_is_rejected (0.068667ms)
+✔ bare_double_dash_ends_plural_group (0.058375ms)
+✔ parse_cli_show_unchanged_flag (0.093417ms)
+✔ color_tty_gating (0.157583ms)
+✔ help_color (1.035875ms)
+✔ gitignore_files_plural_loads_each_file (3.306625ms)
+✔ plural_options_end_to_end_prune (23.694917ms)
+▶ help-spec embed
+  ✔ matches repo fixture bytes (5.32275ms)
+  ✔ lists ci example ids in --examples catalog (0.790791ms)
+✔ help-spec embed (6.753791ms)
+▶ class_c_fixture_parity
+  ✔ mixed-entries-exclude-node-modules (32.488334ms)
+  ✔ nested-dir-prune-raw-bytes (20.209541ms)
+✔ class_c_fixture_parity (54.635459ms)
+✔ gitignore_escaped_comment_is_a_pattern (0.834334ms)
+✔ gitignore_map_files (0.219167ms)
+✔ gitignore_directory_rule (0.103083ms)
+✔ gitignore_root_anchored_directory (1.159291ms)
+✔ gitignore_negation (0.195417ms)
+✔ gitignore_negation_cannot_reinclude_under_excluded_directory (0.451125ms)
+✔ gitignore_double_star_pattern (0.135625ms)
+✔ rewrite_plan_unchanged (5.723083ms)
+✔ rewrite_plan_changed (1.575375ms)
+▶ output_modes_darwin
+  ✔ dry_run_does_not_modify_archive (6.422125ms)
+  ✔ dry_run_matches_real_run (30.369209ms)
+  ✔ jsonl_events_parse (1.208791ms)
+  ✔ default_hides_unchanged_stdout (0.86125ms)
+  ✔ jsonl_omits_hidden_zip_result (24.3675ms)
+✔ output_modes_darwin (64.013ms)
+✔ metric_exclude_dir_nested_path_matches_anywhere (34.230583ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-V4aJ2a/sample.zip: removed 1, kept 2
+✔ metric_exclude_dir_nested_path_root_anchor (20.336625ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-xW4wl5/sample.zip: removed 2, kept 2
+✔ metric_exclude_dir_removes_matching_components (19.010292ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-u5QEUn/sample.zip: removed 2, kept 2
+✔ metric_exclude_dir_glob_removes_matching_components (12.114958ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-h66kqn/sample.zip: removed 2, kept 2
+✔ metric_exclude_file_glob_removes_matching_leaf_files_only (11.656625ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-ZpaVbj/sample.zip: removed 2, kept 2
+✔ metric_exclude_file_removes_leaf_files_only (9.932291ms)
+✔ metric_unchanged_archive_reports_without_rewrite (0.690584ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-MCh0NZ/sample.zip: removed 1, kept 2
+✔ metric_gitignore_map_files (11.378166ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-A5c8hD/sample.zip: removed 1, kept 1
+✔ metric_gitignore_directory_rule (11.947083ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-S2lmTv/sample.zip: removed 1, kept 2
+✔ metric_gitignore_negation (11.984541ms)
+/var/folders/yh/87t3kcg50_l108hdt9tgc8pr0000gp/T/clnzip-ts-797AWZ/sample.zip: removed 1, kept 1
+✔ metric_build_pruned_archive (9.87075ms)
+▶ archive query vectors
+  ✔ matches fixtures/selection/vectors.json (11.715792ms)
+✔ archive query vectors (12.252916ms)
+✔ metric_validate_rewritten_archive (8.043917ms)
+✔ ts_scaffold_package_contract (0.550125ms)
+✔ ts_import_firewall_dirs (0.150333ms)
+ℹ tests 62
+ℹ suites 2
+ℹ pass 62
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.702833

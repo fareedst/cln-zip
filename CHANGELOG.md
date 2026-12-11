@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — REQ-CLN_ZIP_HELP_FULL_CATALOG close-out
+
+`--help` on Ruby, Go, and TypeScript emits the full OptionParser-aligned flag catalog; `--examples` stays on shared help-spec. TypeScript `npm run build` copies `help-spec.yaml` into `dist/`. Companion: `REQ-CLN_ZIP_DEV_ALL_RUN` (`scripts/dev-all.sh run` tri-spine CLI fan-out with mutate gate). Verification: help token checks S-01..S-06, `./scripts/verify-spines.sh`; close_out gate allowed; envelope blocking gaps = 0.
+
 ## 2026-12-11 — REQ-CLN_ZIP_ARCHIVE_QUERY close-out
 
 Composable archive query pipeline (discover → select → protect → inspect → execute → verify) with list/find/dry-run/write modes, keep/path/attribute rules, explainable rule ids, shared help-spec, and tri-spine selection engines. Verification: `ruby test/archive_query_test.rb`, help examples, `./scripts/verify-spines.sh`; close_out gate allowed with advisory inquiry findings.

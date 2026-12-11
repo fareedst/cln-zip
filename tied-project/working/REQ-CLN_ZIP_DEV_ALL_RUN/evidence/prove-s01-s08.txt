@@ -1,0 +1,98 @@
+# prove S-01..S-08 2026-12-11T17:23:19Z
+
+## S-01 bash -n
+PASS
+shellcheck PASS
+
+## S-02 usage
+exit=2
+usage mentions run PASS
+nonzero PASS
+
+## S-03 build + empty run
+DEBUG: dev-all build — Ruby spine (syntax)
+TRACE: ruby -c lib/cln_zip/cli.rb
+TRACE: ruby -c lib/cln_zip/cli_wip.rb
+TRACE: ruby -c lib/cln_zip/config_loader.rb
+TRACE: ruby -c lib/cln_zip/entry_signature.rb
+TRACE: ruby -c lib/cln_zip/errors.rb
+TRACE: ruby -c lib/cln_zip/exclude.rb
+TRACE: ruby -c lib/cln_zip/gitignore.rb
+TRACE: ruby -c lib/cln_zip/help_spec.rb
+TRACE: ruby -c lib/cln_zip/palette.rb
+TRACE: ruby -c lib/cln_zip/pruner.rb
+TRACE: ruby -c lib/cln_zip/reporter.rb
+TRACE: ruby -c lib/cln_zip/rewrite_plan.rb
+TRACE: ruby -c lib/cln_zip/selection/engine.rb
+TRACE: ruby -c lib/cln_zip/selection/parse.rb
+TRACE: ruby -c lib/cln_zip/selection/path_match.rb
+TRACE: ruby -c lib/cln_zip/selection/pipeline.rb
+DEBUG: dev-all build — Go spine
+DEBUG: dev-all build — TypeScript spine
+
+> @fareedst/cln-zip-ts@0.0.0 build
+> tsc -b
+
+DEBUG: dev-all build complete
+exit=0
+1
+1
+1
+1
+S-03 PASS
+
+## S-04 safe list
+exit=0
+1
+S-04 PASS
+
+## S-05 mutate refuse
+exit=2
+S-05 no banner PASS
+S-05 exit 2 PASS
+
+## S-06 allow-mutate on copy
+exit=0 copy=/tmp/cln-zip-run-XXXXXX.zip
+1
+ruby: 0
+go: 0
+typescript: 0
+S-06 ran (exit=0; spines may differ on already-pruned archive after first spine)
+
+## S-07 missing binary
+exit=2
+build hint PASS
+S-07 PASS
+
+## S-08 regression clean/build (skip full test suite time — run verify separately if needed)
+DEBUG: dev-all clean — Ruby spine (no repo artifacts; tests use OS temp)
+TRACE: rm -rf /Users/fareed/Documents/dev/ruby/cln-zip/ts/dist
+TRACE: rm -rf /Users/fareed/Documents/dev/ruby/cln-zip/ts/tsconfig.tsbuildinfo
+TRACE: rm -rf /Users/fareed/Documents/dev/ruby/cln-zip/go/cln-zip-go
+TRACE: skip missing /Users/fareed/Documents/dev/ruby/cln-zip/go/bin
+DEBUG: dev-all clean complete
+DEBUG: dev-all build — Ruby spine (syntax)
+TRACE: ruby -c lib/cln_zip/cli.rb
+TRACE: ruby -c lib/cln_zip/cli_wip.rb
+TRACE: ruby -c lib/cln_zip/config_loader.rb
+TRACE: ruby -c lib/cln_zip/entry_signature.rb
+TRACE: ruby -c lib/cln_zip/errors.rb
+TRACE: ruby -c lib/cln_zip/exclude.rb
+TRACE: ruby -c lib/cln_zip/gitignore.rb
+TRACE: ruby -c lib/cln_zip/help_spec.rb
+TRACE: ruby -c lib/cln_zip/palette.rb
+TRACE: ruby -c lib/cln_zip/pruner.rb
+TRACE: ruby -c lib/cln_zip/reporter.rb
+TRACE: ruby -c lib/cln_zip/rewrite_plan.rb
+TRACE: ruby -c lib/cln_zip/selection/engine.rb
+TRACE: ruby -c lib/cln_zip/selection/parse.rb
+TRACE: ruby -c lib/cln_zip/selection/path_match.rb
+TRACE: ruby -c lib/cln_zip/selection/pipeline.rb
+DEBUG: dev-all build — Go spine
+DEBUG: dev-all build — TypeScript spine
+
+> @fareedst/cln-zip-ts@0.0.0 build
+> tsc -b
+
+DEBUG: dev-all build complete
+S-08 clean+build PASS

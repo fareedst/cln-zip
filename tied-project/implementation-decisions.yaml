@@ -56,6 +56,11 @@ IMPL-CLN_ZIP_COLOR_TS:
   detail_file: "implementation-decisions/IMPL-CLN_ZIP_COLOR_TS.yaml"
   name: "TypeScript color palette"
   status: "Planned"
+IMPL-CLN_ZIP_DEV_ALL_RUN:
+  description: "Implements scripts/dev-all.sh run mutate gate and tri-spine CLI fan-out."
+  detail_file: "implementation-decisions/IMPL-CLN_ZIP_DEV_ALL_RUN.yaml"
+  name: "dev-all.sh cmd_run fan-out"
+  status: "Active"
 IMPL-CLN_ZIP_DRY_RUN_GO:
   detail_file: "implementation-decisions/IMPL-CLN_ZIP_DRY_RUN_GO.yaml"
   name: "Go dry-run"

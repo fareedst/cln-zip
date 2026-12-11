@@ -3,8 +3,8 @@ import { isPruneError } from "../prune/pruner.js";
 import { colorEnabled, newReporter } from "../report/reporter.js";
 import { newZipTreePruner } from "../prune/pruner.js";
 import { writeExamplesHelp, writeHelp } from "./help.js";
-import { parseArgv as parseSelectionArgv } from "../selection/options.ts";
-import { runInspect, usesSelectionPipeline } from "../selection/pipeline.ts";
+import { parseArgv as parseSelectionArgv } from "../selection/options.js";
+import { runInspect, usesSelectionPipeline } from "../selection/pipeline.js";
 import { MissingArgError, UsageError } from "./errors.js";
 import { parseArgv } from "./parse.js";
 

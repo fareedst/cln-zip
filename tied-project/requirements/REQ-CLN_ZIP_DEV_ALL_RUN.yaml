@@ -1,0 +1,37 @@
+REQ-CLN_ZIP_DEV_ALL_RUN:
+  category: "Functional"
+  description: "scripts/dev-all.sh run fans one product argv to the three implementation spines with stderr banners and an exit summary. Empty product argv maps to --help on each spine. Mutating argv is refused unless the harness flag --allow-mutate is set."
+  name: "dev-all run tri-spine CLI fan-out"
+  priority: "P2"
+  rationale:
+    why: "Operators need one command to compare CLI behavior across spines without invoking each binary separately."
+  satisfaction_criteria:
+    - id: "SC-RUN-01"
+      metric: "S-03"
+      text: "dev-all.sh run with no product args prints three labeled help menus and exits 0 when build artifacts exist"
+    - id: "SC-RUN-02"
+      metric: "S-04"
+      text: "Safe inspect argv runs all three spines with banners"
+    - id: "SC-RUN-03"
+      metric: "S-05"
+      text: "Mutating argv without --allow-mutate exits 2 and invokes no spine"
+    - id: "SC-RUN-04"
+      metric: "S-06"
+      text: "--allow-mutate forwards mutating argv; all three spines run"
+    - id: "SC-RUN-05"
+      metric: "S-07"
+      text: "Missing Go binary or TS dist entry exits 2 with build hint"
+    - id: "SC-RUN-06"
+      metric: "S-08"
+      text: "build, test, and clean still behave as before"
+  status: "Planned"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_DEV_ALL_RUN"
+    implementation:
+      - "IMPL-CLN_ZIP_DEV_ALL_RUN"
+    tests:
+      - "tied-project/working/REQ-CLN_ZIP_DEV_ALL_RUN/test-strategy.md"
+  validation_criteria:
+    - coverage: "test-strategy S-01..S-08"
+      method: "Manual shell checks"

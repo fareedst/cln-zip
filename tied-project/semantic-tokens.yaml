@@ -4,9 +4,15 @@ ARCH-CLN_ZIP_ARCHIVE_PROBE_TS:
 ARCH-CLN_ZIP_ARGV_PRESCAN_TS:
   category: "architecture"
   description: "TypeScript argv prescan layout"
+ARCH-CLN_ZIP_DEV_ALL_RUN:
+  category: "architecture"
+  description: "dev-all run harness fan-out contract"
 ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS:
   category: "architecture"
   description: "TypeScript gitignore engine layout"
+ARCH-CLN_ZIP_HELP_FULL_CATALOG:
+  category: "architecture"
+  description: "Full help catalog contract"
 ARCH-CLN_ZIP_LIBRARY_LAYOUT_RUBY:
   category: "architecture"
   description: "Ruby lib/cln_zip load order"
@@ -67,6 +73,9 @@ IMPL-CLN_ZIP_COLOR_RUBY:
 IMPL-CLN_ZIP_COLOR_TS:
   category: "implementation"
   description: "TypeScript color palette"
+IMPL-CLN_ZIP_DEV_ALL_RUN:
+  category: "implementation"
+  description: "dev-all.sh cmd_run fan-out"
 IMPL-CLN_ZIP_DRY_RUN_GO:
   category: "implementation"
   description: "repair erroneous Wave B substring rename"
@@ -163,9 +172,15 @@ IMPL-CLN_ZIP_ZIP_IO_TS:
 REQ-CLN_ZIP_ARCHIVE_QUERY:
   category: "requirement"
   description: "Archive query selection pipeline and CLI"
+REQ-CLN_ZIP_DEV_ALL_RUN:
+  category: "requirement"
+  description: "dev-all run tri-spine CLI fan-out"
 REQ-CLN_ZIP_GO_SPINE:
   category: "requirement"
   description: "Go implementation spine with Ruby parity"
+REQ-CLN_ZIP_HELP_FULL_CATALOG:
+  category: "requirement"
+  description: "Full --help flag catalog"
 REQ-CLN_ZIP_LIBRARY_API:
   category: "requirement"
   description: "In-repo library API for embedders"

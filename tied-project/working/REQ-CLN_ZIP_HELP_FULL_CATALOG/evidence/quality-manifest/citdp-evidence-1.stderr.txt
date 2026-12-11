@@ -1,0 +1,32 @@
+Error: $HOME must be set to run brew.
+Error: $HOME must be set to run brew.
+mkdir: /.rbenv: Read-only file system
+mkdir: /.rbenv: Read-only file system
+cln-zip.rb:13:in `require_relative': /Users/fareed/Documents/dev/ruby/cln-zip/lib/cln_zip.rb:29: syntax error, unexpected ..., expecting ')' (SyntaxError)
+def load_gitignore_rules(...)
+                         ^~~
+/Users/fareed/Documents/dev/ruby/cln-zip/lib/cln_zip.rb:30: syntax error, unexpected ..., expecting ')'
+...ClnZip.load_gitignore_rules(...)
+...                            ^~~
+/Users/fareed/Documents/dev/ruby/cln-zip/lib/cln_zip.rb:37: syntax error, unexpected ..., expecting ')'
+def color_enabled?(...)
+                   ^~~
+/Users/fareed/Documents/dev/ruby/cln-zip/lib/cln_zip.rb:38: syntax error, unexpected ..., expecting ')'
+... ClnZip::CLI.color_enabled?(...)
+...                            ^~~
+/Users/fareed/Documents/dev/ruby/cln-zip/lib/cln_zip.rb:41: syntax error, unexpected ..., expecting ')'
+def help_text(...)
+              ^~~
+/Users/fareed/Documents/dev/ruby/cln-zip/lib/cln_zip.rb:42: syntax error, unexpected ..., expecting ')'
+  ClnZip::CLI.help_text(...)
+                        ^~~
+/Users/fareed/Documents/dev/ruby/cln-zip/lib/cln_zip.rb:49: syntax error, unexpected ..., expecting ')'
+def parse_cli(...)
+              ^~~
+/Users/fareed/Documents/dev/ruby/cln-zip/lib/cln_zip.rb:50: syntax error, unexpected ..., expecting ')'
+  ClnZip::CLI.parse_cli(...)
+                        ^~~
+/Users/fareed/Documents/dev/ruby/cln-zip/lib/cln_zip.rb:57: dynamic constant assignment
+MULTI_TARGET_OPTIONS = ClnZip::CLI::MULTI_TARGET_...
+^~~~~~~~~~~~~~~~~~~~
+	from cln-zip.rb:13:in `<main>'

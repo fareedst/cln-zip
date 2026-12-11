@@ -1,0 +1,129 @@
+{
+  "change_definition": {
+    "current_behavior": "scripts/dev-all.sh supports build, test, and clean only; operators must invoke ruby/go/ts cln-zip CLIs separately to compare behavior.",
+    "desired_behavior": "scripts/dev-all.sh run fans one product argv to Ruby, Go, and TypeScript spines with stderr banners and exit summary; empty argv maps to --help on each spine; mutating argv is refused unless --allow-mutate.",
+    "non_goals": [
+      "Auto-diff of spine outputs",
+      "Auto-build inside run",
+      "Changing product CLI parsers or help-spec",
+      "Merging run into verify-spines.sh"
+    ],
+    "success_criteria": [
+      "SC-RUN-01..06 in PLAN.md",
+      "test-strategy S-01..S-08 pass"
+    ],
+    "unchanged_behavior": "dev-all build/test/clean; verify-spines.sh; product CLI contracts"
+  },
+  "completion_criteria": {
+    "checklist_gate": {
+      "dispositions": [
+        "completed",
+        "not_applicable",
+        "pending",
+        "waived"
+      ],
+      "fail_closed": true,
+      "phases": [
+        "close_out",
+        "pre_implementation",
+        "verification"
+      ]
+    },
+    "verification_gate_notes": "minimal depth; advisory gate_policy; harness-only Mode B if raised"
+  },
+  "evidence": {
+    "command_seq": [
+      "./scripts/dev-all.sh build",
+      "./scripts/dev-all.sh run",
+      "./scripts/dev-all.sh run -- --list testdata/archives/mixed-entries.zip",
+      "./scripts/verify-spines.sh"
+    ],
+    "proof_boundaries": [
+      "No mutation of committed testdata/archives without OS-temp copy",
+      "Harness checks only; no new product unit tests required"
+    ]
+  },
+  "impact_analysis": {
+    "impl_inventory_notes": "Extend scripts/dev-all.sh; README harness docs; thin TIED REQ/ARCH/IMPL",
+    "modules_or_boundaries": "scripts/dev-all.sh; README.md; tied-project YAML for DEV_ALL_RUN tokens",
+    "tied_tokens_affected": [
+      "REQ-TIED_MULTI_LANGUAGE_CLIENT"
+    ],
+    "tied_tokens_new": [
+      "REQ-CLN_ZIP_DEV_ALL_RUN",
+      "ARCH-CLN_ZIP_DEV_ALL_RUN",
+      "IMPL-CLN_ZIP_DEV_ALL_RUN"
+    ]
+  },
+  "leap_feedback": {
+    "divergences_from_analysis": "none yet",
+    "record_status": "draft",
+    "tied_stack_updates_required": [
+      "Author REQ ARCH IMPL before or with cmd_run implementation"
+    ]
+  },
+  "record_identity": {
+    "change_request_id": "REQ-CLN_ZIP_DEV_ALL_RUN",
+    "recorded_at": "2026-12-11",
+    "title": "dev-all.sh run tri-spine CLI fan-out"
+  },
+  "risk_analysis": {
+    "abuse_cases": [
+      "Operator uses --allow-mutate on the same zip three times; later spines see rewritten archive — documented; require temp copy in tests"
+    ],
+    "adversarial_inquiry": {
+      "assurance_profile": "baseline-functional",
+      "depth_tier": "minimal",
+      "gate_policy": "advisory",
+      "prior_depth_tier": null,
+      "research_profile": "baseline",
+      "rationale": "Harness-only bash fan-out; no product CLI contract change; shell S-01..S-08 suffice",
+      "not_applicable_policy": {
+        "sub-adversarial-inquiry-pass": "minimal depth; harness mutate gate + labeled fan-out proved by shell checks"
+      },
+      "eligibility_triggers_matched": [
+
+      ],
+      "evidence_references": [
+        "tied-project/working/REQ-CLN_ZIP_DEV_ALL_RUN/PLAN.md",
+        "tied-project/working/REQ-CLN_ZIP_DEV_ALL_RUN/test-strategy.md",
+        "tied-project/working/REQ-CLN_ZIP_DEV_ALL_RUN/evidence/not-applicable-adversarial-pre-implementation.md",
+        "scripts/dev-all.sh"
+      ],
+      "disconfirming_observations": [
+        "If mutate argv without --allow-mutate still prints RUBY/GO/TYPESCRIPT banners, the gate failed closed incorrectly",
+        "If empty run exits nonzero after a successful build, help fan-out regressed"
+      ],
+      "counterexamples": [
+        "Mutating argv without --allow-mutate must not invoke any spine",
+        "Empty run must not be classified as mutating"
+      ],
+      "falsification_questions": [
+        "Does run without --allow-mutate invoke a spine on --exclude-dir + zip?",
+        "Does run with no args print three help menus after build?",
+        "Does missing go/cln-zip-go exit 2 with a build hint?"
+      ],
+      "open_questions": [
+
+      ]
+    },
+    "regression_risks": [
+      "Changing main() arity must not break build|test|clean single-arg dispatch"
+    ],
+    "security_considerations": [
+      "Default refuse in-place multi-spine rewrite"
+    ]
+  },
+  "test_strategy": {
+    "adequacy_notes": "Manual shell checks S-01..S-08; no product RED suite",
+    "design_reference": "tied-project/working/REQ-CLN_ZIP_DEV_ALL_RUN/test-strategy.md",
+    "environments": [
+      "macOS local with Ruby/Go/Node toolchains"
+    ],
+    "proof_classes": [
+      "Harness shell behavior",
+      "Mutate gate",
+      "Tri-spine fan-out labeling"
+    ]
+  }
+}

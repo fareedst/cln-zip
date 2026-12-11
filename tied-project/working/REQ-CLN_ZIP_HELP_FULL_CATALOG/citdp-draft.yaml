@@ -1,0 +1,85 @@
+CITDP-REQ-CLN_ZIP_HELP_FULL_CATALOG:
+  change_definition:
+    current_behavior: "Ruby and Go --help emit short help-spec USAGE sections; TypeScript falls back to a legacy Options list missing archive-query flags because help-spec.yaml is absent from ts/dist after tsc."
+    desired_behavior: "--help on all three spines emits a full flag catalog aligned to Ruby OptionParser; --examples remains help-spec driven; TS build packages help-spec.yaml into dist."
+    non_goals:
+      - "Byte-identical help text across spines"
+      - "Moving full catalog into help-spec.yaml"
+      - "Changing CLI flag semantics"
+    success_criteria:
+      - "SC-HELP-01..06 in PLAN.md"
+      - "test-strategy S-01..S-06 pass"
+    unchanged_behavior: "--examples catalog; help-spec embed staleness tests; product parse/prune behavior"
+  completion_criteria:
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+  evidence:
+    command_seq:
+      - "ruby cln-zip.rb --help"
+      - "./go/cln-zip-go --help"
+      - "cd ts && npm run build && node dist/cmd/clnzip/cli.js --help"
+      - "./scripts/verify-spines.sh"
+    proof_boundaries:
+      - "Flag-presence parity only; formatting may differ"
+  impact_analysis:
+    modules_or_boundaries: "lib/cln_zip/cli.rb; go/internal/clnzip/cli/help.go + run.go; ts/src/internal/cli/help.ts + package.json build; IMPL-CLN_ZIP_CLI_HELP_*"
+    tied_tokens_affected:
+      - "IMPL-CLN_ZIP_CLI_HELP_RUBY"
+      - "IMPL-CLN_ZIP_CLI_HELP_GO"
+      - "IMPL-CLN_ZIP_CLI_HELP_TS"
+      - "REQ-CLN_ZIP_ARCHIVE_QUERY"
+    tied_tokens_new:
+      - "REQ-CLN_ZIP_HELP_FULL_CATALOG"
+      - "ARCH-CLN_ZIP_HELP_FULL_CATALOG"
+  leap_feedback:
+    divergences_from_analysis: "none yet"
+    record_status: "draft"
+    tied_stack_updates_required:
+      - "LEAP CLI_HELP IMPL pseudocode for full catalog on --help"
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_HELP_FULL_CATALOG"
+    recorded_at: "2026-12-11"
+    title: "Full --help flag catalog tri-spine"
+  risk_analysis:
+    abuse_cases:
+      - "None beyond help text length; no new mutation paths"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      depth_tier: "minimal"
+      gate_policy: "advisory"
+      prior_depth_tier: null
+      research_profile: "baseline"
+      rationale: "Help-text parity only; shell token checks suffice"
+      not_applicable_policy:
+        sub-adversarial-inquiry-pass: "minimal depth; help catalog presence checks S-01..S-06"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/PLAN.md"
+        - "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/test-strategy.md"
+        - "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/not-applicable-adversarial-pre-implementation.md"
+      disconfirming_observations:
+        - "If Ruby --help still prints only USAGE/PATTERN SEMANTICS without Options flags, short-help path remains"
+        - "If TS --help lacks --list after build, catalog expansion failed"
+      counterexamples:
+        - "Go WriteShortHelp must not be the --help path"
+        - "Missing dist help-spec must not break --examples after build"
+      falsification_questions:
+        - "Does each spine --help contain --keep-path and --list?"
+        - "Does ts/dist/internal/cli/help-spec.yaml exist after npm run build?"
+      open_questions: []
+    regression_risks:
+      - "help_examples_test / embed staleness if packaging breaks"
+    security_considerations:
+      - "Help-only; no archive I/O in new paths"
+  test_strategy:
+    design_reference: "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/test-strategy.md"
+    adequacy_notes: "Token-presence shell checks; verify-spines for embed"

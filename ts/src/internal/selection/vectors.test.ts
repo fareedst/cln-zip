@@ -4,10 +4,10 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { mustNewClassifier } from "../classify/classifier.ts";
-import { repoRoot } from "../fixtures/repo_root.ts";
-import { SelectionEngine } from "./engine.ts";
-import { parseArgv, UnsupportedFlagError } from "./options.ts";
+import { mustNewClassifier } from "../classify/classifier.js";
+import { repoRoot } from "../fixtures/repo_root.js";
+import { SelectionEngine } from "./engine.js";
+import { parseArgv, UnsupportedFlagError } from "./options.js";
 
 type VectorCase = {
   id: string;

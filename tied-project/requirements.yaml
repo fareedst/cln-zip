@@ -20,6 +20,13 @@ REQ-CLN_ZIP_CLI_CONTRACT:
   name: "Command-line contract"
   priority: "P2"
   status: "Planned"
+REQ-CLN_ZIP_DEV_ALL_RUN:
+  category: "Functional"
+  description: "scripts/dev-all.sh run executes one cln-zip argv across Ruby, Go, and TypeScript spines with labeled output; empty argv shows help; mutating argv refused unless --allow-mutate."
+  detail_file: "requirements/REQ-CLN_ZIP_DEV_ALL_RUN.yaml"
+  name: "dev-all run tri-spine CLI fan-out"
+  priority: "P2"
+  status: "Implemented"
 REQ-CLN_ZIP_EXCLUDE_PATTERN_SEMANTICS:
   category: "Functional"
   description: "--exclude-dir matches consecutive path components; --exclude-file matches non-directory entries only; a leading slash anchors to the ZIP root."
@@ -41,6 +48,47 @@ REQ-CLN_ZIP_GO_SPINE:
   name: "Go implementation spine"
   priority: "P1"
   status: "Planned"
+REQ-CLN_ZIP_HELP_FULL_CATALOG:
+  category: "Functional"
+  description: "Tri-spine --help emits a full flag catalog aligned to Ruby OptionParser (archive-query + legacy options); --examples remains help-spec driven; TypeScript build packages help-spec.yaml into dist."
+  detail_file: "requirements/REQ-CLN_ZIP_HELP_FULL_CATALOG.yaml"
+  name: "Full --help flag catalog (tri-spine)"
+  priority: "P1"
+  related_requirements:
+    depends_on:
+      - "REQ-CLN_ZIP_ARCHIVE_QUERY"
+  satisfaction_criteria:
+    - id: "SC-HELP-01"
+      metric: "ruby_help_flag_tokens"
+      text: "Ruby --help includes minimum and extended flag tokens"
+    - id: "SC-HELP-02"
+      metric: "go_help_flag_tokens"
+      text: "Go --help includes the same tokens"
+    - id: "SC-HELP-03"
+      metric: "ts_help_flag_tokens"
+      text: "TS dist CLI --help includes the same tokens"
+    - id: "SC-HELP-04"
+      metric: "examples_after_build"
+      text: "--examples works on all three spines after build"
+    - id: "SC-HELP-05"
+      metric: "verify_spines_help_embed"
+      text: "verify-spines and help-spec embed staleness green"
+    - id: "SC-HELP-06"
+      metric: "dev_all_run_list_token"
+      text: "dev-all.sh run shows three full catalogs with --list each"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_HELP_FULL_CATALOG"
+    implementation:
+      - "IMPL-CLN_ZIP_CLI_HELP_GO"
+      - "IMPL-CLN_ZIP_CLI_HELP_RUBY"
+      - "IMPL-CLN_ZIP_CLI_HELP_TS"
+    tests:
+      - "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/test-strategy.md"
+  validation_criteria:
+    - coverage: "SC-HELP-01..06"
+      method: "Shell token-presence checks and verify-spines"
 REQ-CLN_ZIP_HIDE_UNCHANGED:
   category: "Functional"
   description: "By default, input ZIP archives with no prunable entries produce no success output and skip the exclusive-lock rewrite path after a read-only probe. --show-unchanged restores the (unchanged) summary line and JSONL zip_result."

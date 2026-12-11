@@ -199,13 +199,18 @@ scripts/verify-spines.sh
 
 ### Developer harness
 
-Build, test, and remove local compile artifacts for all three spines:
+Build, test, and remove local compile artifacts for all three spines. **`run`** fans one cln-zip argv across Ruby, Go, and TypeScript with labeled stderr banners ([REQ-CLN_ZIP_DEV_ALL_RUN](tied-project/requirements/REQ-CLN_ZIP_DEV_ALL_RUN.yaml)):
 
 ```bash
 scripts/dev-all.sh build
 scripts/dev-all.sh test    # same as scripts/verify-spines.sh
 scripts/dev-all.sh clean   # ts/dist, Go binary, etc. (not node_modules)
+scripts/dev-all.sh run                                    # each spine: --help
+scripts/dev-all.sh run -- --list testdata/archives/mixed-entries.zip
+scripts/dev-all.sh run --allow-mutate -- --exclude-dir node_modules /tmp/copy.zip
 ```
+
+Empty `run` maps to `--help` on every spine. Mutating argv is refused unless `--allow-mutate` (use a zip **copy**). Inspect flags (`--list` / `--find` / `--dry-run` / `--explain` / `--count`) and help/examples are safe without that flag.
 
 ## TIED and agents
 

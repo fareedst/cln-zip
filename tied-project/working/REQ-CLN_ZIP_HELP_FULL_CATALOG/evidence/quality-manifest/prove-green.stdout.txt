@@ -1,0 +1,31 @@
+# S-01 Ruby
+4:Use --list to inspect all entries without exclude rules.
+5:Other modes require at least one exclude source unless only listing.
+8:        --list                       List all stored entries (no exclude rules required)
+25:        --verbose                    Also list protected entries
+26:        --format FMT                 text, csv, or tsv (find/list)
+# S-02 Go
+4:Use --list to inspect all entries without exclude rules.
+5:Other modes require at least one exclude source unless only listing.
+8:  --list                  List all stored entries (no exclude rules required)
+25:  --verbose               Also list protected entries
+26:  --format FMT            text, csv, or tsv (find/list)
+# S-03 TS
+4:Use --list to inspect all entries without exclude rules.
+5:Other modes require at least one exclude source unless only listing.
+8:  --list                  List all stored entries (no exclude rules required)
+25:  --verbose               Also list protected entries
+26:  --format FMT            text, csv, or tsv (find/list)
+# S-04 examples exit
+ruby_examples:0
+go_examples:0
+ts_examples:0
+# S-05 verify-spines (already green; see /tmp/verify-spines-help.log)
+# S-06
+1:===== RUBY =====
+9:        --list                       List all stored entries (no exclude rules required)
+50:===== GO =====
+58:  --list                  List all stored entries (no exclude rules required)
+99:===== TYPESCRIPT =====
+107:  --list                  List all stored entries (no exclude rules required)
+148:===== SUMMARY =====

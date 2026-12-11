@@ -9,7 +9,7 @@
   "scripts": {
     "test": "tsx --test $(find src -name '*.test.ts' | tr '\\n' ' ')",
     "typecheck": "tsc -b",
-    "build": "tsc -b"
+    "build": "tsc -b && mkdir -p dist/internal/cli && cp src/internal/cli/help-spec.yaml dist/internal/cli/help-spec.yaml"
   },
   "bin": {
     "cln-zip-ts": "./dist/cmd/clnzip/cli.js"

@@ -36,9 +36,8 @@ func Run(argv []string) int {
 		return 0
 	}
 	if cfg.Help {
-		if err := WriteShortHelp(cfg.Stdout); err != nil {
-			WriteHelp(cfg.Stdout, cfg.JSONL, cfg.NoColor)
-		}
+		// [IMPL-CLN_ZIP_CLI_HELP_GO] [REQ-CLN_ZIP_HELP_FULL_CATALOG] Full catalog, not short help-spec.
+		WriteHelp(cfg.Stdout, cfg.JSONL, cfg.NoColor)
 		return 0
 	}
 

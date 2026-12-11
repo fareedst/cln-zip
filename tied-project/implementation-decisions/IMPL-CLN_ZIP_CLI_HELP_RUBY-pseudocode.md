@@ -1,31 +1,53 @@
-# [IMPL-CLN_ZIP_CLI_HELP_RUBY] [ARCH-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_ARCHIVE_QUERY] — Load help-spec fixture for --help and --examples.
+# [IMPL-CLN_ZIP_CLI_HELP_RUBY] [ARCH-CLN_ZIP_HELP_FULL_CATALOG] [REQ-CLN_ZIP_HELP_FULL_CATALOG] [REQ-CLN_ZIP_ARCHIVE_QUERY]
 
 Grammar-Version: v2
 
-## Help spec loading
+// [IMPL-CLN_ZIP_CLI_HELP_RUBY] [ARCH-CLN_ZIP_HELP_FULL_CATALOG] [REQ-CLN_ZIP_HELP_FULL_CATALOG] How: --help emits OptionParser full catalog; --examples loads help-spec fixture.
 
-- [IMPL-CLN_ZIP_CLI_HELP_RUBY] [ARCH-CLN_ZIP_REPORTER] [REQ-CLN_ZIP_ARCHIVE_QUERY] How: read fixtures/cli/help-spec.yaml at runtime from repo-relative path.
-procedure LOAD_HELP_SPEC:
-  Contract:
-    INPUT: repo_root
-    OUTPUT: help_spec document
-    PRE: fixture file exists in development and test layouts
-    POST: success => sections and example ids available to --help and --examples
-    EFFECTS: IO
-    TERMINATION: total
-  READ yaml fixture
-  RETURN help_spec
+## RENDER_HELP_FULL
 
-procedure RENDER_HELP_SHORT:
-  Contract:
-    INPUT: help_spec
-    OUTPUT: stdout text
-    EFFECTS: IO
-  EMIT USAGE, PATTERN SEMANTICS pointer, EXAMPLES pointer per PLAN section order
+// [IMPL-CLN_ZIP_CLI_HELP_RUBY] [ARCH-CLN_ZIP_HELP_FULL_CATALOG] [REQ-CLN_ZIP_HELP_FULL_CATALOG] How: OptionParser.help plus plural-options note; not short help-spec.
 
-procedure RENDER_EXAMPLES_CATALOG:
-  Contract:
-    INPUT: help_spec
-    OUTPUT: full categorized examples on stdout
-    EFFECTS: IO
-  EMIT all categories from fixture
+INPUT:
+  io: writable
+  options: CLI options hash
+
+OUTPUT:
+  full flag catalog text on io
+
+PRE:
+  build_option_parser defines all archive-query and legacy flags
+
+POST:
+  catalog includes --list --find --keep-path --examples and plural note
+
+EFFECTS:
+  IO write
+
+FAILURE_MODES:
+  none for help path
+
+TERMINATION:
+  total
+
+procedure RENDER_HELP_FULL:
+  text = OptionParser.help from build_option_parser
+  APPEND plural options note for --exclude-dirs --exclude-files --gitignore-files --zips
+  optionally colorize
+  WRITE text to io
+
+## RENDER_EXAMPLES_CATALOG
+
+// [IMPL-CLN_ZIP_CLI_HELP_RUBY] [REQ-CLN_ZIP_ARCHIVE_QUERY] How: help-spec examples only.
+
+INPUT:
+  help_spec from fixtures/cli/help-spec.yaml
+
+OUTPUT:
+  categorized examples on stdout
+
+EFFECTS:
+  IO
+
+TERMINATION:
+  total

@@ -7,9 +7,9 @@ import {
   parsePattern,
   subsequenceMatch,
   suffixMatch,
-} from "../classify/exclude.ts";
-import type { GitignoreRuleSet } from "../gitignore/ruleset.ts";
-import type { SelectionOptions } from "./options.ts";
+} from "../classify/exclude.js";
+import type { RuleSet } from "../gitignore/ruleset.js";
+import type { SelectionOptions } from "./options.js";
 
 type EntryMeta = { name: string; size: number; directory: boolean };
 
@@ -51,7 +51,7 @@ export class SelectionEngine {
 
   constructor(
     private opts: SelectionOptions,
-    private git: GitignoreRuleSet | null,
+    private git: RuleSet | null,
   ) {
     this.rules = this.compileRules();
   }
@@ -59,7 +59,7 @@ export class SelectionEngine {
   static async evaluateArchive(
     zipPath: string,
     opts: SelectionOptions,
-    git: GitignoreRuleSet | null = null,
+    git: RuleSet | null = null,
   ): Promise<EvaluationResult> {
     const engine = new SelectionEngine(opts, git);
     return engine.evaluateArchive(zipPath);

@@ -101,16 +101,18 @@ module ClnZip
       io.respond_to?(:tty?) && io.tty? && !no_color && ENV["NO_COLOR"].to_s.empty?
     end
 
+    # [IMPL-CLN_ZIP_CLI_HELP_RUBY] [REQ-CLN_ZIP_HELP_FULL_CATALOG] Full OptionParser catalog + plural note.
     def help_text(io, options)
       color = color_enabled?(io, no_color: options[:no_color]) && !options[:jsonl]
-      if archive_query_help?
-        buffer = StringIO.new
-        HelpSpec.render_short(buffer)
-        buffer.puts "Common options include --dry-run, --jsonl, --no-color, --find, and --list."
-        text = buffer.string
-      else
-        text = build_option_parser(options).help
-      end
+      text = build_option_parser(options).help
+      text += <<~PLURAL
+
+        Plural options (targets until next option or --):
+          --exclude-dirs PATTERN...
+          --exclude-files PATTERN...
+          --gitignore-files FILE...
+          --zips FILE.zip...
+      PLURAL
 
       if color
         text = text.lines.map do |line|
@@ -125,10 +127,6 @@ module ClnZip
       end
 
       io.write(text)
-    end
-
-    def archive_query_help?
-      HelpSpec.spec_path.file?
     end
 
     def build_option_parser(options)
@@ -228,13 +226,7 @@ module ClnZip
         end
 
         opts.on("-h", "--help", "Show this help") do
-          if archive_query_help?
-            HelpSpec.render_short($stdout)
-            $stdout.puts "Common options include --dry-run, --jsonl, --find, and --list."
-            $stdout.puts "Run --examples for the full categorized example catalog."
-          else
-            help_text($stdout, options)
-          end
+          help_text($stdout, options)
           exit 0
         end
       end
@@ -357,7 +349,8 @@ module ClnZip
     rescue OptionParser::ParseError => e
       warn e.message
       warn
-      warn build_option_parser(fresh_options).help
+      # [IMPL-CLN_ZIP_CLI_HELP_RUBY] [REQ-CLN_ZIP_HELP_FULL_CATALOG] Same full catalog on usage errors.
+      help_text($stderr, fresh_options)
       exit 2
     rescue ClnZip::ZipTreePruner::PruneError => e
       warn "FAILED: #{e.message}" unless defined?(cli) && cli && cli[:jsonl]

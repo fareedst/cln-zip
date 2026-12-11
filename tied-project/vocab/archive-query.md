@@ -13,7 +13,8 @@
 | **prune set** | Entries selected for removal after select, boolean composition, and protect. |
 | **find mode** | `--find`: report the prune set; never writes. |
 | **apply** | Explicit authorization for mutation when safety options are used; optional for legacy in-place write. |
-| **help-spec** | `fixtures/cli/help-spec.yaml` — shared examples and section text (parity class C). |
+| **help-spec** | `fixtures/cli/help-spec.yaml` — shared **`--examples`** catalog and short section text (parity class C). Not the source of `--help`. |
+| **full help catalog** | Complete `--help` options list aligned to Ruby `OptionParser` (archive-query + legacy flags) on all spines ([REQ-CLN_ZIP_HELP_FULL_CATALOG](../working/REQ-CLN_ZIP_HELP_FULL_CATALOG/PLAN.md)). |
 | **rule hit** | Explain output tying an entry to a specific rule id (`--explain`). |
 | **rule id** | Stable string `{source}:{ordinal}` on compiled rules (sources frozen in `fixtures/selection/vectors.json` meta). Winning rule id is the first matching exclude rule in compile order before protect. |
 | **winning rule** | The exclude rule id reported by `--explain` for a prune-set entry; not used on `--list` output. |

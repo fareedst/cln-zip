@@ -1,0 +1,87 @@
+CITDP-REQ-CLN_ZIP_HELP_FULL_CATALOG:
+  change_definition:
+    current_behavior: "Ruby and Go --help emitted short help-spec USAGE; TypeScript fell back to incomplete legacy Options when dist lacked help-spec.yaml."
+    desired_behavior: "--help on all three spines emits full OptionParser-aligned flag catalog; --examples remains help-spec driven; TS build packages help-spec.yaml into dist."
+    non_goals:
+      - "Byte-identical help text across spines"
+      - "Changing CLI flag semantics"
+      - "Moving full catalog into help-spec.yaml"
+    success_criteria:
+      - "SC-HELP-01..06 in PLAN.md"
+      - "test-strategy S-01..S-06 pass"
+    unchanged_behavior: "--examples catalog; help-spec embed staleness tests; product parse/prune behavior"
+  completion_criteria:
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+  evidence:
+    command_seq:
+      - "ruby cln-zip.rb --help"
+      - "./go/cln-zip-go --help"
+      - "cd ts && npm run build && node dist/cmd/clnzip/cli.js --help"
+      - "./scripts/verify-spines.sh"
+      - "./scripts/dev-all.sh run"
+    green_stdout_ref: "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/quality-manifest/prove-green.stdout.txt"
+    proof_boundaries:
+      - "Flag-presence parity only; formatting may differ"
+  impact_analysis:
+    modules_or_boundaries: "lib/cln_zip/cli.rb; go/internal/clnzip/cli/help.go + run.go; ts/src/internal/cli/help.ts + package.json build; IMPL-CLN_ZIP_CLI_HELP_*"
+    tied_tokens_affected:
+      - "IMPL-CLN_ZIP_CLI_HELP_GO"
+      - "IMPL-CLN_ZIP_CLI_HELP_RUBY"
+      - "IMPL-CLN_ZIP_CLI_HELP_TS"
+      - "REQ-CLN_ZIP_ARCHIVE_QUERY"
+    tied_tokens_new:
+      - "ARCH-CLN_ZIP_HELP_FULL_CATALOG"
+      - "REQ-CLN_ZIP_HELP_FULL_CATALOG"
+  leap_feedback:
+    divergences_from_analysis: "none"
+    record_status: "recorded"
+    tied_stack_updates_required:
+      - "LEAP CLI_HELP IMPL pseudocode for full catalog on --help"
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_HELP_FULL_CATALOG"
+    recorded_at: "2026-12-11"
+    title: "Full --help flag catalog tri-spine"
+  risk_analysis:
+    abuse_cases:
+      - "None beyond help text length; no new mutation paths"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      counterexamples:
+        - "Go WriteShortHelp must not be the --help path"
+        - "Missing dist help-spec must not break --examples after build"
+      depth_tier: "minimal"
+      disconfirming_observations:
+        - "If Ruby --help still prints only USAGE/PATTERN SEMANTICS without Options flags, short-help path remains"
+        - "If TS --help lacks --list after build, catalog expansion failed"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/not-applicable-adversarial-pre-implementation.md"
+        - "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/PLAN.md"
+        - "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/test-strategy.md"
+      falsification_questions:
+        - "Does each spine --help contain --keep-path and --list?"
+        - "Does ts/dist/internal/cli/help-spec.yaml exist after npm run build?"
+      gate_policy: "advisory"
+      not_applicable_policy:
+        sub-adversarial-inquiry-pass: "minimal depth; help catalog presence checks S-01..S-06"
+      open_questions: []
+      prior_depth_tier: null
+      rationale: "Help-text parity only; shell token checks suffice"
+      research_profile: "baseline"
+    regression_risks:
+      - "help_examples_test / embed staleness if packaging breaks"
+    security_considerations:
+      - "Help-only; no archive I/O in new paths"
+  test_strategy:
+    adequacy_notes: "Token-presence shell checks; verify-spines for embed; S-01..S-06 green 2026-12-11"
+    design_reference: "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/test-strategy.md"

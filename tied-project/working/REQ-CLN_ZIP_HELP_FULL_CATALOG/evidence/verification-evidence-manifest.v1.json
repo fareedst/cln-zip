@@ -1,0 +1,117 @@
+{
+  "command_results": [
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/quality-manifest/citdp-evidence-1.stderr.txt",
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/quality-manifest/citdp-evidence-1.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "ruby cln-zip.rb --help"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "duration_ms": 148,
+      "exit_code": 1,
+      "id": "citdp-evidence-1",
+      "result": "failed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/quality-manifest/citdp-evidence-2.stderr.txt",
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/quality-manifest/citdp-evidence-2.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "./go/cln-zip-go --help",
+        "bash"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "duration_ms": 106,
+      "exit_code": 0,
+      "id": "citdp-evidence-2",
+      "result": "passed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/quality-manifest/citdp-evidence-3.stderr.txt",
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/quality-manifest/citdp-evidence-3.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "cd ts && npm run build && node dist/cmd/clnzip/cli.js --help"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "duration_ms": 418,
+      "exit_code": 0,
+      "id": "citdp-evidence-3",
+      "result": "passed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/quality-manifest/citdp-evidence-4.stderr.txt",
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/quality-manifest/citdp-evidence-4.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "./scripts/verify-spines.sh",
+        "bash"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "duration_ms": 168,
+      "exit_code": 1,
+      "id": "citdp-evidence-4",
+      "result": "failed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/quality-manifest/citdp-evidence-5.stderr.txt",
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/quality-manifest/citdp-evidence-5.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "./scripts/dev-all.sh run",
+        "bash"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "duration_ms": 233,
+      "exit_code": 1,
+      "id": "citdp-evidence-5",
+      "result": "failed"
+    }
+  ],
+  "commit": "40b5c9cf6fe29b9fc6d35371d15444d748405933",
+  "covered_tokens": [
+    "IMPL-CLN_ZIP_CLI_HELP_GO",
+    "IMPL-CLN_ZIP_CLI_HELP_RUBY",
+    "IMPL-CLN_ZIP_CLI_HELP_TS",
+    "REQ-CLN_ZIP_ARCHIVE_QUERY"
+  ],
+  "environment": {
+    "project_root": "/Users/fareed/Documents/dev/ruby/cln-zip"
+  },
+  "execution_runner": {
+    "entry": "/Users/fareed/Documents/dev/chatgpt/stdd/mcp-server/dist/cli/isolated-verification-runner.js",
+    "mode": "isolated_subprocess"
+  },
+  "human_decisions": {
+    "references": [],
+    "stored_separately": true
+  },
+  "proof_boundaries": [
+    "Flag-presence parity only; formatting may differ"
+  ],
+  "quality_rows": [
+    {
+      "applicability": "applicable",
+      "attribute": "baseline-functional",
+      "evidence_method": "command",
+      "id": "baseline-functional",
+      "rationale": "CITDP quality profile matrix",
+      "result": "pending"
+    }
+  ],
+  "run_id": "run-help-catalog-close-out-2026-12-11b",
+  "schema_version": "verification-evidence-manifest.v1"
+}

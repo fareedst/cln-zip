@@ -1,0 +1,186 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:11b3a2b48ff2180a1d746e69b0ec7961e6e1523ba1e15803c1f5e58f0b74019c",
+      "kind": "verification_evidence_manifest",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/verification-evidence-manifest.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "verification-evidence-manifest.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:1cc2ed0b4bb547c07a3386c1be45f86ca771a84af48a381c428c8d060377379d",
+      "kind": "request_evidence_envelope",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/request-evidence-envelope.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "request-evidence-envelope.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:2e2c919537868985bed2f5a38cc0c59f470ce473dbf34dd6d7bf142678edca72",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/prove-s05-verify-spines.txt",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:2ff71a7bb84b3cc4e1012b90e59f0d28766277fdaad4faf51fc5444a44a9d995",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/gates/close_out-2026-12-11T17-40-23-854Z.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:4442a908cc38cd855ee02c5a772a905b09ceddcb7b4e4d80fecd1b6edb376188",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/closeout-run-close-out-gates.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:4c9c171d185f0bb7b95591088f88b8c491db54bbac6e2424d6817f10fb1244cd",
+      "kind": "not_applicable_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/not-applicable-receipt.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "not-applicable-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:5817d7d0bbd9a5dde406f713038e5f75e1adab6be5c1b90b8c750124d507648c",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/gate-ledger.jsonl",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": "agent-adherence-event.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:753947eb428a454bd8e7f34be790cfb2b5f3b4a1a0c9f792ea31bbe1c7baee0c",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:94f1c7ca1d70a5a2431ecf22663f6f6daa264feeb842d7ddf8af1c53c354d69a",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/citdp-write-args.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:9b3c88f817d1740eacf7f41a5a2b6189948a18f8887deecc0b577c7cdd9ae548",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/not-applicable-adversarial-pre-implementation.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:a4940aaee7a5cf0bfb04644efc7d7c1ec90f6947e3112315c95b9977fe706e8f",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/phase-handoff-build-plan.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:b087ac7930d2f1afff127e6fe0f8133b0d85d89013fe7cebff878a36ba1e343a",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/prove-s01-s06.txt",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:e6b5812a3eba6e20520d83e7816aa8a25225df8b5569536bf9c4d1f80b5cbc28",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/gates/close_out-2026-12-11T17-40-48-908Z.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:f9ca2046cbc68a24bbdd9f61e0b18c30cd6147e7e0e9e37ef77ec671b41bdc4d",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/evidence/tied-verify-args.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": null,
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-12-11T17:40:48.910Z",
+    "generator": "request_evidence_envelope_patch",
+    "revision": 2
+  },
+  "gaps": [],
+  "identity": {
+    "depth_tier": "minimal",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "b0755ab15bb01d0e",
+    "request_token": "REQ-CLN_ZIP_HELP_FULL_CATALOG"
+  },
+  "runs": [
+    {
+      "generator": "persistGateDecisionReceipt",
+      "phase": "close_out",
+      "run_id": "run-help-catalog-close-out-2026-12-11b",
+      "started_at": null
+    }
+  ],
+  "schema_version": "request-evidence-envelope.v1"
+}

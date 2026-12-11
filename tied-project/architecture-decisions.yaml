@@ -38,6 +38,11 @@ ARCH-CLN_ZIP_ARGV_PRESCAN_TS:
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_ARGV_PRESCAN_TS.yaml"
   name: "TypeScript argv prescan layout"
   status: "Planned"
+ARCH-CLN_ZIP_DEV_ALL_RUN:
+  description: "Behavioral contract for scripts/dev-all.sh run: labeled tri-spine CLI fan-out, empty→help, mutate refuse unless --allow-mutate."
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_DEV_ALL_RUN.yaml"
+  name: "dev-all run harness fan-out"
+  status: "Active"
 ARCH-CLN_ZIP_GITIGNORE_ENGINE:
   description: "GitignoreRuleSet and GitignoreWildmatch parse and evaluate gitignore rules separately from the pruner, with last-match-wins and git-style parent exclusion."
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_GITIGNORE_ENGINE.yaml"
@@ -51,6 +56,29 @@ ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS:
   detail_file: "architecture-decisions/ARCH-CLN_ZIP_GITIGNORE_ENGINE_TS.yaml"
   name: "TypeScript gitignore engine layout"
   status: "Planned"
+ARCH-CLN_ZIP_HELP_FULL_CATALOG:
+  cross_references:
+    - "REQ-CLN_ZIP_HELP_FULL_CATALOG"
+  decision: "--help and usage/error help paths emit a full flag catalog. Catalog authority is Ruby OptionParser in lib/cln_zip/cli.rb. Go and TypeScript expand helpBody() to the same flag set with aligned one-line descriptions. --examples remains help-spec driven. Short help-spec sections are not the --help source. TypeScript build packages help-spec.yaml next to the compiled helpspec module."
+  description: "Behavioral contract for tri-spine full --help catalogs and TS help-spec packaging."
+  detail_file: "architecture-decisions/ARCH-CLN_ZIP_HELP_FULL_CATALOG.yaml"
+  implementation_approach:
+    details:
+      - "Go: cfg.Help -> WriteHelp; expand helpBody"
+      - "Ruby: remove short-help branch; append plural-options note"
+      - "TS: writeHelp always helpBody; npm build cp help-spec.yaml"
+    summary: "Route Help to full catalog writers; package TS fixture; LEAP CLI_HELP IMPLs."
+  name: "Full help catalog seam"
+  status: "Active"
+  traceability:
+    implementation:
+      - "IMPL-CLN_ZIP_CLI_HELP_GO"
+      - "IMPL-CLN_ZIP_CLI_HELP_RUBY"
+      - "IMPL-CLN_ZIP_CLI_HELP_TS"
+    requirements:
+      - "REQ-CLN_ZIP_HELP_FULL_CATALOG"
+    tests:
+      - "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/test-strategy.md"
 ARCH-CLN_ZIP_LIBRARY_LAYOUT:
   cross_references:
     - "ARCH-CLN_ZIP_PRUNER_PIPELINE"

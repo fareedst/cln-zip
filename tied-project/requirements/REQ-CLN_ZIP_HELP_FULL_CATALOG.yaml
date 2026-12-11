@@ -1,0 +1,42 @@
+REQ-CLN_ZIP_HELP_FULL_CATALOG:
+  category: "Functional"
+  description: "Make --help on Ruby, Go, and TypeScript print a full flag catalog matching Ruby OptionParser completeness, not the short help-spec USAGE block. --examples stays categorized from fixtures/cli/help-spec.yaml. TS npm build copies help-spec.yaml into dist/internal/cli/. Flag-presence parity is the contract; byte-identical text is not required."
+  implementation_approach:
+    details:
+      - "Flag-presence parity not golden bytes"
+      - "Plural options note after Ruby catalog"
+    summary: "LEAP existing IMPL-CLN_ZIP_CLI_HELP_{RUBY,GO,TS}; Ruby always OptionParser help; Go/TS expand helpBody and route Help to WriteHelp; TS build copies yaml."
+  name: "Full --help flag catalog (tri-spine)"
+  priority: "P1"
+  satisfaction_criteria:
+    - id: "SC-HELP-01"
+      metric: "ruby_help_flag_tokens"
+      text: "Ruby --help includes minimum and extended flag tokens"
+    - id: "SC-HELP-02"
+      metric: "go_help_flag_tokens"
+      text: "Go --help includes the same tokens"
+    - id: "SC-HELP-03"
+      metric: "ts_help_flag_tokens"
+      text: "TS dist CLI --help includes the same tokens"
+    - id: "SC-HELP-04"
+      metric: "examples_after_build"
+      text: "--examples works on all three spines after build"
+    - id: "SC-HELP-05"
+      metric: "verify_spines_help_embed"
+      text: "verify-spines and help-spec embed staleness green"
+    - id: "SC-HELP-06"
+      metric: "dev_all_run_list_token"
+      text: "dev-all.sh run shows three full catalogs with --list each"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_HELP_FULL_CATALOG"
+    implementation:
+      - "IMPL-CLN_ZIP_CLI_HELP_GO"
+      - "IMPL-CLN_ZIP_CLI_HELP_RUBY"
+      - "IMPL-CLN_ZIP_CLI_HELP_TS"
+    tests:
+      - "tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/test-strategy.md"
+  validation_criteria:
+    - coverage: "SC-HELP-01..06"
+      method: "Shell token-presence checks and verify-spines"

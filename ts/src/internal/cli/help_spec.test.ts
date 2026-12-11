@@ -5,12 +5,12 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { repoRoot } from "../fixtures/repo_root.ts";
+import { repoRoot } from "../fixtures/repo_root.js";
 import {
   embeddedHelpSpecBytes,
   loadHelpSpec,
   writeExamplesCatalog,
-} from "./helpspec.ts";
+} from "./helpspec.js";
 
 describe("help-spec embed", () => {
   it("matches repo fixture bytes", async () => {

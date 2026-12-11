@@ -1,0 +1,53 @@
+Staging map (this commit):
+
+HELP_FULL_CATALOG
+- go/internal/clnzip/cli/help.go
+- go/internal/clnzip/cli/run.go
+- lib/cln_zip/cli.rb
+- lib/cln_zip/help_spec.rb
+- ts/package.json
+- ts/src/internal/cli/help.ts
+- ts/src/internal/cli/help_spec.test.ts
+- ts/src/internal/cli/run.ts
+- ts/src/internal/selection/engine.ts
+- ts/src/internal/selection/pipeline.ts
+- ts/src/internal/selection/vectors.test.ts
+- tied-project/requirements/REQ-CLN_ZIP_HELP_FULL_CATALOG.yaml
+- tied-project/architecture-decisions/ARCH-CLN_ZIP_HELP_FULL_CATALOG.yaml
+- tied-project/citdp/CITDP-REQ-CLN_ZIP_HELP_FULL_CATALOG.yaml
+- tied-project/implementation-decisions/IMPL-CLN_ZIP_CLI_HELP_*
+- tied-project/working/REQ-CLN_ZIP_HELP_FULL_CATALOG/
+- tied-project/vocab/archive-query.md
+- CHANGELOG.md
+
+Companion DEV_ALL_RUN (index consistency + same session)
+- scripts/dev-all.sh
+- README.md
+- tied-project/requirements/REQ-CLN_ZIP_DEV_ALL_RUN.yaml
+- tied-project/architecture-decisions/ARCH-CLN_ZIP_DEV_ALL_RUN.yaml
+- tied-project/implementation-decisions/IMPL-CLN_ZIP_DEV_ALL_RUN*
+- tied-project/citdp/CITDP-REQ-CLN_ZIP_DEV_ALL_RUN.yaml
+- tied-project/working/REQ-CLN_ZIP_DEV_ALL_RUN/
+- tied-project/vocab/multi-language-implementation.md
+- tied-project/{requirements,architecture-decisions,implementation-decisions,semantic-tokens}.yaml
+
+Excluded
+- .claude/
+- tied-project/feedback.yaml
+- tied-project/working/REQ-CLN_ZIP_ARCHIVE_QUERY/evidence/* (unrelated handoff drift)
+- ts/tsconfig.tsbuildinfo (regenerable)
+- tied-bundle/working/** (regenerable gates)
+
+---
+
+feat(help): full --help catalog on all spines
+
+Ship OptionParser-aligned --help for Ruby/Go/TS and package
+TS help-spec for --examples. Also land dev-all.sh run fan-out.
+
+REQ-CLN_ZIP_HELP_FULL_CATALOG ARCH-CLN_ZIP_HELP_FULL_CATALOG
+IMPL-CLN_ZIP_CLI_HELP_{RUBY,GO,TS}
+REQ-CLN_ZIP_DEV_ALL_RUN ARCH/IMPL-CLN_ZIP_DEV_ALL_RUN
+
+Completion: machine close_out allowed; envelope blocking_gaps=0;
+process_grade B (thin_ledger warn).
