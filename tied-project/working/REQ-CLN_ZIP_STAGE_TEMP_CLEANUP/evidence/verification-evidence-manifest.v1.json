@@ -1,0 +1,68 @@
+{
+  "command_results": [
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/quality-manifest/citdp-evidence-1.stderr.txt",
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/quality-manifest/citdp-evidence-1.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "cd ts && npm test"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "duration_ms": 876,
+      "exit_code": 0,
+      "id": "citdp-evidence-1",
+      "result": "passed"
+    },
+    {
+      "artifacts": [
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/quality-manifest/citdp-evidence-2.stderr.txt",
+        "/Users/fareed/Documents/dev/ruby/cln-zip/tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/quality-manifest/citdp-evidence-2.stdout.txt"
+      ],
+      "command": [
+        "-lc",
+        "bash",
+        "cd ts && npx tsc -b"
+      ],
+      "cwd": "/Users/fareed/Documents/dev/ruby/cln-zip",
+      "duration_ms": 495,
+      "exit_code": 0,
+      "id": "citdp-evidence-2",
+      "result": "passed"
+    }
+  ],
+  "commit": "5c3bc0f711795286e964a6d8c35f8ad0963b714b",
+  "covered_tokens": [
+    "IMPL-CLN_ZIP_PRUNER_PIPELINE_TS",
+    "REQ-CLN_ZIP_SAFE_REPLACE"
+  ],
+  "environment": {
+    "project_root": "/Users/fareed/Documents/dev/ruby/cln-zip"
+  },
+  "execution_runner": {
+    "entry": "/Users/fareed/Documents/dev/chatgpt/stdd/mcp-server/dist/cli/isolated-verification-runner.js",
+    "mode": "isolated_subprocess"
+  },
+  "human_decisions": {
+    "references": [],
+    "stored_separately": true
+  },
+  "proof_boundaries": [
+    "S-02 uses withCoLocatedArchiveStage throw path in stage.test.ts",
+    "Staging tests use OS temp dirs only"
+  ],
+  "quality_rows": [
+    {
+      "applicability": "applicable",
+      "attribute": "baseline-functional",
+      "evidence_method": "command",
+      "id": "baseline-functional",
+      "rationale": "CITDP quality profile matrix",
+      "result": "pending"
+    }
+  ],
+  "run_id": "close-out-2026-12-11b",
+  "schema_version": "verification-evidence-manifest.v1"
+}

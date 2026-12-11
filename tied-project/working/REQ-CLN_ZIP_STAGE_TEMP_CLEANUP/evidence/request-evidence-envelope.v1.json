@@ -1,0 +1,131 @@
+{
+  "artifacts": [
+    {
+      "content_hash": "sha256:2b9ae38cf91d8719b02c7cf354c32df8121fc1db63d05491cb83e2b51f168634",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/not-applicable-adversarial-pre-implementation.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:757fb13c6356251ddcacd228b594c700411d72059d72d34054c4a2b950d529ba",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/gate-ledger.jsonl",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:89c413ba2d664fe335a1b9423485b0b6f6759c4e258ce9f6a945b0324eb96a3d",
+      "kind": "request_evidence_envelope",
+      "path": "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/request-evidence-envelope.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "request-evidence-envelope.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:977f11e321486aaaf96329dd491e8433e4a530cbbe4d63c40d0fff91a110b655",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/closeout-run-close-out-gates.json",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:a74f460d3f979e9fa41248bee4bc1467fb178ae63125739e999187e5b21a7fb3",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/gates/close_out-2026-12-11T20-20-27-465Z.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:acf87e7563f8517e195269e5b1c843dd908983b5da24a56d79fa7e58cbd69e6a",
+      "kind": "verification_evidence_manifest",
+      "path": "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/verification-evidence-manifest.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "verification-evidence-manifest.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:b606ec7c95f9a7dc085cdcc97398dfba3e4f06753ad4bef62e481dc3280dc359",
+      "kind": "checklist_gate_receipt",
+      "path": "tied-bundle/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/gates/close_out-2026-12-11T20-19-28-065Z.json",
+      "phase": "close_out",
+      "proof_boundaries": [
+        "gate_decision_only"
+      ],
+      "schema_version": "checklist-gate-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:c9a0890c4f4c3cee68b4a9795b246c579db94509021c44d5214bcb7287d6eaa5",
+      "kind": "not_applicable_receipt",
+      "path": "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/not-applicable-receipt.v1.json",
+      "phase": null,
+      "proof_boundaries": [
+        "artifact_presence_only"
+      ],
+      "schema_version": "not-applicable-receipt.v1",
+      "status": "present"
+    },
+    {
+      "content_hash": "sha256:edb6bde8eccee8796dec983ec53b6a4734b66717a65b6983dc4bbb35ecb11792",
+      "kind": "unknown",
+      "path": "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/session-handoff.md",
+      "phase": null,
+      "proof_boundaries": [
+        "discovery_only"
+      ],
+      "schema_version": null,
+      "status": "present"
+    }
+  ],
+  "cross_links": {
+    "citdp_path": null,
+    "evidence_chain_profile_path": null,
+    "tracker_hash": null,
+    "tracker_path": null
+  },
+  "envelope_meta": {
+    "generated_at": "2026-12-11T20:20:27.466Z",
+    "generator": "request_evidence_envelope_patch",
+    "revision": 2
+  },
+  "gaps": [],
+  "identity": {
+    "depth_tier": "minimal",
+    "gate_policy": "advisory",
+    "methodology_snapshot_id": "4.3.0",
+    "project_id": "b0755ab15bb01d0e",
+    "request_token": "REQ-CLN_ZIP_STAGE_TEMP_CLEANUP"
+  },
+  "runs": [
+    {
+      "generator": "persistGateDecisionReceipt",
+      "phase": "close_out",
+      "run_id": "close-out-2026-12-11b",
+      "started_at": null
+    }
+  ],
+  "schema_version": "request-evidence-envelope.v1"
+}

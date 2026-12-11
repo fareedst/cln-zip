@@ -12,6 +12,10 @@
 
 `ClnZip::RewritePlan.build(path, classifier:)` returns a symbol-key Hash (`:changed`, `:removed`, `:kept`, `:removed_names`, …) after archive safety checks. Same contract as the internal archive probe used for hide-unchanged behavior.
 
+## staging directory
+
+On mutating rewrites, the TypeScript spine creates a co-located temporary **staging directory** (names prefixed `.archive.`) beside each archive for `stage.zip`; the pipeline removes the directory in `finally` after success or failure.
+
 ## process hook
 
 Optional block on `ZipTreePruner#prune_files` receives event Hashes (`:type` → `:zip_result`, `:entry_removed`, `:warning`, `:error`, `:run_summary`). Reporter output is separate; pass `reporter: nil` to suppress stdout/stderr reporting.

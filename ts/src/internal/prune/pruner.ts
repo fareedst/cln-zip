@@ -1,5 +1,5 @@
 // [IMPL-CLN_ZIP_PRUNER_PIPELINE_TS]
-import { mkdtemp, realpath, unlink } from "node:fs/promises";
+import { realpath } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { Writable } from "node:stream";
@@ -19,6 +19,7 @@ import {
   validateRewrittenArchive,
 } from "../zipio/signature.js";
 import type { ProcessEvent } from "./events.js";
+import { withCoLocatedArchiveStage } from "./stage.js";
 
 export type { ProcessEvent };
 
@@ -129,9 +130,7 @@ export class ZipTreePruner {
     }
 
     await withExclusiveLock(sourcePath, async (_fh, original) => {
-      const stageDir = await mkdtemp(path.join(path.dirname(sourcePath), ".archive."));
-      const stagePath = path.join(stageDir, "stage.zip");
-      try {
+      await withCoLocatedArchiveStage(sourcePath, async (stagePath) => {
         const keep = (name: string) => !this.classifier.prune(name);
         await rawCopyKept(sourcePath, stagePath, keep);
         const comment = await sourceComment(sourcePath);
@@ -139,9 +138,7 @@ export class ZipTreePruner {
         await validateRewrittenArchive(stagePath, signatures, comment);
         await installArchive(sourcePath, stagePath, original);
         this.reportRewrite(displayPath, rewrite);
-      } finally {
-        await unlink(stagePath).catch(() => undefined);
-      }
+      });
     });
   }
 

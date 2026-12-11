@@ -1,0 +1,100 @@
+DIAGNOSTIC: envelope patch failed for tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/verification-evidence-manifest.v1.json: envelope_revision_conflict
+{
+  "phase": "close_out",
+  "depth_tier": "minimal",
+  "activation_collect": {
+    "skipped": true,
+    "reason": "minimal_depth",
+    "run_id": "close-out-2026-12-11b"
+  },
+  "reconcile": {
+    "ok": true,
+    "report": {
+      "findings": [
+        {
+          "code": "legacy_no_adherence_chain",
+          "detail": {
+            "ledger_path": "/Users/fareed/Documents/dev/ruby/cln-zip/tied-bundle/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/gates/ledger.jsonl"
+          }
+        }
+      ],
+      "ledger_rows": 0,
+      "read_only": true,
+      "process_grade": {
+        "score": 88,
+        "band": "B",
+        "dimensions": [
+          {
+            "name": "tracker_integrity",
+            "score": 100,
+            "weight": 0.3,
+            "gap_codes": []
+          },
+          {
+            "name": "verification_manifest",
+            "score": 100,
+            "weight": 0.25,
+            "gap_codes": []
+          },
+          {
+            "name": "hash_alignment",
+            "score": 100,
+            "weight": 0.2,
+            "gap_codes": []
+          },
+          {
+            "name": "ledger_correlation",
+            "score": 20,
+            "weight": 0.15,
+            "gap_codes": [
+              "thin_ledger"
+            ]
+          },
+          {
+            "name": "typed_evidence_refs",
+            "score": 100,
+            "weight": 0.1
+          }
+        ],
+        "gap_codes": [
+          "thin_ledger"
+        ]
+      }
+    }
+  },
+  "quality_manifest": {
+    "ok": true,
+    "manifest_path": "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/verification-evidence-manifest.v1.json",
+    "schema_version": "verification-evidence-manifest.v1"
+  },
+  "evidence_chain_profile": {
+    "ok": false,
+    "skipped": true,
+    "reason": "no_psa_reports"
+  },
+  "merged_decision": {
+    "allowed": true,
+    "gate_allowed": true,
+    "envelope_ok": true,
+    "blocking": false
+  },
+  "gate": {
+    "allowed": true,
+    "blocking": false,
+    "diagnostics": [],
+    "evidence_hydrated": true,
+    "hydration_diagnostics": []
+  },
+  "gate_receipt_persist": {
+    "ok": true,
+    "path": "/Users/fareed/Documents/dev/ruby/cln-zip/tied-bundle/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/gates/close_out-2026-12-11T20-20-27-465Z.json",
+    "hash": "sha256:a74f460d3f979e9fa41248bee4bc1467fb178ae63125739e999187e5b21a7fb3"
+  },
+  "envelope": {
+    "ok": true,
+    "path": "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/request-evidence-envelope.v1.json",
+    "blocking_gap_count": 0,
+    "advisory_gap_count": 0,
+    "diagnostics": []
+  }
+}

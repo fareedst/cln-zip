@@ -1,0 +1,30 @@
+REQ-CLN_ZIP_STAGE_TEMP_CLEANUP:
+  category: "Non-Functional"
+  description: "TypeScript ZipTreePruner must not leave empty mkdtemp .archive.* directories next to archives after mutating rewrites."
+  name: "Prune staging directory garbage collection"
+  priority: "P1"
+  rationale:
+    why: "Leaked staging directories clutter operator backup trees and contradict Ruby/Go temp hygiene under safe replace."
+  satisfaction_criteria:
+    - id: "SC-STAGE-01"
+      metric: "metric_stage_temp_dir_removed_after_prune"
+      text: "Successful mutating prune leaves no .archive.* names in the archive parent directory"
+    - id: "SC-STAGE-02"
+      metric: "metric_stage_temp_dir_removed_after_validate_failure"
+      text: "When validateRewrittenArchive fails inside the lock, parent still has no .archive.* entries"
+    - id: "SC-STAGE-03"
+      metric: "metric_stage_temp_dir_removed_after_validate_failure"
+      text: "When rewrite fails, source archive entries unchanged"
+  status: "Implemented"
+  traceability:
+    architecture:
+      - "ARCH-CLN_ZIP_PRUNER_PIPELINE_TS"
+    implementation:
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE_TS"
+    tests:
+      - "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/test-strategy.md"
+      - "ts/src/internal/prune/pruner.test.ts"
+      - "ts/src/internal/prune/stage.test.ts"
+  validation_criteria:
+    - coverage: "SC-STAGE-01..03 on darwin"
+      method: "Unit tests in ts/src/internal/prune/pruner.test.ts"

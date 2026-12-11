@@ -1,0 +1,25 @@
+fix(ts-prune): remove leaked .archive staging directories
+
+REQ-CLN_ZIP_STAGE_TEMP_CLEANUP — TypeScript ZipTreePruner now runs
+withCoLocatedArchiveStage so mkdtemp .archive.* dirs are removed in
+finally after success or failure (SC-STAGE-01..02).
+
+IMPL-CLN_ZIP_PRUNER_PIPELINE_TS · ARCH-CLN_ZIP_PRUNER_PIPELINE_TS
+
+Tests: ts npm test (darwin staging metrics). Close-out: gate allowed,
+envelope blocking_gaps=0, process_grade B (thin_ledger advisory).
+
+Staging map:
+- ts/src/internal/prune/stage.ts
+- ts/src/internal/prune/stage.test.ts
+- ts/src/internal/prune/pruner.ts
+- ts/src/internal/prune/pruner.test.ts
+- tied-project/requirements.yaml
+- tied-project/requirements/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP.yaml
+- tied-project/implementation-decisions.yaml
+- tied-project/implementation-decisions/IMPL-CLN_ZIP_PRUNER_PIPELINE_TS-pseudocode.md
+- tied-project/semantic-tokens.yaml
+- tied-project/vocab/library-api.md
+- tied-project/citdp/CITDP-REQ-CLN_ZIP_STAGE_TEMP_CLEANUP.yaml
+- tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/
+- CHANGELOG.md

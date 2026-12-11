@@ -227,6 +227,18 @@ REQ-CLN_ZIP_SAFE_REPLACE:
   name: "Verified atomic archive replacement"
   priority: "P1"
   status: "Planned"
+REQ-CLN_ZIP_STAGE_TEMP_CLEANUP:
+  category: "Non-Functional"
+  cross_references:
+    - "ARCH-CLN_ZIP_PRUNER_PIPELINE_TS"
+    - "IMPL-CLN_ZIP_PRUNER_PIPELINE_TS"
+    - "REQ-CLN_ZIP_PRUNE_ENTRIES"
+    - "REQ-CLN_ZIP_SAFE_REPLACE"
+  description: "After each TypeScript in-place prune rewrite attempt, co-located .archive.* staging directories beside the archive are removed on success and failure; source archive unchanged on failure."
+  detail_file: "requirements/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP.yaml"
+  name: "Prune staging directory garbage collection"
+  priority: "P1"
+  status: "Implemented"
 REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL:
   category: "Process"
   detail_file: "requirements/REQ-CLN_ZIP_TS_IMPL_PSEUDOCODE_BACKFILL.yaml"

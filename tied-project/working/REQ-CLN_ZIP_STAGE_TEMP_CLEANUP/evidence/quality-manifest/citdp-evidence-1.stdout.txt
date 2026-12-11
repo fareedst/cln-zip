@@ -1,0 +1,92 @@
+
+> @fareedst/cln-zip-ts@0.0.0 test
+> tsx --test $(find src -name '*.test.ts' | tr '\n' ' ')
+
+✔ public_library_exports (0.320541ms)
+✔ public_library_modules (6.428666ms)
+✔ hooks_receive_zip_result_without_reporter (36.923959ms)
+✔ hooks_entry_removed_dry_run (1.459959ms)
+✔ classifier_dir_nested_anywhere (1.752791ms)
+✔ classifier_dir_root_anchor (0.213083ms)
+✔ entry_decision_data_define (5.916916ms)
+✔ exclude_dir_nested_path_matches_anywhere (0.192958ms)
+✔ exclude_dir_nested_path_root_anchor (0.094792ms)
+✔ exclude_file_nested_path_matches_anywhere (0.100958ms)
+✔ exclude_file_nested_path_root_anchor (0.06375ms)
+✔ invalid_exclude_patterns_are_rejected (0.1425ms)
+✔ nested_exclude_patterns_are_accepted (0.093791ms)
+✔ gitignore_merges_with_manual_excludes (0.354708ms)
+✔ parse_cli_requires_excludes (0.859542ms)
+✔ parse_cli_requires_zip_paths (0.176583ms)
+✔ plural_exclude_dirs_expands_to_singular (0.106417ms)
+✔ plural_group_ends_at_next_option (0.07225ms)
+✔ zips_option_collects_archives (0.356542ms)
+✔ plural_option_without_targets_raises (0.1145ms)
+✔ equals_form_is_rejected (1.930959ms)
+✔ bare_double_dash_ends_plural_group (0.092125ms)
+✔ parse_cli_show_unchanged_flag (0.122125ms)
+✔ color_tty_gating (0.143958ms)
+✔ help_color (0.705083ms)
+✔ gitignore_files_plural_loads_each_file (3.327042ms)
+✔ plural_options_end_to_end_prune (31.780584ms)
+▶ help-spec embed
+  ✔ matches repo fixture bytes (8.356834ms)
+  ✔ lists ci example ids in --examples catalog (0.681875ms)
+✔ help-spec embed (9.579708ms)
+▶ class_c_fixture_parity
+  ✔ mixed-entries-exclude-node-modules (29.454541ms)
+  ✔ nested-dir-prune-raw-bytes (32.856584ms)
+✔ class_c_fixture_parity (65.109583ms)
+✔ gitignore_escaped_comment_is_a_pattern (1.777209ms)
+✔ gitignore_map_files (0.258959ms)
+✔ gitignore_directory_rule (0.107375ms)
+✔ gitignore_root_anchored_directory (1.043166ms)
+✔ gitignore_negation (0.156208ms)
+✔ gitignore_negation_cannot_reinclude_under_excluded_directory (0.170709ms)
+✔ gitignore_double_star_pattern (0.087667ms)
+✔ rewrite_plan_unchanged (6.236583ms)
+✔ rewrite_plan_changed (1.914375ms)
+▶ output_modes_darwin
+  ✔ dry_run_does_not_modify_archive (8.478875ms)
+  ✔ dry_run_matches_real_run (37.532083ms)
+  ✔ jsonl_events_parse (1.442833ms)
+  ✔ default_hides_unchanged_stdout (1.199875ms)
+  ✔ jsonl_omits_hidden_zip_result (23.484625ms)
+✔ output_modes_darwin (73.587125ms)
+✔ metric_exclude_dir_nested_path_matches_anywhere (34.502417ms)
+/tmp/clnzip-ts-Dif72A/sample.zip: removed 1, kept 2
+✔ metric_exclude_dir_nested_path_root_anchor (26.665292ms)
+/tmp/clnzip-ts-hIYDFy/sample.zip: removed 2, kept 2
+✔ metric_exclude_dir_removes_matching_components (19.01225ms)
+/tmp/clnzip-ts-P2drcW/sample.zip: removed 2, kept 2
+✔ metric_exclude_dir_glob_removes_matching_components (11.824209ms)
+/tmp/clnzip-ts-UGNBTe/sample.zip: removed 2, kept 2
+✔ metric_exclude_file_glob_removes_matching_leaf_files_only (11.042375ms)
+/tmp/clnzip-ts-aB6MuG/sample.zip: removed 2, kept 2
+✔ metric_exclude_file_removes_leaf_files_only (12.992542ms)
+✔ metric_unchanged_archive_reports_without_rewrite (0.807666ms)
+/tmp/clnzip-ts-9CToFT/sample.zip: removed 1, kept 2
+✔ metric_gitignore_map_files (11.917542ms)
+/tmp/clnzip-ts-XuUcLq/sample.zip: removed 1, kept 1
+✔ metric_gitignore_directory_rule (12.560833ms)
+/tmp/clnzip-ts-6Pe4gO/sample.zip: removed 1, kept 2
+✔ metric_gitignore_negation (11.528625ms)
+/tmp/clnzip-ts-vsjXEk/sample.zip: removed 1, kept 1
+✔ metric_build_pruned_archive (10.969417ms)
+/tmp/clnzip-ts-HBu8Qp/sample.zip: removed 1, kept 1
+✔ metric_stage_temp_dir_removed_after_prune (10.827792ms)
+✔ metric_stage_temp_dir_removed_after_validate_failure (5.741875ms)
+▶ archive query vectors
+  ✔ matches fixtures/selection/vectors.json (17.421917ms)
+✔ archive query vectors (18.25625ms)
+✔ metric_validate_rewritten_archive (8.324166ms)
+✔ ts_scaffold_package_contract (0.5735ms)
+✔ ts_import_firewall_dirs (0.175584ms)
+ℹ tests 64
+ℹ suites 2
+ℹ pass 64
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 427.041125

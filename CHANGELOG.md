@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11 — REQ-CLN_ZIP_STAGE_TEMP_CLEANUP close-out
+
+TypeScript in-place prune removes co-located `.archive.*` staging directories after every rewrite attempt via `withCoLocatedArchiveStage` (SC-STAGE-01 success + SC-STAGE-02 failure-path tests). Verification: `cd ts && npm test`; close_out gate allowed; envelope blocking gaps = 0.
+
 ## 2026-12-11 — REQ-CLN_ZIP_CLI_GRAMMAR_CATALOG close-out
 
 Operator CLI grammar catalog at `docs/cln-zip-cli-reference.md` (mode lattice, grouped shipped flags, vector-backed recipes, Appendix A for PLAN-only flags) with drift gate `test/cli_reference_doc_test.rb` (SC-CGC-01..07). Hub links from README, project overview, and workflows. Verification: drift test + `./scripts/verify-spines.sh`; `tied_verify` promoted REQ/IMPL; close_out gate allowed; envelope blocking gaps = 0.

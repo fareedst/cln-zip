@@ -28,7 +28,7 @@ FAILURE_MODES:
 
 ## PRUNE_FILE_REPLACE
 
-// [IMPL-CLN_ZIP_PRUNER_PIPELINE_TS] [ARCH-CLN_ZIP_PRUNER_PIPELINE_TS] [IMPL-CLN_ZIP_ZIP_IO_TS] [REQ-CLN_ZIP_SAFE_REPLACE] How: buildWithClassifier; if changed and not dryRun lock stage rawCopyKept validate install.
+// [IMPL-CLN_ZIP_PRUNER_PIPELINE_TS] [ARCH-CLN_ZIP_PRUNER_PIPELINE_TS] [IMPL-CLN_ZIP_ZIP_IO_TS] [REQ-CLN_ZIP_SAFE_REPLACE] [REQ-CLN_ZIP_STAGE_TEMP_CLEANUP] How: buildWithClassifier; if changed and not dryRun lock stage rawCopyKept validate install; finally GC stage dir.
 
 INPUT:
   sourcePath string
@@ -41,7 +41,27 @@ OUTPUT:
   Promise void
 
 EFFECTS:
-  Async: lock mkdtemp raw copy validate installArchive
+  Async: lock withCoLocatedArchiveStage raw copy validate installArchive
 
 FAILURE_MODES:
   propagate from ZIP_IO or MACOS_BOUNDARY
+
+## WITH_CO_LOCATED_ARCHIVE_STAGE
+
+// [IMPL-CLN_ZIP_PRUNER_PIPELINE_TS] [REQ-CLN_ZIP_STAGE_TEMP_CLEANUP] How: mkdtemp .archive dir; run stagePath callback; finally unlink stage zip and rm stage dir even when run throws.
+
+INPUT:
+  sourcePath string
+  run callback stagePath returns Promise T
+
+OUTPUT:
+  Promise T
+
+POST:
+  parent directory has no .archive.* after resolve or reject
+
+EFFECTS:
+  mkdtemp beside source; finally GC stage artifacts
+
+TERMINATION:
+  run rejection propagates after finally GC

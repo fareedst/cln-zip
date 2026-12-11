@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
-import { stat } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
+import path from "node:path";
 import { test } from "node:test";
 import { RuleSet } from "../gitignore/ruleset.js";
 import { writeTestZip } from "../testutil/zip.js";
@@ -241,5 +242,28 @@ test(
     await pruner.pruneFiles([zipPath]);
     const afterSize = await fileSize(zipPath);
     assert.ok(afterSize < beforeSize);
+  },
+);
+
+// [REQ-CLN_ZIP_STAGE_TEMP_CLEANUP] SC-STAGE-01 staging dir beside archive must not leak after successful prune
+test(
+  "metric_stage_temp_dir_removed_after_prune",
+  { skip: !darwin },
+  async () => {
+    const zipPath = await writeTestZip({
+      "drop/me.txt": "x",
+      "keep.txt": "y",
+    });
+    const parent = path.dirname(zipPath);
+    const pruner = await newZipTreePruner({ excludeDirs: ["drop"] });
+    await pruner.pruneFiles([zipPath]);
+    const leftovers = (await readdir(parent)).filter((name) =>
+      name.startsWith(".archive."),
+    );
+    assert.equal(
+      leftovers.length,
+      0,
+      `leftover staging dirs: ${leftovers.join(", ")}`,
+    );
   },
 );

@@ -1,0 +1,81 @@
+CITDP-REQ-CLN_ZIP_STAGE_TEMP_CLEANUP:
+  change_definition:
+    current_behavior: "TypeScript ZipTreePruner creates mkdtemp .archive.* directories beside each archive for stage.zip but only unlinks the zip in finally, leaving empty .archive.* directories after every mutating prune."
+    desired_behavior: "After each rewrite attempt inside withExclusiveLock (success or failure), no .archive.* staging directories remain in the archive parent directory; source archive unchanged on failure per REQ-CLN_ZIP_SAFE_REPLACE."
+    non_goals:
+      - "Cleanup of pre-existing empty .archive.* on operator disks"
+      - "Ruby or Go spine code changes"
+      - "Relocating staging to TMPDIR or renaming prefix"
+    success_criteria:
+      - "SC-STAGE-01..03 in PLAN.md"
+      - "test-strategy S-01..S-02 pass"
+    unchanged_behavior: "Prune rules, installArchive semantics, dry-run, Ruby/Go staging"
+  completion_criteria:
+    checklist_gate:
+      dispositions:
+        - "completed"
+        - "not_applicable"
+        - "pending"
+        - "waived"
+      fail_closed: true
+      phases:
+        - "close_out"
+        - "pre_implementation"
+        - "verification"
+    verification_gate_notes: "minimal depth; advisory gate_policy; TS unit tests on darwin"
+  evidence:
+    command_seq:
+      - "cd ts && npm test"
+      - "cd ts && npx tsc -b"
+    proof_boundaries:
+      - "Staging tests use OS temp dirs only"
+      - "S-02 uses mock.module; restore mocks after test"
+  impact_analysis:
+    impl_inventory_notes: "ts/src/internal/prune/pruner.ts; pruner.test.ts; IMPL-CLN_ZIP_PRUNER_PIPELINE_TS pseudo; new REQ detail"
+    modules_or_boundaries: "TS prune pipeline only"
+    tied_tokens_affected:
+      - "IMPL-CLN_ZIP_PRUNER_PIPELINE_TS"
+      - "REQ-CLN_ZIP_SAFE_REPLACE"
+    tied_tokens_new:
+      - "REQ-CLN_ZIP_STAGE_TEMP_CLEANUP"
+  leap_feedback:
+    divergences_from_analysis: "Debug session may have landed S-01 + pruner fix before formal RED; build-plan documents LEAP order"
+    record_status: "draft"
+    tied_stack_updates_required:
+      - "Enroll REQ and link tests in traceability before close-out"
+  record_identity:
+    change_request_id: "REQ-CLN_ZIP_STAGE_TEMP_CLEANUP"
+    recorded_at: "2026-12-11"
+    title: "TypeScript prune staging directory garbage collection"
+  risk_analysis:
+    abuse_cases:
+      - "rm on wrong path if stageDir variable corrupted — bounded by mkdtemp return beside sourcePath only"
+    adversarial_inquiry:
+      assurance_profile: "baseline-functional"
+      depth_tier: "minimal"
+      gate_policy: "advisory"
+      prior_depth_tier: null
+      research_profile: "baseline"
+      rationale: "Internal temp hygiene; no CLI/API change"
+      not_applicable_policy:
+        sub-adversarial-inquiry-pass: "minimal depth; S-01/S-02 unit tests cover finally GC"
+      eligibility_triggers_matched: []
+      evidence_references:
+        - "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/PLAN.md"
+        - "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/test-strategy.md"
+        - "tied-project/working/REQ-CLN_ZIP_STAGE_TEMP_CLEANUP/evidence/not-applicable-adversarial-pre-implementation.md"
+        - "ts/src/internal/prune/pruner.ts"
+      disconfirming_observations:
+        - "If successful prune leaves any .archive.* in parent, SC-STAGE-01 failed"
+        - "If validate throws but parent still lists .archive.*, SC-STAGE-02 failed"
+      counterexamples:
+        - "validateRewrittenArchive failure must still run finally rm on stageDir"
+      falsification_questions:
+        - "Does mock failure leave co-located staging directories?"
+        - "Does Go/Ruby create directory-shaped .archive.* leaks? (expected no)"
+  test_strategy:
+    summary: "Darwin-gated pruner.test.ts metrics S-01 success GC and S-02 failure GC"
+    statement_ids:
+      - "SC-STAGE-01"
+      - "SC-STAGE-02"
+      - "SC-STAGE-03"

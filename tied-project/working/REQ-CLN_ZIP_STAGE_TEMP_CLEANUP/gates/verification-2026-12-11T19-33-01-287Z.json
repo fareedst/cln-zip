@@ -1,0 +1,22 @@
+{
+  "allowed": false,
+  "diagnostics": [
+    "malformed_citdp:adversarial_inquiry"
+  ],
+  "gate_result": {
+    "allowed": false,
+    "blocking": true,
+    "diagnostics": [
+      "malformed_citdp:adversarial_inquiry"
+    ],
+    "ok": false,
+    "phase": "verification"
+  },
+  "input_hashes": {
+    "citdp_hash": "sha256:45f218f3314b88b16b8eab7c92e6e3ea3f1561e3f01e225cb4b560cd2be68e57",
+    "tracker_hash": "sha256:1dd465ab93ef353ee3d91f499d5c63695fbda35ca36a40ee2cfad1d6e8827427"
+  },
+  "phase": "verification",
+  "schema_version": "checklist-gate-receipt.v1",
+  "timestamp": "2026-12-11T19:33:01.287Z"
+}
